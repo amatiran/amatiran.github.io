@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}" data-default-appearance="{{ site.Params.defaultAppearance }}" data-auto-appearance="{{ site.Params.autoSwitchAppearance }}">
+  {{ partial "head.html" . }}
+  {{ partialCached "init.html" . }}
+  <body>
+    {{ (resources.Get "illustrations.svg").Content | safeHTML }}
+    <a class="skip" href="#main-content">Langsung ke isi</a>
+    <div class="site">
+      {{ partial "header/amatiran.html" . }}
+      <main id="main-content">
+        {{ if or .IsHome (eq .Kind "404") }}
+          {{ block "main" . }}{{ end }}
+        {{ else if eq .Type "informasi" }}
+          <div id="reader" class="overview info">
+            <nav class="crumb" aria-label="Posisi halaman">
+              <a href="{{ site.Home.RelPermalink }}">{{ partial "ui.html" "back" }} Beranda</a>
+              <span>/</span> {{ .LinkTitle }}
+            </nav>
+            {{ template "main" . }}
+          </div>
+        {{ else }}
+          {{ $topic := cond .IsPage .Parent . }}
+          <div id="reader" class="{{ cond .IsPage "post" "overview" }}" data-t="{{ $topic.Params.topic }}">
+            <nav class="crumb" aria-label="Posisi halaman">
+              <a href="{{ site.Home.RelPermalink }}">{{ partial "ui.html" "back" }} Beranda</a>
+              <span>/</span>
+              <a href="{{ $topic.RelPermalink }}">{{ $topic.LinkTitle }}</a>
+              {{ if .IsPage }}
+                <button id="readerSave" data-save="{{ .RelPermalink }}" aria-pressed="false">
+                  {{ partial "ui.html" "bookmark" }} <span>Simpan</span>
+                </button>
+              {{ end }}
+            </nav>
+            {{ template "main" . }}
+          </div>
+        {{ end }}
+      </main>
+      {{ partialCached "footer.html" . }}
+    </div>
+    <dialog id="finder" aria-label="Cari artikel" data-index="{{ "index.json" | relURL }}">
+      <div class="ask">
+        {{ partial "ui.html" "search" }}
+        <input type="search" placeholder="Cari artikel atau topik..." aria-label="Kata kunci">
+        <button aria-label="Tutup">{{ partial "ui.html" "x" }}</button>
+      </div>
+      <div id="matches" aria-live="polite"></div>
+    </dialog>
+    {{ $app := resources.Get "js/amatiran.js" | minify | fingerprint }}
+    <script defer src="{{ $app.RelPermalink }}" integrity="{{ $app.Data.Integrity }}"></script>
+  </body>
+</html>

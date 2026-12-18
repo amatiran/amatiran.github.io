@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <header><h1>{{ .Title }}</h1></header>
+  <section class="prose dark:prose-invert">
+    <div>
+      {{ .Content }}
+      {{ if .Params.siteMapPage }}
+        <p><a href="{{ site.Home.RelPermalink }}">Beranda</a> · <a href="{{ "artikel/" | relURL }}">Semua topik</a></p>
+        {{ with site.GetPage "/artikel" }}
+          {{ range .Sections.ByWeight }}
+            <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+            <ul>
+              {{ range .RegularPages.ByWeight }}
+                <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+              {{ end }}
+            </ul>
+          {{ end }}
+        {{ end }}
+        <h2>Informasi</h2>
+        <ul>
+          {{ range where site.RegularPages "Type" "informasi" }}
+            {{ if not .Params.siteMapPage }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+          {{ end }}
+        </ul>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

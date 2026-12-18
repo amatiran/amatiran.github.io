@@ -1,0 +1,58 @@
+# Amatiran.net
+
+Situs artikel teknologi berbahasa Indonesia. Proyek ini berdiri sendiri. Tema Blowfish, ilustrasi, dan font Plus Jakarta Sans sudah disertakan. Proyek ini diuji dengan Hugo v0.172.0.
+
+## Menjalankan situs
+
+Di PowerShell, jalankan perintah berikut.
+
+```powershell
+Set-Location ~/Projects/GitHub/amatiran.github.io
+hugo server
+```
+
+Buka [localhost:1313](http://localhost:1313/). Gunakan `hugo server -D` untuk menyertakan draf. Kotak bertuliskan “Iklan” di halaman artikel adalah simulasi lokal. Untuk menyembunyikannya, ubah `preview` di `config/development/params.toml` menjadi `false`.
+
+## Mengelola artikel
+
+- Setiap berkas Markdown di dalam `content/artikel/<topik>/` menjadi satu halaman. Berkas `_index.md` memuat pengantar topik tersebut. Salinan 21 artikel Edu dan empat pengantar sudah memakai `draft: false`.
+- Untuk membuat draf, jalankan `hugo new content artikel/cara-kerja-url-browser/judul-baru.md`. Isi judul, deskripsi, dan tanggal terbit yang benar. Periksa tautan antarartikel sebelum mengubah `draft` menjadi `false`.
+- Atur urutan artikel dalam topik lewat `weight` dan urutan di beranda lewat `homeOrder`. Pilih `coverArt` dari ID ilustrasi di `assets/illustrations.svg`. Pilihan utama beranda diatur lewat `homepage.featured` di `config/_default/params.toml`.
+- Tautan penutup topik mesin pencari mengarah ke video lengkap. Untuk browser, IPv4, serta CCTV dan IoT, ganti tautan daftar video kanal di akhir artikel dan pengantar setelah URL resmi masing-masing tersedia.
+- Tata letak Amatiran ada di `layouts/`. Tampilan dan interaksi ada di `assets/css/custom.css` serta `assets/js/amatiran.js`. Jika memperbarui tema di `themes/blowfish/`, pertahankan favicon Amatiran dan periksa kembali navigasi, kedua tema warna, dan penempatan iklan.
+
+## GitHub Pages
+
+Workflow [pages.yml](.github/workflows/pages.yml) menjalankan Hugo 0.172.0 dalam mode produksi dan mengunggah isi `public/`. Tema sudah tersedia di repositori. Hugo membaca URL situs dari GitHub Pages agar tautan, indeks pencarian, dan aset dapat digunakan di alamat proyek `https://<akun>.github.io/<repo>/` maupun domain sendiri.
+
+1. Di repositori [amatiran/amatiran.github.io](https://github.com/amatiran/amatiran.github.io), pilih **GitHub Actions** di **Settings → Pages → Build and deployment → Source**.
+2. Push sumber proyek termasuk direktori `.github/workflows/` ke branch `main`. Setiap push ke `main` akan memicu penerbitan. Direktori `public/` diabaikan Git.
+3. Pantau **Actions → Terbitkan Amatiran ke GitHub Pages**. Jika push pertama dilakukan sebelum Pages aktif, pilih **Run workflow** pada branch `main` setelah pengaturan selesai. Buka URL yang ditampilkan pada hasil deployment.
+4. Untuk memakai domain sendiri, [verifikasi kepemilikan domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) dan simpan `amatiran.net` di **Settings → Pages → Custom domain** sebelum mengarahkan DNS. Ikuti [panduan DNS GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Aktifkan **Enforce HTTPS** setelah sertifikat tersedia. Jalankan ulang workflow agar semua URL menggunakan domain yang baru.
+5. Pastikan halaman dan aset sudah dapat dibuka di domain akhir sebelum mengajukan AdSense. Berkas `ads.txt` harus dapat dibuka di akar domain tersebut.
+
+Jika memperbarui Hugo, sesuaikan `HUGO_VERSION` dan `HUGO_SHA256` di workflow dengan versi dan checksum arsip Linux AMD64 pada [rilis Hugo](https://github.com/gohugoio/hugo/releases).
+
+## Build produksi secara lokal
+
+```powershell
+hugo --minify --panicOnWarning --printPathWarnings
+```
+
+Gunakan direktori keluaran bersih untuk setiap rilis. Unggah hanya isi `public/` ke hosting statis dan pastikan berkas lama yang sudah dicabut tidak ikut tersaji. Hugo menghasilkan tautan produksi untuk [amatiran.net](https://amatiran.net/). Atur domain dan HTTPS di hosting, lalu gunakan `404.html` sebagai halaman galat dengan status HTTP 404.
+
+Uji beranda, navigasi topik, artikel, pencarian, Kontak, dan Kebijakan Privasi dari ponsel. Pastikan `/robots.txt`, `/sitemap.xml`, `/peta-situs/`, dan `/index.xml` dapat dibuka tanpa login. Sitemap XML dapat dikirim melalui Google Search Console.
+
+## Persiapan Google AdSense
+
+Google mendukung [bahasa Indonesia](https://support.google.com/adsense/answer/9727?hl=id). Google menilai situs dan akun saat pengajuan. Persiapan teknis saja tidak menjamin persetujuan.
+
+1. Periksa [kelayakan akun](https://support.google.com/adsense/answer/9724?hl=id), termasuk ketentuan usia 18 tahun dan akses pengelolaan situs. Tinjau [kualitas konten dan navigasi](https://support.google.com/adsense/answer/7299563?hl=id), hak penggunaan materi, serta [kebijakan penayang](https://support.google.com/publisherpolicies/answer/10437794?hl=id). Pastikan domain publik dapat diakses perayap Google tanpa tantangan keamanan atau halaman sementara.
+2. Sesuaikan `content/kebijakan-privasi.md` dengan penyedia hosting, penyimpanan log, analitik, dan mitra yang benar-benar digunakan. Periksa [pengungkapan yang diwajibkan Google](https://support.google.com/adsense/answer/1348695?hl=id). Pastikan pesan Instagram dapat diterima.
+3. Setelah memperoleh ID penayang, buka bagian `[advertisement]` di `config/_default/params.toml`. Isi `publisher` dengan ID publik berformat `pub-` diikuti 16 digit. Biarkan `enabled = false` dan `articleSlot = ""`. Konfigurasi ini menerima awalan `ca-pub-` juga. Hindari mengisi pengaturan AdSense bawaan tema agar skrip tidak dimuat dua kali.
+4. Buat ulang dan terbitkan situs. Periksa tag `google-adsense-account` pada sumber HTML beranda dan isi `/ads.txt` sesuai [panduan ads.txt](https://support.google.com/adsense/answer/12171612?hl=id). Konfigurasi mengasumsikan akun Google milik penerbit langsung. Jika memakai jaringan lain, sesuaikan baris penjual di `layouts/partials/extend-head-uncached.html`. Selama ID kosong, kedua penanda ini tidak dibuat.
+5. Tambahkan domain di AdSense. Pilih verifikasi dengan tag meta, lalu [minta peninjauan situs](https://support.google.com/adsense/answer/7584263?hl=id). Lengkapi permintaan data akun dan pembayaran di dasbor.
+6. Sebelum mengaktifkan iklan, atur mekanisme persetujuan sesuai wilayah pengunjung dan uji pilihan pengguna. Untuk iklan yang dipersonalisasi di Wilayah Ekonomi Eropa, Inggris Raya, dan Swiss, Google mewajibkan [platform pengelolaan izin bersertifikasi Google yang terintegrasi dengan TCF IAB](https://support.google.com/adsense/answer/13554116?hl=id). Konfigurasikan pesan dan daftar mitra di AdSense atau melalui penyedia yang memenuhi syarat. Proyek ini belum memasang platform tersebut.
+7. Setelah disetujui, buat unit iklan display responsif. Isi `articleSlot` dengan nomor unit di dalam tanda kutip dan ubah `enabled` menjadi `true`. Buat ulang dan terbitkan situs. Skrip hanya dimuat di halaman artikel. Unit manual mengikuti daftar isi. Matikan Iklan otomatis di dasbor bila ingin mempertahankan posisi manual saja. Periksa jarak iklan dari tautan dan tombol tanpa mengeklik iklan sendiri.
+
+Untuk menghentikan penayangan sambil mempertahankan verifikasi, kembalikan `enabled` ke `false`, buat ulang situs, lalu terbitkan hasilnya.

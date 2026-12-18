@@ -1,0 +1,16 @@
+{{ with site.GetPage site.Params.homepage.featured }}
+<section id="lead">
+  <div class="pitch">
+    <div class="kicker">{{ partial "ui.html" "star" }}Artikel pilihan</div>
+    <h1><a href="{{ .RelPermalink }}">{{ replace (.Title | htmlEscape) "Enter" "<em>Enter</em>" | safeHTML }}</a></h1>
+    <p>{{ .Params.featuredSummary | default .Description }}</p>
+    <div class="leadlinks">
+      <a class="readbtn" href="{{ .RelPermalink }}">Baca artikel {{ partial "ui.html" "right" }}</a>
+      <span class="time">{{ partial "ui.html" "clock" }}{{ .ReadingTime }} menit baca</span>
+    </div>
+  </div>
+  <a class="illustration" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
+    <svg viewBox="0 0 540 360" aria-hidden="true"><use href="#cover"/></svg>
+  </a>
+</section>
+{{ end }}

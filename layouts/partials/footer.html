@@ -1,0 +1,9 @@
+<footer id="foot">
+  <a href="{{ site.Home.RelPermalink }}" aria-label="Beranda Amatiran"><b>Amatiran<span>.</span></b></a>
+  <nav aria-label="Informasi situs">
+    {{ range slice "/artikel" "/tentang" "/kontak" "/kebijakan-privasi" "/peta-situs" }}
+      {{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    {{ end }}
+  </nav>
+  <a href="https://www.youtube.com/@amatiran_net" target="_blank" rel="noopener noreferrer">YouTube {{ partial "ui.html" "out" }}</a>
+</footer>

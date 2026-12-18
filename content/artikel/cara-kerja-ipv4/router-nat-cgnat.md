@@ -1,0 +1,38 @@
+---
+title: "Bagaimana router membedakan balasan untuk ponsel dan laptop?"
+description: "Dua perangkat bisa membuka situs yang sama dari satu alamat IPv4 publik. Nomor port dan catatan koneksi membantu router mengirim balasan ke perangkat yang tepat."
+summary: "Dua perangkat bisa membuka situs yang sama dari satu alamat IPv4 publik. Nomor port dan catatan koneksi membantu router mengirim balasan ke perangkat yang tepat."
+weight: 3
+categories: ["Edu"]
+tags: ["NAT","CGNAT"]
+draft: false
+coverArt: routerpic
+homeOrder: 2
+---
+
+Ponselmu meminta foto es kopi. Di saat yang sama, laptop temanmu meminta daftar harga dari situs kedai yang sama. Kedua perangkat memakai Wi-Fi rumah, dan server kedai melihat satu alamat IPv4 publik untuk keduanya.
+
+Saat foto dan daftar harga dikirim kembali, bagaimana router tahu ke mana masing-masing harus diteruskan?
+
+## Perhatikan angka setelah tanda titik dua
+
+Kita pakai alamat publik contoh `203.0.113.8`. Angka ini berasal dari [rentang khusus untuk dokumentasi](https://www.rfc-editor.org/rfc/rfc5737.html). Ponsel dan laptop masing-masing membuka koneksi TCP ke server kedai pada port `443`.
+
+Kebetulan keduanya memilih port asal `51000`. Di jaringan rumah, router masih bisa membedakannya dari alamat IP masing-masing. Setelah keduanya memakai alamat keluar yang sama, router perlu mempertahankan pembeda itu.
+
+| Perangkat | Alamat dan port di rumah | Alamat dan port yang dilihat server |
+| --- | --- | --- |
+| Ponsel | `192.168.1.20:51000` | `203.0.113.8:40001` |
+| Laptop | `192.168.1.21:51000` | `203.0.113.8:40002` |
+
+Dalam contoh ini, router menerjemahkan alamat sekaligus nomor port. Mekanisme tersebut sering disebut NAT. Istilah yang lebih spesifik dalam [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2) adalah *Network Address Port Translation* atau NAPT.
+
+## Saat balasan tiba
+
+Misalnya server kedai mengirim balasan ke `203.0.113.8:40002`. Cocokkan angka itu dengan kolom kanan. Di baris yang sama, ada `192.168.1.21:51000`. Router menerjemahkan kembali alamat dan port tujuan, lalu meneruskan paket ke laptop.
+
+Untuk mengirim foto ke ponsel, server membalas melalui koneksi yang memakai port `40001`. Router bisa membedakan keduanya meski isi percakapan dengan kedai terenkripsi.
+
+Nomor port tadi berlaku untuk contoh koneksi yang sedang aktif. Kalau besok kamu membuka situs itu lagi, router bisa memilih nomor lain. Angka `40001` tidak melekat selamanya pada ponselmu.
+
+Untuk melihat tabel NAT berubah saat paket datang dan pergi, cari pembahasan IPv4 di [daftar video Amatiran](https://www.youtube.com/@amatiran_net/videos).

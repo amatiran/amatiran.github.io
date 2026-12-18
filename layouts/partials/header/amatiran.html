@@ -1,0 +1,20 @@
+<nav id="navbar" aria-label="Navigasi utama">
+  <a href="{{ site.Home.RelPermalink }}" class="wordmark"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#bot"/></svg>Amatiran<span>.</span></a>
+  <div class="navset" id="navset">
+    <a href="{{ site.Home.RelPermalink }}" id="homeLink" {{ if .IsHome }}class="current"{{ end }}>Beranda</a>
+    <button id="topics" aria-expanded="false" aria-controls="topicMenu" {{ if eq .Section "artikel" }}class="current"{{ end }}>Topik {{ partial "ui.html" "down" }}</button>
+    <a href="{{ site.Home.RelPermalink }}#tersimpan" id="saved">{{ partial "ui.html" "bookmark" }}Tersimpan</a>
+  </div>
+  <div class="tools">
+    <button id="search" aria-label="Cari artikel" aria-haspopup="dialog">{{ partial "ui.html" "search" }}<span>Cari artikel...</span><kbd>Ctrl K</kbd></button>
+    <button id="appearance-switcher" aria-label="Ganti tema">{{ partial "ui.html" "moon" }}{{ partial "ui.html" "sun" }}</button>
+    <button id="burger" aria-expanded="false" aria-controls="navset" aria-label="Buka navigasi">{{ partial "ui.html" "menu" }}</button>
+  </div>
+  <div id="topicMenu" hidden>
+    {{ with site.GetPage "/artikel" }}
+      {{ range .Sections.ByWeight }}
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}{{ partial "ui.html" "right" }}</a>
+      {{ end }}
+    {{ end }}
+  </div>
+</nav>

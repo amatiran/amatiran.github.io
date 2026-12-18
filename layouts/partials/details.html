@@ -1,0 +1,4 @@
+<div class="details">
+  {{ if .IsPage }}<span class="topic">{{ .Parent.LinkTitle }}</span>{{ end }}
+  <span class="time">{{ partial "ui.html" "clock" }}{{ .ReadingTime }} menit baca</span>
+</div>

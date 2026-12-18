@@ -1,0 +1,11 @@
+{{- $publisher := partialCached "publisher.html" . -}}
+{{- if and hugo.IsProduction $publisher }}
+  <meta name="google-adsense-account" content="ca-{{ $publisher }}">
+  {{- if .IsHome }}
+    {{- $file := resources.FromString "ads.txt" (printf "google.com, %s, DIRECT, f08c47fec0942fa0\n" $publisher) -}}
+    {{- $file.Publish -}}
+  {{- end }}
+  {{- if and site.Params.advertisement.enabled .IsPage (eq .Section "artikel") }}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{{ $publisher }}" crossorigin="anonymous"></script>
+  {{- end }}
+{{- end }}

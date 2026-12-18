@@ -1,0 +1,36 @@
+{{ with site.GetPage "/artikel" }}
+<section id="library" data-size="{{ site.Params.homepage.pageSize }}">
+  <div class="libtop">
+    <h2>Jelajahi artikel</h2>
+    <div class="filters" role="group" aria-label="Filter topik">
+      <button data-filter="" aria-pressed="true">Semua</button>
+      {{ range .Sections.ByWeight }}
+        <button data-filter="{{ .RelPermalink }}" aria-pressed="false">{{ .LinkTitle }}</button>
+      {{ end }}
+    </div>
+  </div>
+  <div class="tiles">
+    {{ range sort .RegularPagesRecursive "Params.homeOrder" "asc" }}
+      <article class="tile" data-t="{{ .Parent.Params.topic }}" data-topic="{{ .Parent.RelPermalink }}">
+        <a href="{{ .RelPermalink }}" class="tilelink">
+          <div class="visual" aria-hidden="true">
+            <svg viewBox="0 0 344 190"><use href="#{{ .Params.coverArt | default "docs" }}"/></svg>
+          </div>
+          <div class="tilebody">
+            {{ partial "details.html" . }}
+            <h3>{{ .Title }}</h3>
+            <p>{{ .Description | default (.Summary | plainify) }}</p>
+          </div>
+        </a>
+        <button class="save" data-save="{{ .RelPermalink }}" aria-label="Simpan artikel" aria-pressed="false">{{ partial "ui.html" "bookmark" }}</button>
+      </article>
+    {{ end }}
+  </div>
+  <div id="empty" hidden>
+    <h3>Belum ada artikel tersimpan</h3>
+    <p>Tekan ikon penanda di kartu artikel untuk menyimpannya di sini.</p>
+    <a href="{{ site.Home.RelPermalink }}">Jelajahi artikel</a>
+  </div>
+  <button class="more" id="more" hidden>Muat lebih banyak {{ partial "ui.html" "down" }}</button>
+</section>
+{{ end }}

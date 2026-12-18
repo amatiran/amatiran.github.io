@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <header>
+    <h1>{{ .Title }}</h1>
+    {{ if .Content }}{{ partial "details.html" . }}{{ end }}
+  </header>
+  {{ with .Content }}<section class="prose dark:prose-invert"><div>{{ . }}</div></section>{{ end }}
+  <section class="more-reading">
+    {{ if .RegularPages }}<h2>Artikel dalam topik ini</h2>{{ end }}
+    {{ range .Pages.ByWeight }}
+      <article><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3></article>
+    {{ end }}
+  </section>
+{{ end }}

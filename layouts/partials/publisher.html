@@ -1,0 +1,9 @@
+{{- $ads := site.Params.advertisement -}}
+{{- $publisher := strings.TrimPrefix "ca-" ($ads.publisher | default "") -}}
+{{- if and $publisher (not (findRE "^pub-[0-9]{16}$" $publisher)) -}}
+  {{- errorf "ID penayang harus berupa pub- diikuti 16 digit." -}}
+{{- end -}}
+{{- if and $ads.enabled (or (not $publisher) (not (findRE "^[0-9]+$" (string $ads.articleSlot)))) -}}
+  {{- errorf "Isi publisher dan articleSlot sebelum mengaktifkan iklan." -}}
+{{- end -}}
+{{- return $publisher -}}

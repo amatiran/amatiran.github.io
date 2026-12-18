@@ -1,0 +1,7 @@
+{{- $entries := slice -}}
+{{- with site.GetPage "/artikel" -}}
+  {{- range sort .RegularPagesRecursive "Params.homeOrder" "asc" -}}
+    {{- $entries = $entries | append (dict "title" .Title "url" .RelPermalink "topic" .Parent.LinkTitle "summary" .Description "tags" .Params.tags) -}}
+  {{- end -}}
+{{- end -}}
+{{- $entries | jsonify -}}

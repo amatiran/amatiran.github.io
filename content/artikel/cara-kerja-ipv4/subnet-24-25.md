@@ -1,0 +1,38 @@
+---
+title: "Apa arti /24 dan /25 di belakang alamat IP?"
+description: "Perubahan satu angka pada panjang prefiks bisa mengubah cara ponsel mengirim data ke printer. Contoh ini menunjukkan letak batas kedua jaringan."
+summary: "Perubahan satu angka pada panjang prefiks bisa mengubah cara ponsel mengirim data ke printer. Contoh ini menunjukkan letak batas kedua jaringan."
+weight: 4
+categories: ["Edu"]
+tags: ["Subnet","IPv4"]
+draft: false
+coverArt: routerpic
+homeOrder: 14
+---
+
+Ponsel kasir punya alamat `192.168.1.20`. Printer struk ada di `192.168.1.150`. Keduanya tersambung ke jaringan kedai. Apakah data struk perlu melewati router?
+
+Ada satu informasi yang belum kita punya, yaitu panjang prefiks jaringan. Biasanya angka ini ditulis setelah garis miring, misalnya `/24`.
+
+## Saat keduanya memakai /24
+
+Alamat IPv4 panjangnya 32 bit. Angka `/24` berarti 24 bit pertama menunjukkan jaringan. Kalau di pengaturan Wi-Fi kamu melihat *subnet mask* `255.255.255.0`, artinya sama.
+
+Dalam contoh ini, tiga kelompok pertama sama-sama `192.168.1`. Ponsel menganggap printer berada di jaringan lokal. Jika keduanya terhubung pada segmen yang sama dan komunikasi diizinkan, ponsel bisa mengirim langsung tanpa meminta router meneruskan paket ke jaringan lain.
+
+## Sekarang bagi menjadi dua /25
+
+Kita pakai satu bit tambahan untuk membedakan dua jaringan. Masing-masing punya 128 kombinasi alamat, termasuk alamat jaringan dan *broadcast*.
+
+| Jaringan | Rentang angka terakhir | Perangkat contoh |
+| --- | --- | --- |
+| `192.168.1.0/25` | 0 sampai 127 | Ponsel kasir di `.20` |
+| `192.168.1.128/25` | 128 sampai 255 | Printer di `.150` |
+
+Sekarang ponsel melihat printer berada di jaringan lain. Untuk mencapainya, ponsel memerlukan rute, biasanya lewat *default gateway*. Router juga harus punya jalur dan aturan yang mengizinkan paket itu lewat.
+
+[Standar komunikasi perangkat IPv4](https://www.rfc-editor.org/rfc/rfc1122.html#page-47) menjelaskan cara perangkat menentukan apakah tujuan berada di jaringan lokal.
+
+Kalau printer dipindahkan ke segmen kasir dan diberi alamat `192.168.1.50/25`, kedua perangkat kembali berada di rentang pertama. Cukup lihat batas di angka 127 tadi untuk memahami alasannya.
+
+Untuk melihat bagaimana satu jaringan dibagi menjadi dua, cari pembahasan subnet di [daftar video Amatiran](https://www.youtube.com/@amatiran_net/videos).

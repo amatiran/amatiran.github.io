@@ -1,0 +1,25 @@
+baseURL = "https://amatiran.net/"
+title = "Amatiran"
+theme = "blowfish"
+defaultContentLanguage = "id"
+timeZone = "Asia/Jakarta"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[languages.id]
+  locale = "id-ID"
+  title = "Amatiran"
+
+[languages.en]
+  disabled = true
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3

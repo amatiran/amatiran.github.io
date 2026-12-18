@@ -1,0 +1,35 @@
+description = "Artikel teknologi berbahasa Indonesia tentang cara kerja internet, mesin pencari, browser, dan perangkat di rumah."
+mainSections = ["artikel"]
+defaultAppearance = "light"
+autoSwitchAppearance = false
+defaultSocialImage = "og-image.png"
+disableImageZoom = true
+enableSearch = false # Pencarian Amatiran memakai indeks JSON Hugo.
+smartTOC = false
+
+[homepage]
+  layout = "amatiran"
+  featured = "/artikel/cara-kerja-url-browser"
+  pageSize = 6
+
+[article]
+  showAuthor = false
+  showDate = false
+  showTableOfContents = true
+  showHeadingAnchors = false
+  showPagination = false
+  showWordCount = false
+  showRelatedContent = false
+  showReadingTime = true
+  showTaxonomies = false
+
+[footer]
+  showScrollToTop = false
+
+[advertisement]
+  preview = false
+  # ID publik dari AdSense. Mengisi ID menyiapkan verifikasi dan ads.txt saja.
+  publisher = ""
+  # Aktifkan setelah situs disetujui dan pengelolaan persetujuan dikonfigurasi.
+  enabled = false
+  articleSlot = ""

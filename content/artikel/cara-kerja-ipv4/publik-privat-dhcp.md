@@ -1,0 +1,37 @@
+---
+title: "Kenapa alamat IP ponsel saya sama dengan milik tetangga?"
+description: "Alamat privat bisa dipakai berulang kali di jaringan terpisah. Kenali tiga rentangnya dan cara DHCP membagikan alamat ketika ponsel tersambung ke Wi-Fi."
+summary: "Alamat privat bisa dipakai berulang kali di jaringan terpisah. Kenali tiga rentangnya dan cara DHCP membagikan alamat ketika ponsel tersambung ke Wi-Fi."
+weight: 2
+categories: ["Edu"]
+tags: ["DHCP","IP privat"]
+draft: false
+coverArt: serverpic
+homeOrder: 11
+---
+
+Di rumahmu, ponsel mendapat alamat `192.168.1.20`. Di rumah sebelah, ponsel temanmu juga mendapat `192.168.1.20`. Selama dua jaringan itu terpisah, tidak ada yang perlu berebut alamat.
+
+Bayangkan kamar nomor 20 di dua apartemen. Resepsionis di gedung pertama tahu persis kamar mana yang dimaksud ketika penghuni menelepon. Kurir dari luar perlu tahu alamat gedungnya juga.
+
+## Kenali tiga kelompok alamat privat
+
+[RFC 1918](https://www.rfc-editor.org/rfc/rfc1918.html#section-3) mencadangkan tiga rentang alamat IPv4 untuk jaringan privat.
+
+| Mulai | Sampai |
+| --- | --- |
+| `10.0.0.0` | `10.255.255.255` |
+| `172.16.0.0` | `172.31.255.255` |
+| `192.168.0.0` | `192.168.255.255` |
+
+Rentang kedua sering membingungkan. Alamat `172.31.1.10` termasuk privat, sedangkan `172.32.1.10` sudah berada di luar ketiga rentang tadi. Melihat angka 172 di depan saja belum cukup.
+
+## Siapa yang membagikan alamat di jaringan?
+
+Ketika ponsel tersambung ke Wi-Fi, biasanya ada layanan bernama DHCP di router yang menawarkan alamat yang tersedia. Ponsel juga bisa mendapat informasi tentang batas jaringan, alamat router yang dipakai untuk menuju jaringan lain, dan server DNS.
+
+Dalam [pembagian alamat secara dinamis lewat DHCP](https://www.rfc-editor.org/rfc/rfc2131.html#section-3.1), alamat dipinjamkan untuk jangka waktu tertentu. Ponsel bisa memperpanjang masa pinjam. Karena itu, mematikan lalu menyalakan Wi-Fi belum tentu membuat angkanya berubah.
+
+Kalau ingin melihat perbedaannya, buka detail Wi-Fi di dua perangkat yang tersambung ke jaringan rumah yang sama. Bandingkan kolom **alamat IP** dan **router** atau **gateway**. Alamat perangkat biasanya berbeda. Alamat router sering kali sama karena keduanya memakai jalur keluar yang sama.
+
+Untuk melihat bagaimana router membagikan alamat ke perangkat di rumah, cari pembahasan IPv4 di [kanal Amatiran](https://www.youtube.com/@amatiran_net/videos).
