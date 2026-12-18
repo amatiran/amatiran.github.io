@@ -29,7 +29,7 @@ smartTOC = false
 [advertisement]
   preview = false
   # ID publik dari AdSense. Mengisi ID menyiapkan verifikasi dan ads.txt saja.
-  publisher = ""
+  publisher = "pub-1773420237847407"
   # Aktifkan setelah situs disetujui dan pengelolaan persetujuan dikonfigurasi.
   enabled = false
   articleSlot = ""
