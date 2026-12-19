@@ -5,7 +5,8 @@
     {{- $file := resources.FromString "ads.txt" (printf "google.com, %s, DIRECT, f08c47fec0942fa0\n" $publisher) -}}
     {{- $file.Publish -}}
   {{- end }}
-  {{- if and site.Params.advertisement.enabled .IsPage (eq .Section "artikel") }}
+  {{- $editorial := and (eq .Section "artikel") (or .IsPage .Params.topic) -}}
+  {{- if and site.Params.advertisement.enabled (or .IsHome $editorial) }}
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{{ $publisher }}" crossorigin="anonymous"></script>
   {{- end }}
 {{- end }}

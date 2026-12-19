@@ -1,7 +1,7 @@
 {{ $ads := site.Params.advertisement }}
 {{ if and $ads.preview (not hugo.IsProduction) }}
   <aside aria-label="Simulasi iklan" class="mockad">Iklan</aside>
-{{ else if and hugo.IsProduction $ads.enabled (eq .Section "artikel") }}
+{{ else if and hugo.IsProduction $ads.enabled $ads.articleSlot (eq .Section "artikel") }}
   <aside class="ad-unit" aria-label="Iklan">
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-{{ partialCached "publisher.html" . }}"
          data-ad-slot="{{ $ads.articleSlot }}" data-ad-format="auto" data-full-width-responsive="true"></ins>

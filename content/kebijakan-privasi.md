@@ -24,7 +24,7 @@ Kamu dapat menghapus penanda satu per satu di menu **Tersimpan**, menghapus data
 
 {{< status-iklan >}}
 
-Apabila iklan diaktifkan, vendor pihak ketiga, termasuk Google, dapat menggunakan cookie untuk menayangkan iklan berdasarkan kunjunganmu sebelumnya ke amatiran.net atau situs lain. Cookie iklan Google memungkinkan Google dan mitranya menayangkan iklan yang disesuaikan dengan aktivitas tersebut, bergantung pada pilihan privasimu dan persetujuan yang berlaku.
+Saat menayangkan iklan, vendor pihak ketiga, termasuk Google, dapat menggunakan cookie berdasarkan kunjunganmu sebelumnya ke amatiran.net atau situs lain. Cookie iklan Google memungkinkan Google dan mitranya menyesuaikan iklan dengan aktivitas tersebut, bergantung pada pilihan privasimu dan persetujuan yang berlaku.
 
 Google dan mitra periklanan dapat menempatkan dan membaca cookie di browser, menggunakan suar web (*web beacon*), serta mengumpulkan atau menerima data seperti alamat IP, pengenal perangkat, informasi browser, dan alamat halaman. Data tersebut dapat digunakan untuk menayangkan iklan, mengukur kinerja, membatasi frekuensi tayangan, serta mendeteksi penipuan dan penyalahgunaan.
 

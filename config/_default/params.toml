@@ -30,6 +30,7 @@ smartTOC = false
   preview = false
   # ID publik dari AdSense. Mengisi ID menyiapkan verifikasi dan ads.txt saja.
   publisher = "pub-1773420237847407"
-  # Aktifkan setelah situs disetujui dan pengelolaan persetujuan dikonfigurasi.
-  enabled = false
+  # Muat skrip AdSense pada situs produksi. Iklan Otomatis diatur di dasbor.
+  enabled = true
+  # Isi hanya jika ingin menambahkan unit manual pada halaman artikel.
   articleSlot = ""

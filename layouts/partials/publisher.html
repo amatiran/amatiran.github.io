@@ -3,7 +3,10 @@
 {{- if and $publisher (not (findRE "^pub-[0-9]{16}$" $publisher)) -}}
   {{- errorf "ID penayang harus berupa pub- diikuti 16 digit." -}}
 {{- end -}}
-{{- if and $ads.enabled (or (not $publisher) (not (findRE "^[0-9]+$" (string $ads.articleSlot)))) -}}
-  {{- errorf "Isi publisher dan articleSlot sebelum mengaktifkan iklan." -}}
+{{- if and $ads.enabled (not $publisher) -}}
+  {{- errorf "Isi publisher sebelum mengaktifkan skrip AdSense." -}}
+{{- end -}}
+{{- if and $ads.articleSlot (not (findRE "^[0-9]+$" (string $ads.articleSlot))) -}}
+  {{- errorf "Isi articleSlot dengan nomor unit iklan atau biarkan kosong." -}}
 {{- end -}}
 {{- return $publisher -}}
