@@ -19,6 +19,8 @@ Yang satu menampilkan harga minuman, yang lain berisi nomor telepon. Saat mencar
 
 Nama di atas memakai akhiran `.example` khusus untuk ilustrasi. Kamu bisa mencoba perbandingan serupa dengan membuka dua tulisan di situs yang sama.
 
+{{< ilustrasi "url-dns" "Bagian mana yang dicari lewat DNS?" "Kedua URL memakai nama host kedai.example. Bagian setelahnya menentukan halaman yang diminta ke server." >}}
+
 ## Nama server dan halaman yang diminta
 
 Dalam URL pertama, `https` menunjukkan cara browser berkomunikasi dengan server. Nama `kedai.example` disebut *hostname*. Bagian `/menu` disebut *path* dan memberi tahu server halaman mana yang diminta melalui HTTP.

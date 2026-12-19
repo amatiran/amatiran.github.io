@@ -19,6 +19,7 @@ Buka [localhost:1313](http://localhost:1313/). Gunakan `hugo server -D` untuk me
 - Untuk membuat draf, jalankan `hugo new content artikel/cara-kerja-url-browser/judul-baru.md`. Isi judul, deskripsi, dan tanggal terbit yang benar. Periksa tautan antarartikel sebelum mengubah `draft` menjadi `false`.
 - Atur urutan artikel dalam topik lewat `weight` dan urutan di beranda lewat `homeOrder`. Pilih `coverArt` dari ID ilustrasi di `assets/illustrations.svg`. Pilihan utama beranda diatur lewat `homepage.featured` di `config/_default/params.toml`.
 - Tautan penutup topik mesin pencari mengarah ke video lengkap. Untuk browser, IPv4, serta CCTV dan IoT, ganti tautan daftar video kanal di akhir artikel dan pengantar setelah URL resmi masing-masing tersedia.
+- Untuk menyisipkan diagram, simpan SVG buatan sendiri di `assets/diagram/` lalu tambahkan `{{< ilustrasi "nama-berkas-tanpa-ekstensi" "Judul" "Keterangan yang menjelaskan isi gambar." >}}` di antara dua paragraf. Gunakan warna tema agar diagram terbaca di kedua mode. Setiap diagram memiliki tautan langsung `#ilustrasi-nama-berkas-tanpa-ekstensi`.
 - Tata letak Amatiran ada di `layouts/`. Tampilan dan interaksi ada di `assets/css/custom.css` serta `assets/js/amatiran.js`. Jika memperbarui tema di `themes/blowfish/`, pertahankan favicon Amatiran dan periksa kembali navigasi, kedua tema warna, dan penempatan iklan.
 
 ## GitHub Pages

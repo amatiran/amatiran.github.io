@@ -24,6 +24,8 @@ TCP menyediakan aliran data yang berurutan. Sebelum pertukaran data berlangsung,
 
 Selama koneksi berlangsung, nomor urut membantu penerima menyusun data yang datang tidak berurutan. Data yang hilang bisa dikirim ulang. [Spesifikasi TCP](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5) memuat contoh pertukaran ketiga pesan ini.
 
+{{< ilustrasi "tcp-tls-handshake" "Tiga pesan pembuka TCP" "Perangkat memulai sambungan, server menjawab, lalu perangkat mengonfirmasi. Pemeriksaan sertifikat dilakukan lewat TLS." >}}
+
 ## Mengapa masih perlu sertifikat?
 
 Saat menyiapkan TLS, browser memeriksa apakah nama situs cocok dengan sertifikat, apakah sertifikat masih berlaku, dan apakah rantai penerbitnya bisa dipercaya. Server juga membuktikan bahwa ia menguasai kunci yang sesuai. Kedua pihak membentuk kunci sesi untuk melindungi data yang akan dikirim.

@@ -26,6 +26,8 @@ Misalnya router memilih port luar `51000` saat ponsel menghubungi server STUN. K
 
 [TURN](https://www.rfc-editor.org/rfc/rfc8656.html#section-3) menyediakan alamat di server yang bisa meneruskan paket. Perjalanannya jadi melibatkan satu pihak tambahan, tetapi panggilan bisa tetap berlangsung.
 
+{{< ilustrasi "turn-ice-video-call" "Dua jalur untuk satu panggilan" "ICE bisa menguji jalur langsung dan jalur melalui server TURN. Pada jalur kedua, server ikut meneruskan data." >}}
+
 ## Siapa yang menentukan jalurnya?
 
 Prosedur bernama [ICE](https://www.rfc-editor.org/rfc/rfc8445.html#section-2) memasangkan pilihan alamat dari kedua sisi, mengurutkannya berdasarkan prioritas, lalu menguji pasangan yang bisa dipakai. Jalur melalui perantara dapat disiapkan sejak awal, sehingga aplikasi tidak harus menunggu semua upaya langsung gagal sebelum menyiapkan alternatif.

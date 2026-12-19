@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 241" aria-hidden="true" focusable="false">
+  <g transform="translate(23.5 47.5) scale(1.313)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="11" y="3" width="26" height="42" rx="5"/>
+  <path d="M21 8h6m-5 32h4"/>
+  <path d="m18 23 4 4 8-9"/>
+  </g>
+  <g transform="translate(433.5 47.5) scale(1.313)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="11" y="3" width="26" height="42" rx="5"/>
+  <path d="M21 8h6m-5 32h4"/>
+  <path d="m18 23 4 4 8-9"/>
+  </g>
+  <path d="M100 75L420 75" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M410.8 69 L420 75 410.8 81" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M420 89L100 89" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M109.2 95 L100 89 109.2 83" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text text-anchor="middle" x="260" y="51" font-size="24" font-weight="730" fill="var(--brand)">Langsung</text>
+  <path d="M55 122Q55 172 115 172H209" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+  <path d="M465 122Q465 172 405 172H311" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+  <circle cx="260" cy="171" r="36" fill="var(--diagram-soft-b)"/>
+  <g transform="translate(237 148) scale(0.958)" stroke="var(--diagram-b)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="5" y="6" width="38" height="15" rx="4"/>
+  <rect x="5" y="27" width="38" height="15" rx="4"/>
+  <path d="M12 13.5h1m6 0h1m8 0h8M12 34.5h1m6 0h1m8 0h8"/>
+  </g>
+  <text text-anchor="middle" x="260" y="234" font-size="22" font-weight="730" fill="var(--diagram-b)">Lewat TURN</text>
+</svg>

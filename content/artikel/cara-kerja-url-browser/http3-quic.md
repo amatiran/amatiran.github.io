@@ -33,6 +33,8 @@ Yang tercantum di situ adalah lokasi foto. Kalau belum punya salinannya, browser
 
 MDN menyediakan [daftar kode status HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) untuk memeriksa respons lain.
 
+{{< ilustrasi "http3-quic" "Dua permintaan pada satu halaman" "Server menemukan halaman tas, tetapi tidak menemukan berkas fotonya. Tiap permintaan punya kode respons sendiri." >}}
+
 ## Apakah semua foto harus mengantre?
 
 HTTP/2 bisa mengirim beberapa respons melalui satu koneksi TCP. Kalau sebagian data TCP hilang, data yang datang setelahnya bisa ikut menunggu sampai urutannya lengkap, termasuk data untuk foto lain.

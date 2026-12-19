@@ -22,6 +22,8 @@ Setelah posisi dihitung, browser menyiapkan gambar teks, latar, dan elemen lain 
 
 Kalau belum ada ruang untuk poster, jadwal bisa menempati tempat yang seharusnya diisi gambar. Saat poster selesai dimuat, browser menghitung ulang posisi elemen di bawahnya. Di situlah jadwal bergeser.
 
+{{< ilustrasi "rendering-path" "Saat poster tiba, tombol ikut turun" "Tanpa ruang yang disiapkan untuk poster, tombol Pilih kursi berpindah dari posisi semula ke bawah gambar." >}}
+
 ## Menyediakan tempat untuk poster
 
 Misalnya poster asli berukuran 800 × 1.200 piksel. Pembuat halaman bisa mencantumkan ukurannya langsung di HTML.

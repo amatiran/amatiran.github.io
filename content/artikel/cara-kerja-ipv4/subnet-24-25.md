@@ -24,6 +24,8 @@ Dalam contoh ini, tiga kelompok pertama sama-sama `192.168.1`. Ponsel menganggap
 
 Kita pakai satu bit tambahan untuk membedakan dua jaringan. Masing-masing punya 128 kombinasi alamat, termasuk alamat jaringan dan *broadcast*.
 
+{{< ilustrasi "subnet-24-25" "Satu rentang, dua cara membaginya" "Ponsel .20 dan printer .150 satu jaringan pada /24. Batas baru di antara .127 dan .128 memisahkan keduanya pada /25." >}}
+
 | Jaringan | Rentang angka terakhir | Perangkat contoh |
 | --- | --- | --- |
 | `192.168.1.0/25` | 0 sampai 127 | Ponsel kasir di `.20` |

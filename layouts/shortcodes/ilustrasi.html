@@ -1,0 +1,26 @@
+{{- $id := .Get 0 -}}
+<figure id="ilustrasi-{{ $id }}" class="diagram" aria-label="{{ .Get 1 }}">
+  <div class="diagram-title">{{ .Get 1 }}</div>
+  {{ if eq $id "ipv4-32bit" }}
+    <fieldset class="octet" disabled>
+      <legend>Nyalakan atau matikan tiap bit</legend>
+      <div class="bit-row">
+        {{ range slice 128 64 32 16 8 4 2 1 }}
+          <label>
+            <input type="checkbox" checked value="{{ . }}" aria-label="Bit bernilai {{ . }}">
+            <span aria-hidden="true"></span>
+            {{ . }}
+          </label>
+        {{ end }}
+      </div>
+      <output aria-live="polite">11111111 = 255</output>
+    </fieldset>
+  {{ else }}
+    {{ with resources.Get (printf "diagram/%s.svg" $id) }}
+      {{ .Content | safeHTML }}
+    {{ else }}
+      {{ errorf "Diagram %s tidak ditemukan di %s" $id $.Position }}
+    {{ end }}
+  {{ end }}
+  <figcaption>{{ .Get 2 }}</figcaption>
+</figure>

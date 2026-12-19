@@ -203,3 +203,16 @@ if (clearPreferences) {
     }
   });
 }
+
+// Satu oktet IPv4. Nilai tiap sakelar mengikuti posisi bitnya.
+for (const octet of document.querySelectorAll(".diagram .octet")) {
+  const bits = [...octet.querySelectorAll("input")];
+  const result = octet.querySelector("output");
+  function updateOctet() {
+    const binary = bits.map((bit) => (bit.checked ? "1" : "0")).join("");
+    result.value = `${binary} = ${parseInt(binary, 2)}`;
+  }
+  octet.disabled = false;
+  octet.addEventListener("change", updateOctet);
+  updateOctet();
+}

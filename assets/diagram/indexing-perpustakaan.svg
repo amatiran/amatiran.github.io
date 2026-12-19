@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 254" aria-hidden="true" focusable="false">
+  <rect x="213" y="9" width="88" height="235" rx="16" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="257" y="48" font-size="26" font-weight="730" fill="var(--brand)">A</text>
+  <text text-anchor="middle" x="353" y="48" font-size="26" font-weight="730" fill="var(--ink)">B</text>
+  <text text-anchor="middle" x="449" y="48" font-size="26" font-weight="730" fill="var(--ink)">C</text>
+  <text text-anchor="start" x="34" y="98" font-size="23" font-weight="700" fill="var(--ink)">kopi</text>
+  <circle cx="257" cy="90" r="19" fill="var(--brand)"/>
+  <path d="M249 90l6 6 10-12" fill="none" stroke="var(--paper)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="353" cy="90" r="19" fill="var(--diagram-b)"/>
+  <path d="M345 90l6 6 10-12" fill="none" stroke="var(--paper)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="449" cy="90" r="19" fill="var(--diagram-b)"/>
+  <path d="M441 90l6 6 10-12" fill="none" stroke="var(--paper)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text text-anchor="start" x="34" y="157" font-size="23" font-weight="700" fill="var(--ink)">sendok</text>
+  <circle cx="257" cy="149" r="19" fill="var(--brand)"/>
+  <path d="M249 149l6 6 10-12" fill="none" stroke="var(--paper)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M345 149h16" fill="none" stroke="var(--sub)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="449" cy="149" r="19" fill="var(--diagram-b)"/>
+  <path d="M441 149l6 6 10-12" fill="none" stroke="var(--paper)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text text-anchor="start" x="34" y="216" font-size="23" font-weight="700" fill="var(--ink)">timbangan</text>
+  <circle cx="257" cy="208" r="19" fill="var(--brand)"/>
+  <path d="M249 208l6 6 10-12" fill="none" stroke="var(--paper)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="353" cy="208" r="19" fill="var(--diagram-b)"/>
+  <path d="M345 208l6 6 10-12" fill="none" stroke="var(--paper)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M441 208h16" fill="none" stroke="var(--sub)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

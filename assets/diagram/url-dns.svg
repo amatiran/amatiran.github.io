@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 210" aria-hidden="true" focusable="false">
+  <rect x="117" y="15" width="244" height="122" rx="16" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="65" y="60" font-size="23" font-weight="730" fill="var(--sub)">https://</text>
+  <text text-anchor="middle" x="65" y="111" font-size="23" font-weight="730" fill="var(--sub)">https://</text>
+  <text text-anchor="middle" x="239" y="60" font-size="25" font-weight="730" fill="var(--brand)">kedai.example</text>
+  <text text-anchor="middle" x="239" y="111" font-size="25" font-weight="730" fill="var(--brand)">kedai.example</text>
+  <text text-anchor="start" x="374" y="60" font-size="25" font-weight="750" fill="var(--diagram-b)">/menu</text>
+  <text text-anchor="start" x="374" y="111" font-size="25" font-weight="750" fill="var(--diagram-b)">/kontak</text>
+  <path d="M119 145v9h240v-9" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M376 145v9h102v-9" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text text-anchor="middle" x="239" y="190" font-size="23" font-weight="730" fill="var(--brand)">Nama host</text>
+  <text text-anchor="middle" x="427" y="190" font-size="23" font-weight="730" fill="var(--diagram-b)">Jalur</text>
+</svg>

@@ -26,6 +26,8 @@ Kalau dihitung dari nol, pola terakhir bernilai tujuh. Tambahkan satu sakelar da
 
 Di alamat IPv4, setiap kelompok angka di antara titik mewakili **delapan bit**. Delapan sakelar memberi 256 pola. Karena kita mulai dari nol, angka terakhirnya 255. Jadi alamat pertama tadi sesuai format IPv4, meski dalam jaringan tertentu alamat itu punya fungsi khusus.
 
+{{< ilustrasi "ipv4-32bit" "Berapa nilai delapan bit ini?" "Setiap bit yang menyala menambahkan angka di bawahnya. Jika semuanya menyala, jumlahnya 255." >}}
+
 | Desimal | Biner |
 | --- | --- |
 | 0 | `00000000` |

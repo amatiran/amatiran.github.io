@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 247" aria-hidden="true" focusable="false">
+  <g transform="translate(51 10) scale(0.958)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="7" y="7" width="34" height="26" rx="3"/>
+  <path d="M7 33 3 39q0 2 4 2h34q4 0 4-2l-4-6M20 37h8M15 20h18m-6-6 6 6-6 6"/>
+  </g>
+  <g transform="translate(423 10) scale(0.958)" stroke="var(--diagram-b)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="5" y="6" width="38" height="15" rx="4"/>
+  <rect x="5" y="27" width="38" height="15" rx="4"/>
+  <path d="M12 13.5h1m6 0h1m8 0h8M12 34.5h1m6 0h1m8 0h8"/>
+  </g>
+  <text text-anchor="middle" x="74" y="84" font-size="21" font-weight="730" fill="var(--ink)">Perangkat</text>
+  <text text-anchor="middle" x="446" y="84" font-size="21" font-weight="730" fill="var(--ink)">Server</text>
+  <path d="M74 98V236" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+  <path d="M446 98V236" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+  <path d="M85 116L435 116" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M425.8 110 L435 116 425.8 122" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="184.5" y="94" width="151" height="44" rx="12" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="260" y="124" font-size="22" font-weight="730" fill="var(--brand)">SYN</text>
+  <path d="M435 167L85 167" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94.2 173 L85 167 94.2 161" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="184.5" y="145" width="151" height="44" rx="12" fill="var(--diagram-soft-b)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="260" y="175" font-size="22" font-weight="730" fill="var(--diagram-b)">SYN-ACK</text>
+  <path d="M85 218L435 218" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M425.8 212 L435 218 425.8 224" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="184.5" y="196" width="151" height="44" rx="12" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="260" y="226" font-size="22" font-weight="730" fill="var(--brand)">ACK</text>
+</svg>

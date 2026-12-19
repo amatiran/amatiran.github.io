@@ -22,6 +22,8 @@ Sebagian perangkat rumah pintar memakai protokol MQTT untuk bertukar pesan denga
 
 Melalui sambungan seperti ini, layanan dapat menerima kabar tentang gerakan di teras, lalu mengirim pemberitahuan ke ponsel. Pada model tertentu, sambungan yang sama juga bisa membawa perintah untuk menggerakkan kamera.
 
+{{< ilustrasi "jalur-keluar-cloud-relay" "Ketika ada gerakan di teras" "Notifikasi membawa satu kabar. Untuk menonton langsung, ponsel perlu menerima gambar baru terus-menerus." >}}
+
 ## Apa yang ditunggu saat kita mengetuk notifikasi?
 
 Untuk menonton kondisi pagar saat ini, aplikasi perlu menerima aliran gambar dari kamera. Dalam [contoh implementasi kamera Tuya](https://developer.tuya.com/en/docs/app-development/streaming?id=Kceuftys3the1), aplikasi membentuk koneksi dengan kamera sebelum memulai tayangan langsung. Sistem lain bisa memakai server perantara untuk meneruskan gambar.

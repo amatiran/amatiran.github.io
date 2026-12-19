@@ -34,6 +34,8 @@ Untuk pencarian “kopi sendok timbangan”, hanya A yang muncul di ketiga baris
 
 Mesin pencari sungguhan juga menilai makna dan konteks. Kalau seseorang ingin membeli timbangan untuk menakar kopi sesendok demi sesendok, tulisan B mungkin lebih membantu meskipun kata “sendok” tidak muncul di judulnya.
 
+{{< ilustrasi "indexing-perpustakaan" "Judul mana yang memuat ketiga kata?" "Hanya judul A yang memuat kopi, sendok, dan timbangan sekaligus." >}}
+
 ## Satu tulisan bisa punya dua alamat
 
 Misalnya resep A tersedia di `/kopi` dan `/kopi?cetak=1`. Isinya sama, hanya tata letaknya yang berbeda. Google bisa mengelompokkan keduanya dan memilih satu alamat utama yang disebut *canonical*.

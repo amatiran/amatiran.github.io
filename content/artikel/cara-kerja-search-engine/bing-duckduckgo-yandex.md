@@ -26,6 +26,8 @@ DuckDuckGo punya perayap dan indeks sendiri. Dalam [penjelasan tentang sumber ha
 
 Karena sumbernya beririsan, menemukan beberapa tautan yang sama di dua layanan cukup wajar. Urutannya tetap bisa berbeda.
 
+{{< ilustrasi "bing-duckduckgo-yandex" "Alamat sama, urutan berbeda" "Contoh dua daftar untuk kueri yang sama. Artikel A dan B muncul di keduanya, sementara posisi dan hasil ketiganya berbeda." >}}
+
 ## Saat pemilik situs mengubah isi halaman
 
 Sebagian mesin pencari menerima pemberitahuan perubahan lewat [IndexNow](https://www.indexnow.org/faq). Misalnya, sebuah kedai bisa memberi tahu bahwa halaman menunya baru diperbarui. Penerima pemberitahuan masih perlu memeriksa halaman itu dan memutuskan apakah akan memperbarui indeks.

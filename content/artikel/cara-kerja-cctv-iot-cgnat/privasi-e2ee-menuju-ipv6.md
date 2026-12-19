@@ -22,6 +22,8 @@ Pada sistem dengan [enkripsi ujung ke ujung](https://ring.com/support/articles/m
 
 Jadi, mengetahui bahwa rekaman melewati server saja belum menjawab siapa yang bisa melihat isi rekaman.
 
+{{< ilustrasi "privasi-e2ee-menuju-ipv6" "Apa yang bisa dilihat server perantara?" "Pada contoh pertama server membuka gambar sebelum mengirimnya lagi. Pada contoh kedua, gambar tetap terkunci di server." >}}
+
 ## Tiga hal yang perlu dicari di dokumentasi kamera
 
 **Cakupan perlindungan.** Periksa penjelasan untuk tayangan langsung, rekaman yang disimpan di server, suara, dan gambar kecil di notifikasi. Keterangan tentang salah satunya belum tentu berlaku untuk yang lain.

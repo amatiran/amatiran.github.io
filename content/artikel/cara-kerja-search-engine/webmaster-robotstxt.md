@@ -18,6 +18,8 @@ Kalau resep kopi yang kamu harapkan muncul di Google, mulai dari baris kedua. Pa
 
 Berkas `robots.txt` berisi petunjuk tentang bagian situs yang boleh dirayapi. Ketika Google mendapat `404` untuk berkas ini, Google menganggap tidak ada pembatasan perayapan dari `robots.txt`. Halaman resep tetap bisa diminta.
 
+{{< ilustrasi "webmaster-robotstxt" "Dua alamat, dua arti 404" "Jika robots.txt tidak ditemukan, Google masih bisa meminta resep. Jika halaman resep memberi 404, isinya tidak tersedia di alamat itu." >}}
+
 Respons `503` punya arti lain. Server sedang tidak bisa melayani permintaan, padahal mungkin saja ada aturan yang seharusnya dibaca. Dalam [dokumentasi penanganan robots.txt](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec), Google menjelaskan bahwa selama 12 jam pertama setelah kegagalan seperti ini, perayapan situs dihentikan sementara dan pengambilan berkas terus dicoba. Jika masalah berlanjut, salinan terakhir yang berhasil diambil bisa digunakan.
 
 ## Mengapa alamat yang diblokir masih bisa muncul?

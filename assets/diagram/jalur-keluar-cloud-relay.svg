@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 204" aria-hidden="true" focusable="false">
+  <g transform="translate(19.5 28.5) scale(0.979)" stroke="var(--diagram-b)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="M12 20a12 12 0 0 1 24 0q0 11 6 14H6q6-3 6-14ZM20 40q4 7 8 0M24 4v4M4 17q0-6 5-10m35 10q0-6-5-10"/>
+  </g>
+  <g transform="translate(19.5 133.5) scale(0.979)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="3" y="8" width="42" height="32" rx="6"/>
+  <path d="m20 17 11 7-11 7Z"/>
+  </g>
+  <text text-anchor="start" x="89" y="39" font-size="21" font-weight="750" fill="var(--diagram-b)">Notifikasi</text>
+  <text text-anchor="start" x="89" y="141" font-size="21" font-weight="750" fill="var(--brand)">Tayangan langsung</text>
+  <path d="M91 73L490 73" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480.8 67 L490 73 480.8 79" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M91 176L490 176" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480.8 170 L490 176 480.8 182" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="197" y="51" width="174" height="44" rx="12" fill="var(--diagram-soft-b)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="284" y="81" font-size="20" font-weight="730" fill="var(--diagram-b)">Ada gerakan</text>
+  <rect x="101" y="154" width="48" height="44" rx="9" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <g transform="translate(109 160) scale(0.667)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="3" y="5" width="42" height="38" rx="5"/>
+  <path d="m4 35 12-12 12 12 6-6 10 10"/>
+  <circle cx="32" cy="16" r="4"/>
+  </g>
+  <rect x="169" y="154" width="48" height="44" rx="9" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <g transform="translate(177 160) scale(0.667)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="3" y="5" width="42" height="38" rx="5"/>
+  <path d="m4 35 12-12 12 12 6-6 10 10"/>
+  <circle cx="32" cy="16" r="4"/>
+  </g>
+  <rect x="237" y="154" width="48" height="44" rx="9" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <g transform="translate(245 160) scale(0.667)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="3" y="5" width="42" height="38" rx="5"/>
+  <path d="m4 35 12-12 12 12 6-6 10 10"/>
+  <circle cx="32" cy="16" r="4"/>
+  </g>
+  <rect x="305" y="154" width="48" height="44" rx="9" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <g transform="translate(313 160) scale(0.667)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="3" y="5" width="42" height="38" rx="5"/>
+  <path d="m4 35 12-12 12 12 6-6 10 10"/>
+  <circle cx="32" cy="16" r="4"/>
+  </g>
+  <rect x="373" y="154" width="48" height="44" rx="9" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <g transform="translate(381 160) scale(0.667)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="3" y="5" width="42" height="38" rx="5"/>
+  <path d="m4 35 12-12 12 12 6-6 10 10"/>
+  <circle cx="32" cy="16" r="4"/>
+  </g>
+</svg>

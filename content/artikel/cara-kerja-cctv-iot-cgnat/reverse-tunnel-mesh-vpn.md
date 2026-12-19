@@ -28,6 +28,8 @@ Dengan *mesh VPN* seperti Tailscale, ponsel dan komputer rumah bisa bergabung da
 
 Jika jaringan memungkinkan, keduanya bisa berkomunikasi langsung. Kalau jalur langsung sulit dibentuk, [Tailscale juga mendukung sambungan lewat perantara](https://tailscale.com/docs/reference/connection-types) untuk meneruskan paket terenkripsi.
 
+{{< ilustrasi "reverse-tunnel-mesh-vpn" "Dua cara membuka dasbor rumah" "Tunnel meneruskan permintaan ke aplikasi. Pada mesh VPN, akses bergantung pada perangkat yang bergabung dan izin jaringan." >}}
+
 ## Di mana rekaman disimpan?
 
 Kalau rekaman tersimpan di komputer yang sudah terhubung ke VPN, kamu bisa mengakses layanan di komputer itu sesuai izin yang diberikan. Namun, kalau rekaman hanya tersedia di kamera dengan alamat lokal tersendiri, memasang VPN di komputer belum otomatis membuat kamera ikut terjangkau.

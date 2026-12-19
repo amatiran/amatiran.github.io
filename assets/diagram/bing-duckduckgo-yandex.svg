@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 235" aria-hidden="true" focusable="false">
+  <text text-anchor="middle" x="116" y="32" font-size="22" font-weight="730" fill="var(--ink)">Pencarian 1</text>
+  <text text-anchor="middle" x="404" y="32" font-size="22" font-weight="730" fill="var(--ink)">Pencarian 2</text>
+  <path d="M202 79C265 79 255 137 318 137" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M202 137C265 137 255 79 318 79" fill="none" stroke="var(--diagram-b)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+  <rect x="30.5" y="57" width="171" height="44" rx="12" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="116" y="87" font-size="22" font-weight="730" fill="var(--brand)">Artikel A</text>
+  <rect x="30.5" y="115" width="171" height="44" rx="12" fill="var(--diagram-soft-b)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="116" y="145" font-size="22" font-weight="730" fill="var(--diagram-b)">Artikel B</text>
+  <rect x="30.5" y="173" width="171" height="44" rx="12" fill="var(--paper)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="116" y="203" font-size="22" font-weight="730" fill="var(--sub)">Artikel C</text>
+  <rect x="318.5" y="57" width="171" height="44" rx="12" fill="var(--diagram-soft-b)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="404" y="87" font-size="22" font-weight="730" fill="var(--diagram-b)">Artikel B</text>
+  <rect x="318.5" y="115" width="171" height="44" rx="12" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="404" y="145" font-size="22" font-weight="730" fill="var(--brand)">Artikel A</text>
+  <rect x="318.5" y="173" width="171" height="44" rx="12" fill="var(--paper)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="404" y="203" font-size="22" font-weight="730" fill="var(--sub)">Artikel D</text>
+</svg>

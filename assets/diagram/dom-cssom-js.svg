@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" aria-hidden="true" focusable="false">
+  <rect x="15" y="9" width="234" height="202" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text text-anchor="middle" x="132" y="48" font-size="22" font-weight="730" fill="var(--ink)">Belum siap</text>
+  <rect x="49" y="77" width="166" height="44" rx="12" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="132" y="107" font-size="22" font-weight="730" fill="var(--brand)">Tambah</text>
+  <g transform="translate(160.5 106.5) scale(0.729)" stroke="var(--ink)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="M11 5 40 25l-14 2 8 13-6 4-8-14-9 11Z"/>
+  </g>
+  <g transform="translate(51 154) scale(0.750)" stroke="var(--sub)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="M9 15h30l4 28H5ZM16 20v-9a8 8 0 0 1 16 0v9m-13 9h10m-5-5v10"/>
+  </g>
+  <text text-anchor="middle" x="156" y="181" font-size="22" font-weight="730" fill="var(--sub)">0 barang</text>
+  <rect x="271" y="9" width="234" height="202" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <text text-anchor="middle" x="388" y="48" font-size="22" font-weight="730" fill="var(--ink)">Klik ditangani</text>
+  <rect x="305" y="77" width="166" height="44" rx="12" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="388" y="107" font-size="22" font-weight="730" fill="var(--brand)">Tambah</text>
+  <g transform="translate(416.5 106.5) scale(0.729)" stroke="var(--ink)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="M11 5 40 25l-14 2 8 13-6 4-8-14-9 11Z"/>
+  </g>
+  <g transform="translate(307 154) scale(0.750)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="M9 15h30l4 28H5ZM16 20v-9a8 8 0 0 1 16 0v9m-13 9h10m-5-5v10"/>
+  </g>
+  <text text-anchor="middle" x="412" y="181" font-size="22" font-weight="730" fill="var(--brand)">1 barang</text>
+</svg>

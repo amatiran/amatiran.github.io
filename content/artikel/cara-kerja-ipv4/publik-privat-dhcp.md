@@ -14,6 +14,8 @@ Di rumahmu, ponsel mendapat alamat `192.168.1.20`. Di rumah sebelah, ponsel tema
 
 Bayangkan kamar nomor 20 di dua apartemen. Resepsionis di gedung pertama tahu persis kamar mana yang dimaksud ketika penghuni menelepon. Kurir dari luar perlu tahu alamat gedungnya juga.
 
+{{< ilustrasi "publik-privat-dhcp" "Alamat sama di dua rumah" "Kedua ponsel memakai 192.168.1.20. Masing-masing terhubung ke router di rumahnya sendiri." >}}
+
 ## Kenali tiga kelompok alamat privat
 
 [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918.html#section-3) mencadangkan tiga rentang alamat IPv4 untuk jaringan privat.

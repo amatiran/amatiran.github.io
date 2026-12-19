@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 195" aria-hidden="true" focusable="false">
+  <circle cx="86" cy="58" r="38" fill="var(--surface)"/>
+  <g transform="translate(63 35) scale(0.958)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="11" y="3" width="26" height="42" rx="5"/>
+  <path d="M21 8h6m-5 32h4"/>
+  <path d="m18 23 4 4 8-9"/>
+  </g>
+  <text text-anchor="middle" x="86" y="127" font-size="22" font-weight="730" fill="var(--ink)">Ponsel</text>
+  <text text-anchor="middle" x="86" y="155" font-size="20" font-weight="600" fill="var(--sub)">192.168.1.20</text>
+  <circle cx="260" cy="58" r="38" fill="var(--diagram-soft-b)"/>
+  <g transform="translate(237 35) scale(0.958)" stroke="var(--diagram-b)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="3" y="28" width="42" height="13" rx="4"/>
+  <path d="M8 28V12m32 16V12M10 34h1m5 0h1m10 0h10M13 9q11-10 22 0M17 15q7-6 14 0M22 21q2-2 4 0"/>
+  </g>
+  <text text-anchor="middle" x="260" y="127" font-size="22" font-weight="730" fill="var(--ink)">WAN router</text>
+  <text text-anchor="middle" x="260" y="155" font-size="20" font-weight="600" fill="var(--sub)">100.64.8.12</text>
+  <circle cx="434" cy="58" r="38" fill="var(--diagram-soft-c)"/>
+  <g transform="translate(411 35) scale(0.958)" stroke="var(--diagram-c)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="5" y="6" width="38" height="15" rx="4"/>
+  <rect x="5" y="27" width="38" height="15" rx="4"/>
+  <path d="M12 13.5h1m6 0h1m8 0h8M12 34.5h1m6 0h1m8 0h8"/>
+  </g>
+  <text text-anchor="middle" x="434" y="127" font-size="22" font-weight="730" fill="var(--ink)">Di server</text>
+  <text text-anchor="middle" x="434" y="155" font-size="20" font-weight="600" fill="var(--sub)">203.0.113.8</text>
+  <path d="M136 58L210 58" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.8 52 L210 58 200.8 64" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M310 58L384 58" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M374.8 52 L384 58 374.8 64" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

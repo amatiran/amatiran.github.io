@@ -22,6 +22,8 @@ Di sinilah [protokol STUN](https://www.rfc-editor.org/rfc/rfc8489.html#section-2
 
 Misalnya kamera memakai port `5000` di rumah, sedangkan server menerima permintaan dari port `41000` pada alamat publik. Perbedaan itu memberi tahu kita bahwa ada penerjemahan port di sepanjang jalur.
 
+{{< ilustrasi "p2p-stun-hole-punching" "Satu permintaan, dua nomor port" "Kamera mengirim dari port 5000. Server STUN melihat port 41000 setelah penerjemahan di jaringan." >}}
+
 ## Dari bertukar alamat sampai terhubung
 
 Ponsel bisa melakukan pemeriksaan serupa. Dengan bantuan layanan penghubung, kedua perangkat bertukar alamat yang mungkin bisa dipakai untuk saling menjangkau.

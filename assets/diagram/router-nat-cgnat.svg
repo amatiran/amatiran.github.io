@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" aria-hidden="true" focusable="false">
+  <circle cx="73" cy="93" r="38" fill="var(--surface)"/>
+  <g transform="translate(50 70) scale(0.958)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="5" y="6" width="38" height="15" rx="4"/>
+  <rect x="5" y="27" width="38" height="15" rx="4"/>
+  <path d="M12 13.5h1m6 0h1m8 0h8M12 34.5h1m6 0h1m8 0h8"/>
+  </g>
+  <text text-anchor="middle" x="73" y="162" font-size="22" font-weight="730" fill="var(--ink)">Kedai</text>
+  <path d="M116 93H145V56H174" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M145 93V176H174" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="181" y="34" width="118" height="44" rx="12" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="240" y="64" font-size="22" font-weight="730" fill="var(--brand)">40001</text>
+  <rect x="181" y="154" width="118" height="44" rx="12" fill="var(--diagram-soft-b)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="240" y="184" font-size="22" font-weight="730" fill="var(--diagram-b)">40002</text>
+  <path d="M306 56L355 56" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M345.8 50 L355 56 345.8 62" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M306 176L355 176" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M345.8 170 L355 176 345.8 182" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(400.5 17.5) scale(1.146)" stroke="var(--brand)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="11" y="3" width="26" height="42" rx="5"/>
+  <path d="M21 8h6m-5 32h4"/>
+  <path d="m18 23 4 4 8-9"/>
+  </g>
+  <g transform="translate(400.5 136.5) scale(1.146)" stroke="var(--diagram-b)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="7" y="7" width="34" height="26" rx="3"/>
+  <path d="M7 33 3 39q0 2 4 2h34q4 0 4-2l-4-6M20 37h8M15 20h18m-6-6 6 6-6 6"/>
+  </g>
+  <text text-anchor="middle" x="428" y="101" font-size="22" font-weight="730" fill="var(--ink)">Ponsel</text>
+  <text text-anchor="middle" x="428" y="220" font-size="22" font-weight="730" fill="var(--ink)">Laptop</text>
+</svg>

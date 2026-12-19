@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" aria-hidden="true" focusable="false">
+  <text text-anchor="middle" x="127" y="29" font-size="22" font-weight="730" fill="var(--ink)">Belum dimuat</text>
+  <rect x="22" y="47" width="210" height="205" rx="15" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="42" cy="65" r="4" fill="var(--sub)"/>
+  <circle cx="57" cy="65" r="4" fill="var(--sub)"/>
+  <path d="M23 82h208" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="42" y="101" width="170" height="44" rx="12" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="127" y="131" font-size="22" font-weight="730" fill="var(--brand)">Pilih kursi</text>
+  <text text-anchor="middle" x="393" y="29" font-size="22" font-weight="730" fill="var(--ink)">Poster tampil</text>
+  <rect x="288" y="47" width="210" height="205" rx="15" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="308" cy="65" r="4" fill="var(--sub)"/>
+  <circle cx="323" cy="65" r="4" fill="var(--sub)"/>
+  <path d="M289 82h208" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="308" y="95" width="170" height="84" rx="9" fill="var(--diagram-soft-b)" stroke="none" stroke-width="2"/>
+  <g transform="translate(366 110) scale(1.125)" stroke="var(--diagram-b)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="3" y="5" width="42" height="38" rx="5"/>
+  <path d="m4 35 12-12 12 12 6-6 10 10"/>
+  <circle cx="32" cy="16" r="4"/>
+  </g>
+  <rect x="308" y="191" width="170" height="44" rx="12" fill="var(--surface)" stroke="none" stroke-width="2"/>
+  <text text-anchor="middle" x="393" y="221" font-size="22" font-weight="730" fill="var(--brand)">Pilih kursi</text>
+  <path d="M230 123H260V213" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M260 213L284 213" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M274.8 207 L284 213 274.8 219" fill="none" stroke="var(--diagram-b)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

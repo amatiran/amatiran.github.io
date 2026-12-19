@@ -22,6 +22,8 @@ Salah satu cara mengenalkan alamatnya ke mesin pencari adalah mencantumkannya da
 
 Kebalikannya juga berlaku. Menghapus satu alamat dari sitemap tidak membuatnya hilang dari hasil pencarian kalau Google masih bisa menemukannya lewat tautan lain.
 
+{{< ilustrasi "crawling-sitemap" "Dua jalan untuk menemukan resep" "Mesin pencari bisa menemukan alamat resep dari tautan di ulasan atau dari daftar URL di sitemap." >}}
+
 ## Tempat yang pas untuk menyisipkan tautan
 
 Misalnya kamu sudah punya ulasan alat seduh. Di paragraf tentang harga timbangan, pembaca mungkin mulai bertanya apakah alat itu wajib dibeli. Di situlah kamu bisa menyisipkan kalimat sederhana.

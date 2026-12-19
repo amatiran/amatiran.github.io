@@ -22,6 +22,8 @@ Untuk menyusun ringkasan, Google bisa menjalankan beberapa pencarian terkait. Da
 
 Masalahnya, sumber tentang takaran mungkin memakai gelas 200 ml. Sumber tentang lama seduh bisa saja membahas kopi yang digiling lebih kasar. Masing-masing petunjuk masuk akal ketika dibaca bersama kondisi percobaannya.
 
+{{< ilustrasi "ai-result-seo" "Dua sendok untuk gelas sebesar apa?" "Dengan jumlah kopi yang sama, 300 ml air menghasilkan campuran lebih encer daripada 150 ml. Ukuran gelas ikut menentukan takaran." >}}
+
 ## Apa yang perlu dicari di tulisan asli?
 
 Mulai dari rincian yang paling mungkin mengubah hasil. Dalam resep kopi, periksa berapa banyak air yang dipakai, seperti apa ukuran gilingannya, dan apakah penulis memakai sendok rata atau munjung. Foto sering kali menjawab pertanyaan terakhir dengan lebih baik daripada angka.

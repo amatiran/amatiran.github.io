@@ -26,6 +26,8 @@ Saat membaca HTML, browser membangun struktur halaman yang disebut DOM. Setiap e
 
 Pada contoh ini, kode JavaScript bertugas mencari tombol di DOM dan memasang fungsi yang dijalankan saat tombol diklik. Selama kode itu belum berjalan, tombol bisa terlihat lengkap dengan warna dan bayangannya tanpa bisa menambah pesanan.
 
+{{< ilustrasi "dom-cssom-js" "Tombol sama, hasil klik berbeda" "Sebelum fungsi klik terpasang, menekan Tambah belum mengubah keranjang. Sesudahnya, satu barang masuk." >}}
+
 Ada juga kemungkinan sebaliknya. Kode sudah berjalan, tetapi saat itu browser belum selesai membaca baris HTML yang memuat tombol. Ketika kode mencarinya, hasilnya kosong.
 
 ## Apa pengaruh async dan defer?

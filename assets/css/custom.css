@@ -1310,3 +1310,112 @@ html.dark #appearance-switcher [data-i="moon"] {
 .details .time:only-child::before {
   display: none;
 }
+
+/* Ilustrasi di dalam artikel */
+#reader .prose .diagram {
+  scroll-margin-top: 1em;
+  --diagram-b: #375aa9;
+  --diagram-soft-b: #e3ecff;
+  --diagram-c: #ac4825;
+  --diagram-soft-c: #ffeadc;
+  margin: 1.7em auto;
+  max-width: 610px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--fade);
+  text-align: center;
+  line-height: 1.45;
+}
+html.dark #reader .prose .diagram {
+  --diagram-b: #a3c4ff;
+  --diagram-soft-b: #223d61;
+  --diagram-c: #ffb593;
+  --diagram-soft-c: #54332e;
+}
+.diagram-title {
+  padding: 1.15em 0.8em 0.4em;
+  font-weight: 780;
+  letter-spacing: -0.025em;
+}
+#reader .prose .diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  padding: 0 2% 2%;
+  background-image: radial-gradient(var(--line) 0.8px, transparent 1px);
+  background-size: 15px 15px;
+}
+#reader .diagram figcaption {
+  margin: 0;
+  padding: 0.9em 1.2em;
+  border-top: 1px solid var(--line);
+  font-size: 0.9em;
+  line-height: 1.6;
+  color: var(--sub);
+  background: var(--paper);
+  text-align: left;
+}
+.diagram .octet {
+  margin: 0;
+  padding: 0 3% 1em;
+  min-width: 0;
+  border: 0;
+}
+.octet legend {
+  margin: auto;
+  color: var(--sub);
+  font-size: 0.88em;
+}
+.bit-row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: clamp(3px, 1vw, 10px);
+  margin: 1em 0;
+}
+.bit-row label {
+  position: relative;
+  font-size: 0.85em;
+  color: var(--sub);
+  cursor: pointer;
+}
+.bit-row input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.bit-row span {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  margin-bottom: 0.3em;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 9px;
+  font-size: 1.4em;
+  font-weight: 800;
+}
+.bit-row span::before { content: "0"; }
+.bit-row input:checked + span {
+  background: var(--brand);
+  color: var(--paper);
+}
+.bit-row input:checked + span::before { content: "1"; }
+.bit-row input:focus-visible + span {
+  outline: 3px solid var(--diagram-b);
+  outline-offset: 2px;
+}
+.octet output {
+  color: var(--brand);
+  font: 700 1.3em/1.45 monospace;
+}
+@media (max-width: 440px) {
+  #reader .prose .diagram svg { padding-inline: 0; }
+  #reader .prose .diagram { margin-inline: -6px; }
+}

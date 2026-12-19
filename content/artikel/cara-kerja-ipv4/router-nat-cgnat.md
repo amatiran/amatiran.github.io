@@ -27,6 +27,8 @@ Kebetulan keduanya memilih port asal `51000`. Di jaringan rumah, router masih bi
 
 Dalam contoh ini, router menerjemahkan alamat sekaligus nomor port. Mekanisme tersebut sering disebut NAT. Istilah yang lebih spesifik dalam [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2) adalah *Network Address Port Translation* atau NAPT.
 
+{{< ilustrasi "router-nat-cgnat" "Ke mana balasan dari kedai dikirim?" "Port tujuan 40001 mengarah ke ponsel. Port 40002 mengarah ke laptop, meski keduanya memakai port lokal 51000." >}}
+
 ## Saat balasan tiba
 
 Misalnya server kedai mengirim balasan ke `203.0.113.8:40002`. Cocokkan angka itu dengan kolom kanan. Di baris yang sama, ada `192.168.1.21:51000`. Router menerjemahkan kembali alamat dan port tujuan, lalu meneruskan paket ke laptop.

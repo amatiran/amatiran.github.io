@@ -22,6 +22,8 @@ Perhatikan perbedaan antara *tayangan* dan *klik*. Tayangan menunjukkan bahwa ta
 
 Untuk mencari penyebabnya, baca beberapa kueri yang menghasilkan banyak tayangan. Apakah judul artikel cukup jelas ketika berdampingan dengan hasil lain? Apakah pertanyaannya memang sesuai dengan isi tulisan?
 
+{{< ilustrasi "ranking-seo" "Apa yang ingin dilakukan pembaca?" "Satu pembaca ingin memilih alat. Pembaca lain ingin membuat kopi dengan alat yang sudah ada." >}}
+
 ## Satu kata bisa mengubah kebutuhan pembaca
 
 Orang yang mengetik “timbangan kopi untuk pemula” mungkin ingin membandingkan harga dan ketelitian alat. Orang yang mengetik “takaran kopi tanpa timbangan” justru ingin segera menyeduh dengan peralatan yang ada di dapur.

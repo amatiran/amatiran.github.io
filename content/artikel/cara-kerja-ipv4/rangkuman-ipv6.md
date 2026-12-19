@@ -31,6 +31,8 @@ Perubahan pertama terjadi di router rumah. Alamat asal `192.168.1.20` diterjemah
 
 Lalu ke mana `192.168.1.1`? Itu alamat router yang dipakai ponsel sebagai tujuan perantara di jaringan lokal. Ponsel menyerahkan paket kepadanya untuk diteruskan ke luar.
 
+{{< ilustrasi "rangkuman-ipv6" "Alamat asal yang terlihat di tiap tahap" "Paket dari ponsel berganti alamat asal di router rumah, lalu di jaringan operator. Server kedai melihat alamat terakhir." >}}
+
 ## Seberapa kuat petunjuknya?
 
 [RFC 6598](https://www.rfc-editor.org/rfc/rfc6598.html#section-7) mencadangkan rentang `100.64.0.0` sampai `100.127.255.255` untuk ruang alamat bersama. Mendapat alamat WAN di rentang itu merupakan petunjuk kuat adanya penerjemahan alamat di jaringan operator.
