@@ -9,7 +9,7 @@
 {{ $org := dict "@type" "Organization" "name" site.Title "url" site.Home.Permalink }}
 {{ $data := dict "@context" "https://schema.org" "@type" $kind "name" .Title "url" .Permalink "description" (.Description | default site.Params.description) "inLanguage" site.Language.Locale "publisher" $org }}
 {{ if eq $kind "Article" }}
-  {{ $data = merge $data (dict "headline" .Title "author" $org "articleSection" .Parent.LinkTitle) }}
-  {{ if not .Date.IsZero }}{{ $data = merge $data (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+  {{ $data = merge $data (dict "headline" .Title "author" $org "articleSection" (index (partial "topics.html" .) 0).LinkTitle) }}
+  {{ if not .PublishDate.IsZero }}{{ $data = merge $data (dict "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
 {{ end }}
 <script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>

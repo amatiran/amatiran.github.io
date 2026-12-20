@@ -5,9 +5,13 @@ summary: "Satu kelompok angka pada alamat IPv4 menempati delapan bit. Dari sini 
 weight: 1
 categories: ["Edu"]
 tags: ["IPv4","Biner"]
+date: 2026-11-23
+publishDate: 2026-12-19
+seri: ipv4
+topics: ["ipv4"]
+aliases: ["/artikel/cara-kerja-ipv4/ipv4-32bit/"]
 draft: false
 coverArt: routerpic
-homeOrder: 18
 ---
 
 Mana yang bisa jadi alamat IPv4, `192.168.1.255` atau `192.168.1.256`?

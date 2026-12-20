@@ -6,13 +6,20 @@
       {{ if .Params.siteMapPage }}
         <p><a href="{{ site.Home.RelPermalink }}">Beranda</a> · <a href="{{ "artikel/" | relURL }}">Semua topik</a></p>
         {{ with site.GetPage "/artikel" }}
+          {{ $other := .RegularPages }}
           {{ range .Sections.ByWeight }}
+            {{ $members := partial "topic-pages.html" . }}
+            {{ $other = complement $members $other }}
             <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
             <ul>
-              {{ range .RegularPages.ByWeight }}
+              {{ range $members.ByWeight }}
                 <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
               {{ end }}
             </ul>
+          {{ end }}
+          {{ with $other }}
+            <h2>Artikel lainnya</h2>
+            <ul>{{ range .ByDate.Reverse }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
           {{ end }}
         {{ end }}
         <h2>Informasi</h2>

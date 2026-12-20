@@ -5,9 +5,13 @@ summary: "Mesin pencari bisa memakai sebagian sumber yang sama dan tetap menampi
 weight: 6
 categories: ["Edu"]
 tags: ["Bing","DuckDuckGo","IndexNow"]
+date: 2026-12-09
+publishDate: 2026-12-19
+seri: search-engine
+topics: ["search-engine"]
+aliases: ["/artikel/cara-kerja-search-engine/bing-duckduckgo-yandex/"]
 draft: false
 coverArt: dns
-homeOrder: 20
 ---
 
 Ketik “cara menyeduh kopi tanpa timbangan” di dua mesin pencari. Lewati iklan, lalu catat tiga tautan artikel yang muncul paling atas di masing-masing halaman.

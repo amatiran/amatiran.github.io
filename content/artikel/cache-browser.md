@@ -2,13 +2,14 @@
 title: "Kenapa harga di website sudah berubah, tapi fotonya masih yang lama?"
 description: "Telusuri cara browser menyimpan foto, kapan salinannya diperiksa lagi, dan apa arti 304 Not Modified di tab Network."
 summary: "Telusuri cara browser menyimpan foto, kapan salinannya diperiksa lagi, dan apa arti 304 Not Modified di tab Network."
-date: 2026-12-20
-weight: 6
 categories: ["Edu"]
 tags: ["HTTP","Cache"]
+date: 2026-12-18
+publishDate: 2026-12-20
+topics: ["url-browser"]
+aliases: ["/artikel/cara-kerja-url-browser/cache-browser/"]
 draft: false
 coverArt: webpic
-homeOrder: 22
 ---
 
 Kedai langgananmu mengganti kemasan kopi dari gelas plastik ke botol kaca. Kamu membuka menu di laptop. Harganya sudah naik jadi Rp22.000, tapi fotonya masih gelas plastik. Di ponsel temanmu, alamat menu yang sama sudah menampilkan botol kaca.
@@ -17,7 +18,7 @@ Coba ingat kapan terakhir kali kamu membuka menu itu. Kalau kamu sempat melihatn
 
 ## Berapa lama foto boleh dipakai lagi?
 
-Daftar harga ada di dokumen HTML. Foto diambil lewat [permintaan HTTP terpisah]({{< relref "/artikel/cara-kerja-url-browser/http3-quic.md" >}}) ke `/foto/kopi.jpg`. Saat mengirim foto gelas plastik pukul 09.00, server menyertakan dua baris informasi berikut.
+Daftar harga ada di dokumen HTML. Foto diambil lewat [permintaan HTTP terpisah]({{< relref "/artikel/http3-quic.md" >}}) ke `/foto/kopi.jpg`. Saat mengirim foto gelas plastik pukul 09.00, server menyertakan dua baris informasi berikut.
 
 ```http
 Cache-Control: max-age=3600

@@ -5,9 +5,13 @@ summary: "Kode 404 pada robots.txt dan pada halaman artikel punya dampak berbeda
 weight: 2
 categories: ["Edu"]
 tags: ["robots.txt","Search Console"]
+date: 2026-12-02
+publishDate: 2026-12-19
+seri: search-engine
+topics: ["search-engine"]
+aliases: ["/artikel/cara-kerja-search-engine/webmaster-robotstxt/"]
 draft: false
 coverArt: searchpic
-homeOrder: 16
 ---
 
 Dua permintaan di catatan server sama-sama berakhir dengan kode `404`. Yang pertama meminta `/robots.txt`. Yang kedua meminta `/resep/kopi`.

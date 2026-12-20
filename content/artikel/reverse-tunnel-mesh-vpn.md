@@ -5,9 +5,13 @@ summary: "Pilihan akses jarak jauh bergantung pada layanan yang ingin dibuka, pe
 weight: 4
 categories: ["Edu"]
 tags: ["Cloudflare Tunnel","Tailscale","IoT"]
+date: 2026-11-20
+publishDate: 2026-12-19
+seri: cctv-iot-cgnat
+topics: ["cctv-iot-cgnat"]
+aliases: ["/artikel/cara-kerja-cctv-iot-cgnat/reverse-tunnel-mesh-vpn/"]
 draft: false
 coverArt: keypic
-homeOrder: 19
 ---
 
 Di rumah ada komputer kecil yang mencatat suhu kamar, menampilkan status lampu, dan menyimpan rekaman kamera. Dari sofa, kamu bisa membuka dasbornya lewat browser. Begitu ponsel berpindah ke jaringan seluler, alamat lokal yang sama tidak lagi bisa dijangkau.

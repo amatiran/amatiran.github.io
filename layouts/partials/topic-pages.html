@@ -1,0 +1,2 @@
+{{- $pages := (site.GetPage "/artikel").RegularPages -}}
+{{- return (where $pages "Params.topics" "intersect" (slice .Params.topic)) -}}

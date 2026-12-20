@@ -5,9 +5,13 @@ summary: "Sebuah indeks kecil berisi tiga tulisan memperlihatkan cara mesin penc
 weight: 3
 categories: ["Edu"]
 tags: ["Indeks pencarian","Canonical"]
+date: 2026-12-04
+publishDate: 2026-12-19
+seri: search-engine
+topics: ["search-engine"]
+aliases: ["/artikel/cara-kerja-search-engine/indexing-perpustakaan/"]
 draft: false
 coverArt: docs
-homeOrder: 8
 ---
 
 Di bagian belakang buku masak, entri “kopi” mungkin diikuti nomor halaman 12, 48, dan 93. Kamu bisa langsung membuka ketiganya tanpa memeriksa resep lain satu per satu. Pekerjaan paling lama sudah dilakukan oleh orang yang menyusun indeks buku itu.

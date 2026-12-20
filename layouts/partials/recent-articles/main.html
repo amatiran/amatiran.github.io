@@ -5,13 +5,13 @@
     <div class="filters" role="group" aria-label="Filter topik">
       <button data-filter="" aria-pressed="true">Semua</button>
       {{ range .Sections.ByWeight }}
-        <button data-filter="{{ .RelPermalink }}" aria-pressed="false">{{ .LinkTitle }}</button>
+        <button data-filter="{{ .Params.topic }}" aria-pressed="false">{{ .LinkTitle }}</button>
       {{ end }}
     </div>
   </div>
   <div class="tiles">
-    {{ range sort .RegularPagesRecursive "Params.homeOrder" "asc" }}
-      <article class="tile" data-t="{{ .Parent.Params.topic }}" data-topic="{{ .Parent.RelPermalink }}">
+    {{ range .RegularPages.ByDate.Reverse }}
+      <article class="tile" data-t="{{ with .Params.topics }}{{ index . 0 }}{{ end }}" data-topics="{{ with .Params.topics }}{{ delimit . " " }}{{ end }}">
         <a href="{{ .RelPermalink }}" class="tilelink">
           <div class="visual" aria-hidden="true">
             <svg viewBox="0 0 344 190"><use href="#{{ .Params.coverArt | default "docs" }}"/></svg>

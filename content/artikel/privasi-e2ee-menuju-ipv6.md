@@ -5,9 +5,13 @@ summary: "Perlindungan tayangan langsung, rekaman tersimpan, dan cuplikan notifi
 weight: 5
 categories: ["Edu"]
 tags: ["CCTV","Privasi","Enkripsi"]
+date: 2026-11-22
+publishDate: 2026-12-19
+seri: cctv-iot-cgnat
+topics: ["cctv-iot-cgnat"]
+aliases: ["/artikel/cara-kerja-cctv-iot-cgnat/privasi-e2ee-menuju-ipv6/"]
 draft: false
 coverArt: keypic
-homeOrder: 12
 ---
 
 Setiap ada gerakan di depan pagar, ponsel menampilkan cuplikan kecil dari kamera. Setelah kamu mengaktifkan enkripsi ujung ke ujung, cuplikan itu mungkin tidak tersedia lagi.

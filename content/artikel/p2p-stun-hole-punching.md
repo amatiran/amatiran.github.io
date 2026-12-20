@@ -5,9 +5,13 @@ summary: "Server STUN membantu perangkat mengetahui alamat yang terlihat dari lu
 weight: 2
 categories: ["Edu"]
 tags: ["P2P","STUN","NAT"]
+date: 2026-11-17
+publishDate: 2026-12-19
+seri: cctv-iot-cgnat
+topics: ["cctv-iot-cgnat"]
+aliases: ["/artikel/cara-kerja-cctv-iot-cgnat/p2p-stun-hole-punching/"]
 draft: false
 coverArt: linkpic
-homeOrder: 9
 ---
 
 Di rumah, kamera teras memakai alamat `192.168.1.30`. Di penginapan tempatmu bermalam, alamat yang sama bisa saja dipakai printer resepsionis. Menghubungi angka itu dari Wi-Fi penginapan tentu tidak akan membawamu ke teras rumah.

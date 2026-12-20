@@ -5,9 +5,13 @@ summary: "Foto yang terlambat dimuat bisa mengubah letak tombol. Dua angka pada 
 weight: 5
 categories: ["Edu"]
 tags: ["Rendering","Layout"]
+date: 2026-12-16
+publishDate: 2026-12-19
+seri: url-browser
+topics: ["url-browser"]
+aliases: ["/artikel/cara-kerja-url-browser/rendering-path/"]
 draft: false
 coverArt: webpic
-homeOrder: 17
 ---
 
 Jari sudah mengarah ke tombol “Pilih kursi”. Tepat sebelum menyentuh layar, poster film muncul di atas jadwal. Seluruh daftar bergeser ke bawah. Yang terpilih malah jam tayang lain.

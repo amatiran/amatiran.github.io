@@ -5,9 +5,13 @@ summary: "Dua halaman bisa punya alamat berbeda dan memakai jawaban DNS yang sam
 weight: 1
 categories: ["Edu"]
 tags: ["URL","DNS"]
+date: 2026-12-10
+publishDate: 2026-12-19
+seri: url-browser
+topics: ["url-browser"]
+aliases: ["/artikel/cara-kerja-url-browser/url-dns/"]
 draft: false
 coverArt: dns
-homeOrder: 7
 ---
 
 Bandingkan dua alamat ini.
@@ -43,6 +47,6 @@ Misalnya kedai memindahkan situs ke server lain pukul 10.00. Lima menit sebelumn
 
 Temanmu memakai resolver lain yang baru pertama kali menanyakan alamat kedai pukul 10.02. Kalau server DNS yang berwenang sudah memberikan alamat baru, kalian bisa melihat dua versi situs meski mengetik nama yang sama.
 
-Kalau ternyata alamat server yang dituju sama dan hanya satu foto yang tertinggal, periksa juga [salinan foto di cache HTTP browser]({{< relref "/artikel/cara-kerja-url-browser/cache-browser.md" >}}). DNS menyimpan jawaban tentang nama host, sedangkan cache HTTP bisa menyimpan isi foto.
+Kalau ternyata alamat server yang dituju sama dan hanya satu foto yang tertinggal, periksa juga [salinan foto di cache HTTP browser]({{< relref "/artikel/cache-browser.md" >}}). DNS menyimpan jawaban tentang nama host, sedangkan cache HTTP bisa menyimpan isi foto.
 
 Untuk mengikuti perjalanan sebuah URL sampai halaman tampil, buka [daftar video Amatiran tentang cara kerja internet](https://www.youtube.com/@amatiran_net/videos).

@@ -5,9 +5,13 @@ summary: "Satu jawaban singkat bisa merangkum beberapa sumber. Ada detail yang p
 weight: 5
 categories: ["Edu"]
 tags: ["Google Search","Ringkasan pencarian"]
+date: 2026-12-07
+publishDate: 2026-12-19
+seri: search-engine
+topics: ["search-engine"]
+aliases: ["/artikel/cara-kerja-search-engine/ai-result-seo/"]
 draft: false
 coverArt: docs
-homeOrder: 21
 ---
 
 “Berapa sendok kopi untuk satu gelas?” Jawaban dua sendok terdengar cukup jelas sampai kamu membuka lemari. Di sana ada cangkir kecil, gelas belimbing, dan mug besar yang biasa dibawa ke meja kerja.

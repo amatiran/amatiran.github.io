@@ -5,9 +5,13 @@ summary: "Alamat privat bisa dipakai berulang kali di jaringan terpisah. Kenali 
 weight: 2
 categories: ["Edu"]
 tags: ["DHCP","IP privat"]
+date: 2026-11-25
+publishDate: 2026-12-19
+seri: ipv4
+topics: ["ipv4"]
+aliases: ["/artikel/cara-kerja-ipv4/publik-privat-dhcp/"]
 draft: false
 coverArt: serverpic
-homeOrder: 11
 ---
 
 Di rumahmu, ponsel mendapat alamat `192.168.1.20`. Di rumah sebelah, ponsel temanmu juga mendapat `192.168.1.20`. Selama dua jaringan itu terpisah, tidak ada yang perlu berebut alamat.
@@ -40,7 +44,7 @@ Kalau ingin melihat perbedaannya, buka detail Wi-Fi di dua perangkat yang tersam
 
 Misalnya ponsel meninggalkan rumah sampai masa pinjam `192.168.1.20` habis. Selama ponsel pergi, server DHCP meminjamkan alamat itu ke TV. Saat pulang, ponsel bisa meminta alamat lamanya lagi. Server yang tahu alamat itu sudah dipakai TV bisa menolak permintaan tersebut. Ponsel kemudian memulai lagi proses pencarian alamat.
 
-Kalau aplikasi di laptop menyimpan alamat lama ponsel, sekarang laptop bisa salah menghubungi TV. Itu juga alasan untuk [memeriksa alamat yang aktif setelah pindah jaringan]({{< relref "/artikel/cara-kerja-ipv4/ip-ponsel-pindah-jaringan.md" >}}).
+Kalau aplikasi di laptop menyimpan alamat lama ponsel, sekarang laptop bisa salah menghubungi TV. Itu juga alasan untuk [memeriksa alamat yang aktif setelah pindah jaringan]({{< relref "/artikel/ip-ponsel-pindah-jaringan.md" >}}).
 
 Untuk perangkat yang sering dituju, misalnya printer, sejumlah router menyediakan reservasi DHCP. Kamu memilih perangkat di router dan menentukan alamat yang perlu ditawarkan kepadanya. Dengan begitu, laptop tidak perlu mencari alamat printer yang baru setelah masa pinjam berakhir.
 

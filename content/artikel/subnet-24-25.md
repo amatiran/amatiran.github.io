@@ -5,9 +5,13 @@ summary: "Perubahan satu angka pada panjang prefiks bisa mengubah cara ponsel me
 weight: 4
 categories: ["Edu"]
 tags: ["Subnet","IPv4"]
+date: 2026-11-27
+publishDate: 2026-12-19
+seri: ipv4
+topics: ["ipv4"]
+aliases: ["/artikel/cara-kerja-ipv4/subnet-24-25/"]
 draft: false
 coverArt: routerpic
-homeOrder: 14
 ---
 
 Ponsel kasir punya alamat `192.168.1.20`. Printer struk ada di `192.168.1.150`. Keduanya tersambung ke jaringan kedai. Apakah data struk perlu melewati router?

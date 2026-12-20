@@ -13,6 +13,9 @@ disableKinds = ["taxonomy", "term"]
 [languages.en]
   disabled = true
 
+[frontmatter]
+  lastmod = ["lastmod", "publishDate", "date"]
+
 [outputs]
   home = ["HTML", "RSS", "JSON"]
   section = ["HTML", "RSS"]

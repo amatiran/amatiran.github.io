@@ -5,9 +5,13 @@ summary: "HTML, CSS, dan JavaScript punya peran berbeda saat halaman dimuat. Wak
 weight: 4
 categories: ["Edu"]
 tags: ["DOM","CSS","JavaScript"]
+date: 2026-12-15
+publishDate: 2026-12-19
+seri: url-browser
+topics: ["url-browser"]
+aliases: ["/artikel/cara-kerja-url-browser/dom-cssom-js/"]
 draft: false
 coverArt: webpic
-homeOrder: 4
 ---
 
 Kamu mengetuk tombol **Tambah** di halaman belanja. Angka di keranjang tetap nol. Beberapa detik kemudian, tombol yang sama baru berfungsi.

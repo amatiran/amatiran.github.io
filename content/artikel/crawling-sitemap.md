@@ -5,9 +5,13 @@ summary: "Tautan internal dan sitemap sama-sama membantu Google menemukan halama
 weight: 1
 categories: ["Edu"]
 tags: ["Googlebot","Sitemap"]
+date: 2026-12-01
+publishDate: 2026-12-19
+seri: search-engine
+topics: ["search-engine"]
+aliases: ["/artikel/cara-kerja-search-engine/crawling-sitemap/"]
 draft: false
 coverArt: searchpic
-homeOrder: 1
 ---
 
 Coba buka beranda blogmu dan cari tulisan terakhir yang kamu terbitkan. Kali ini, ikuti tautan yang ada di halaman. Kalau tulisan itu hanya bisa ditemukan dengan mengetik judulnya di kotak pencarian, ada satu jalur yang mungkin terlewat saat menata situs.

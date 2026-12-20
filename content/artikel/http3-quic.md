@@ -5,9 +5,13 @@ summary: "Satu halaman bisa memicu banyak permintaan HTTP. Tab Network membantu 
 weight: 3
 categories: ["Edu"]
 tags: ["HTTP","QUIC"]
+date: 2026-12-13
+publishDate: 2026-12-19
+seri: url-browser
+topics: ["url-browser"]
+aliases: ["/artikel/cara-kerja-url-browser/http3-quic/"]
 draft: false
 coverArt: webpic
-homeOrder: 10
 ---
 
 Nama barang, harga, dan ulasannya sudah muncul. Di tempat foto produk, yang terlihat hanya teks “Tas kanvas warna hijau”. Ketika kamu membuka tab **Network** di alat pengembang browser, ada satu baris merah dengan kode `404`.

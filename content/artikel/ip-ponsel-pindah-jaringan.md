@@ -2,13 +2,14 @@
 title: "Kenapa alamat IP HP berubah saat pindah jaringan?"
 description: "Ikuti satu ponsel dari rumah ke kedai lalu ke jaringan seluler. Lihat kapan alamat IPv4 lokal berubah dan apa yang terlihat oleh situs tujuan."
 summary: "Ikuti satu ponsel dari rumah ke kedai lalu ke jaringan seluler. Lihat kapan alamat IPv4 lokal berubah dan apa yang terlihat oleh situs tujuan."
-date: 2026-12-20
-weight: 6
 categories: ["Edu"]
 tags: ["IPv4","DHCP","Wi-Fi"]
+date: 2026-12-19
+publishDate: 2026-12-20
+topics: ["ipv4"]
+aliases: ["/artikel/cara-kerja-ipv4/ip-ponsel-pindah-jaringan/"]
 draft: false
 coverArt: serverpic
-homeOrder: 23
 ---
 
 Di rumah, kamu mengetik `http://192.168.1.35:8080` di browser laptop untuk membuka aplikasi berbagi berkas yang sedang berjalan di HP. Begitu sampai di kedai, kamu menyambungkan keduanya ke Wi-Fi yang sama dan mencoba alamat tadi. Halamannya tak kunjung terbuka.
@@ -17,7 +18,7 @@ Saat kamu melihat detail Wi-Fi di HP, angkanya sudah menjadi `10.0.0.8`. Padahal
 
 ## Alamat itu berlaku di mana?
 
-Di rumah, layanan [DHCP membagikan alamat IPv4]({{< relref "/artikel/cara-kerja-ipv4/publik-privat-dhcp.md" >}}) dari persediaan milik jaringan rumah. Misalnya, router memakai `192.168.1.1` dan meminjamkan `192.168.1.35` ke HP kamu.
+Di rumah, layanan [DHCP membagikan alamat IPv4]({{< relref "/artikel/publik-privat-dhcp.md" >}}) dari persediaan milik jaringan rumah. Misalnya, router memakai `192.168.1.1` dan meminjamkan `192.168.1.35` ke HP kamu.
 
 Di kedai, pengelolanya memilih rentang lain. Router memakai `10.0.0.1` dan HP mendapat `10.0.0.8`. Masa pinjam alamat di rumah mungkin masih tersisa beberapa jam. Namun, router kedai tidak ikut membuat kesepakatan itu.
 
@@ -27,7 +28,7 @@ Kalau kedua router kebetulan memakai rentang yang sama, HP bahkan bisa mendapat 
 
 ## Ke mana laptop mengirim permintaan tadi?
 
-Misalkan laptopmu mendapat `10.0.0.9/24` di kedai. Dengan [batas jaringan /24]({{< relref "/artikel/cara-kerja-ipv4/subnet-24-25.md" >}}), laptop menganggap alamat yang diawali `10.0.0` berada di jaringan lokal.
+Misalkan laptopmu mendapat `10.0.0.9/24` di kedai. Dengan [batas jaringan /24]({{< relref "/artikel/subnet-24-25.md" >}}), laptop menganggap alamat yang diawali `10.0.0` berada di jaringan lokal.
 
 | Alamat yang kamu buka | Keputusan laptop |
 | --- | --- |
@@ -42,9 +43,9 @@ Router kedai tidak tahu bahwa `192.168.1.35` pernah dipakai HP kamu di rumah. Se
 
 Ketika kamu beralih ke data seluler, lalu lintas internet lewat jaringan operator. Sambungan seluler punya pengaturan alamat sendiri. Alamat Wi-Fi kedai tadi tidak ikut dipakai untuk mengirim data lewat jaringan seluler.
 
-Sekarang bayangkan kamu membuka situs pengecek IP. Situs itu melihat alamat asal permintaan yang sampai kepadanya. Pada jaringan IPv4 yang memakai [penerjemahan alamat atau NAT]({{< relref "/artikel/cara-kerja-ipv4/router-nat-cgnat.md" >}}), banyak HP bisa terlihat memakai satu alamat publik. Kalau VPN aktif, yang terlihat bisa jadi alamat server VPN.
+Sekarang bayangkan kamu membuka situs pengecek IP. Situs itu melihat alamat asal permintaan yang sampai kepadanya. Pada jaringan IPv4 yang memakai [penerjemahan alamat atau NAT]({{< relref "/artikel/router-nat-cgnat.md" >}}), banyak HP bisa terlihat memakai satu alamat publik. Kalau VPN aktif, yang terlihat bisa jadi alamat server VPN.
 
-Bayangkan laptop tetap tersambung ke Wi-Fi kedai sementara HP beralih ke data seluler. Keduanya masih bisa membuka situs yang sama. Namun, mengetik IP publik yang muncul di situs pengecek IP ke browser laptop tidak otomatis menghubungkanmu ke aplikasi di HP. Pada jaringan yang memakai NAT, router perlu tahu [perangkat dan port tujuan]({{< relref "/artikel/cara-kerja-ipv4/router-nat-cgnat.md" >}}) untuk meneruskan paket.
+Bayangkan laptop tetap tersambung ke Wi-Fi kedai sementara HP beralih ke data seluler. Keduanya masih bisa membuka situs yang sama. Namun, mengetik IP publik yang muncul di situs pengecek IP ke browser laptop tidak otomatis menghubungkanmu ke aplikasi di HP. Pada jaringan yang memakai NAT, router perlu tahu [perangkat dan port tujuan]({{< relref "/artikel/router-nat-cgnat.md" >}}) untuk meneruskan paket.
 
 ## Coba pindah ruangan dulu
 

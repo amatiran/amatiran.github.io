@@ -5,9 +5,13 @@ summary: "TCP mengatur pengiriman data secara berurutan. TLS membantu browser me
 weight: 2
 categories: ["Edu"]
 tags: ["TCP","TLS","HTTPS"]
+date: 2026-12-11
+publishDate: 2026-12-19
+seri: url-browser
+topics: ["url-browser"]
+aliases: ["/artikel/cara-kerja-url-browser/tcp-tls-handshake/"]
 draft: false
 coverArt: keypic
-homeOrder: 5
 ---
 
 Pernah membuka situs lewat Wi-Fi hotel lalu mendapat peringatan bahwa sertifikatnya tidak cocok? Pesan itu bisa muncul ketika perangkatmu sebenarnya sudah berhasil berbicara dengan sebuah server. Yang masih diragukan browser adalah identitas pihak di seberang.

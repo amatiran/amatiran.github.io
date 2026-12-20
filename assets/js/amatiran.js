@@ -29,7 +29,10 @@
   const storageKey = "amatiran-saved";
   function readSaved() {
     try {
-      return new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
+      const paths = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      return new Set(paths.map(path =>
+        path.replace(/\/artikel\/cara-kerja-[^/]+\/([^/]+)\/$/, "/artikel/$1/")
+      ));
     } catch {
       return new Set();
     }
@@ -73,7 +76,7 @@
     for (const card of cards) {
       const matches = onlySaved
         ? saved.has(card.querySelector("[data-save]").dataset.save)
-        : !topic || topic === card.dataset.topic;
+        : !topic || card.dataset.topics.split(" ").includes(topic);
       if (matches) count++;
       card.hidden = !matches || (!onlySaved && count > limit);
     }

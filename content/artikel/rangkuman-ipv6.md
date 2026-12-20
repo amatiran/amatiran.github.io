@@ -5,9 +5,13 @@ summary: "Bandingkan alamat ponsel, sisi WAN router, dan alamat yang dilihat sit
 weight: 5
 categories: ["Edu"]
 tags: ["IPv4","CGNAT"]
+date: 2026-11-30
+publishDate: 2026-12-19
+seri: ipv4
+topics: ["ipv4", "cctv-iot-cgnat"]
+aliases: ["/artikel/cara-kerja-ipv4/rangkuman-ipv6/"]
 draft: false
 coverArt: serverpic
-homeOrder: 6
 ---
 
 Di halaman pengaturan router, alamat IPv4 pada kolom **WAN** dimulai dengan `100.64`. Sementara itu, situs pengecek IP menampilkan angka yang sama sekali berbeda. Kamu sudah memastikan ponsel terhubung ke Wi-Fi rumah dan VPN sedang mati.

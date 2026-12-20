@@ -1,0 +1,11 @@
+{{- $topics := slice -}}
+{{- range .Params.topics -}}
+  {{- $id := . -}}
+  {{- with where (site.GetPage "/artikel").Sections "Params.topic" $id -}}
+    {{- $topics = $topics | append (index . 0) -}}
+  {{- else -}}
+    {{- errorf "Topik %q tidak ditemukan untuk %s" $id $.Path -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $topics }}{{ $topics = slice (site.GetPage "/artikel") }}{{ end -}}
+{{- return $topics -}}

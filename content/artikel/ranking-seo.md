@@ -5,9 +5,13 @@ summary: "Laporan performa di Search Console bisa menunjukkan perbedaan antara t
 weight: 4
 categories: ["Edu"]
 tags: ["SEO","Ranking"]
+date: 2026-12-05
+publishDate: 2026-12-19
+seri: search-engine
+topics: ["search-engine"]
+aliases: ["/artikel/cara-kerja-search-engine/ranking-seo/"]
 draft: false
 coverArt: docs
-homeOrder: 13
 ---
 
 “Cara Bikin Kopi Enak” terdengar seperti judul yang cukup jelas. Sampai kamu melihat bahwa banyak orang menemukan tulisan itu dengan mengetik “kopi satu gelas berapa sendok”.

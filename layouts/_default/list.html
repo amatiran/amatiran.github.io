@@ -5,8 +5,22 @@
   </header>
   {{ with .Content }}<section class="prose dark:prose-invert"><div>{{ . }}</div></section>{{ end }}
   <section class="more-reading">
-    {{ if .RegularPages }}<h2>Artikel dalam topik ini</h2>{{ end }}
-    {{ range .Pages.ByWeight }}
+    {{ $pages := .Sections }}
+    {{ if .Params.topic }}{{ $pages = partial "topic-pages.html" . }}{{ end }}
+    {{ if .Params.topic }}
+      {{ $series := where $pages "Params.seri" .Params.topic }}
+      {{ with $series }}
+        <h2>Seri {{ $.LinkTitle }}</h2>
+        <ol>
+          {{ range .ByWeight }}
+            <li><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3></li>
+          {{ end }}
+        </ol>
+      {{ end }}
+      {{ $pages = complement $series $pages }}
+      {{ if $pages }}<h2>{{ if $series }}Artikel terkait{{ else }}Artikel dalam topik ini{{ end }}</h2>{{ end }}
+    {{ end }}
+    {{ range $pages.ByWeight }}
       <article><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3></article>
     {{ end }}
   </section>

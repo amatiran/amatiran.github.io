@@ -5,9 +5,13 @@ summary: "WebRTC bisa menguji beberapa jalur untuk menghubungkan dua perangkat. 
 weight: 3
 categories: ["Edu"]
 tags: ["TURN","ICE","WebRTC"]
+date: 2026-11-18
+publishDate: 2026-12-19
+seri: cctv-iot-cgnat
+topics: ["cctv-iot-cgnat"]
+aliases: ["/artikel/cara-kerja-cctv-iot-cgnat/turn-ice-video-call/"]
 draft: false
 coverArt: linkpic
-homeOrder: 15
 ---
 
 Dari rumah, panggilan ke temanmu tersambung dengan cepat. Saat memakai Wi-Fi kantor, kamu harus menunggu lebih lama sebelum wajahnya muncul. Padahal aplikasi dan orang yang ditelepon sama.
@@ -42,6 +46,6 @@ Misalkan aplikasi menerima tiga potongan suara yang dikirim berselang 20 milidet
 
 Aplikasi bisa menampung suara sebentar agar sempat menyusun urutannya sebelum diputar. Kalau waktu tunggu terlalu pendek, potongan yang terlambat bisa terlewat. Kalau terlalu panjang, kamu dan lawan bicara harus menunggu lebih lama untuk mendengar jawaban masing-masing.
 
-Kalau gangguan muncul setiap kali keluarga mengunggah video, coba [bandingkan waktu balasan router dan internet]({{< relref "/artikel/cara-kerja-ipv4/wifi-penuh-internet-lemot.md" >}}). Antrean di rumah bisa memengaruhi panggilan lewat kedua jalur tadi.
+Kalau gangguan muncul setiap kali keluarga mengunggah video, coba [bandingkan waktu balasan router dan internet]({{< relref "/artikel/wifi-penuh-internet-lemot.md" >}}). Antrean di rumah bisa memengaruhi panggilan lewat kedua jalur tadi.
 
 Untuk melihat perbedaan jalur langsung dan jalur perantara, cari pembahasan TURN dan ICE di [kanal video Amatiran](https://www.youtube.com/@amatiran_net/videos).

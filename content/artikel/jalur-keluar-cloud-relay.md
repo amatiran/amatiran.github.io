@@ -5,9 +5,13 @@ summary: "Pesan bahwa ada gerakan bisa langsung sampai ke ponsel ketika aplikasi
 weight: 1
 categories: ["Edu"]
 tags: ["CCTV","IoT","CGNAT"]
+date: 2026-11-16
+publishDate: 2026-12-19
+seri: cctv-iot-cgnat
+topics: ["cctv-iot-cgnat"]
+aliases: ["/artikel/cara-kerja-cctv-iot-cgnat/jalur-keluar-cloud-relay/"]
 draft: false
 coverArt: campic
-homeOrder: 3
 ---
 
 Ponsel bergetar. Ada gerakan di depan pagar. Begitu notifikasi diketuk, aplikasi CCTV terbuka, tetapi gambar halaman rumah masih belum muncul.

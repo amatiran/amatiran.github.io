@@ -5,9 +5,13 @@ summary: "Dua perangkat bisa membuka situs yang sama dari satu alamat IPv4 publi
 weight: 3
 categories: ["Edu"]
 tags: ["NAT","CGNAT"]
+date: 2026-11-26
+publishDate: 2026-12-19
+seri: ipv4
+topics: ["ipv4"]
+aliases: ["/artikel/cara-kerja-ipv4/router-nat-cgnat/"]
 draft: false
 coverArt: routerpic
-homeOrder: 2
 ---
 
 Ponselmu meminta foto es kopi. Di saat yang sama, laptop temanmu meminta daftar harga dari situs kedai yang sama. Kedua perangkat memakai Wi-Fi rumah, dan server kedai melihat satu alamat IPv4 publik untuk keduanya.
