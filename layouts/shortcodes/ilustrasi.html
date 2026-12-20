@@ -15,12 +15,12 @@
       </div>
       <output aria-live="polite">11111111 = 255</output>
     </fieldset>
+  {{ else if in (slice "antrean-pipa" "antrean-pipa-wifi") $id }}
+    {{ partial "antrean-pipa.html" $id }}
+    <button class="pipe-toggle" type="button" hidden>Jeda animasi</button>
   {{ else }}
     {{ with resources.Get (printf "diagram/%s.svg" $id) }}
       {{ .Content | safeHTML }}
-      {{ if eq $id "antrean-pipa" }}
-        <button class="pipe-toggle" type="button" hidden>Jeda animasi</button>
-      {{ end }}
     {{ else }}
       {{ errorf "Diagram %s tidak ditemukan di %s" $id $.Position }}
     {{ end }}

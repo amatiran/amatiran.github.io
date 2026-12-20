@@ -38,15 +38,29 @@ Sekarang gambar presentasi yang **kamu terima** bisa tersendat, meski teman rapa
 
 Coba batasi unduhan game ke 4 MB/s. Dalam contoh tadi, pemakaian turun menjadi sekitar 32 Mbps. Ada ruang sekitar 18 Mbps untuk perangkat lain jika sambungan memang mencapai 50 Mbps. Bandingkan kualitas rapat sebelum dan sesudahnya. Besarnya berkas game menentukan berapa lama unduhan berlangsung, sedangkan laju unduh menentukan berapa banyak kapasitas yang dipakai saat itu.
 
-## Kalau paket internet dinaikkan ke 500 Mbps, apa yang berubah?
+## Provider membatasi unduhan hingga 100 Mbps
 
-Bayangkan sekarang adikmu mengunduh game sendirian. Dari internet ke laptopnya, data melewati dua ruas pipa yang tersambung di router. Lebar pipa pertama mewakili kapasitas unduh dari provider. Lebar pipa kedua mewakili kemampuan Wi-Fi dari router ke laptop.
+Bayangkan adikmu mengunduh game sendirian. Data bergerak dari server game di internet, melewati jaringan provider, lalu dari router ke laptop lewat Wi-Fi. Saat adikmu mengunggah video, arah perjalanannya terbalik.
 
-Mulanya kamu berlangganan **100 Mbps**. Wi-Fi rumah sanggup membawa 300 Mbps, tetapi data dari internet hanya bisa masuk hingga 100 Mbps. Memperlebar pipa di dalam rumah tidak akan membuat unduhan itu lebih cepat.
+Kali ini, misalkan paket internet rumah menyediakan **100 Mbps untuk unduh dan 20 Mbps untuk unggah**. Wi-Fi antara router dan laptop sanggup membawa 300 Mbps ke masing-masing arah saat diuji bergantian.
 
-{{< ilustrasi "antrean-pipa" "Di mana aliran data menyempit?" "Ikuti aliran dari kiri ke kanan. Di atas, paket internet membatasi unduhan hingga 100 Mbps. Di bawah, paket sudah naik ke 500 Mbps, tetapi Wi-Fi yang sama membatasi unduhan hingga 300 Mbps. Lebar pipa menggambarkan kapasitas secara sederhana." >}}
+{{< ilustrasi "antrean-pipa" "Ketika paket internet menjadi pembatas" "Baca jalur unduh dari kiri ke kanan dan jalur unggah dari kanan ke kiri. Kotak oranye menggambarkan paket yang menunggu sebelum melewati batas laju provider. Kedua jalur menunjukkan percobaan terpisah." >}}
 
-Setelah kamu naik paket ke **500 Mbps**, unduhan bisa lebih cepat. Namun, semua data yang sampai ke laptop tetap harus melewati Wi-Fi 300 Mbps. Sekarang ruas kedua yang menjadi pembatas atau *bottleneck*. Selisih 200 Mbps itu kapasitas yang belum dimanfaatkan laptop, bukan data yang hilang. Perangkat lain yang tersambung lewat kabel LAN masih bisa memakai sebagian kapasitas tersebut.
+Saat **mengunduh**, server game bisa mengirim lebih cepat daripada jatah 100 Mbps ke rumah. Paket bisa mengantre di sisi provider sebelum diteruskan ke pelanggan. Wi-Fi masih punya ruang, jadi mendekatkan laptop ke router belum tentu mempercepat unduhan.
+
+Saat **mengunggah**, video dari laptop bisa sampai ke router lebih cepat daripada kemampuan jalur keluar 20 Mbps. Paket bisa menunggu di router atau modem rumah. Kalau paket suara rapatmu ikut masuk antrean yang sama, teman rapatmu bisa mendengar suaramu terputus-putus meskipun jalur unduh di rumah masih longgar.
+
+## Wi-Fi membatasi unduhan hingga 300 Mbps
+
+Sekarang kamu mengganti paket menjadi **500 Mbps untuk unduh dan unggah**. Router dan laptop masih sama. Coba perhatikan ke mana antrean oranye berpindah.
+
+{{< ilustrasi "antrean-pipa-wifi" "Ketika Wi-Fi menjadi pembatas" "Saat mengunduh, paket menunggu di router sebelum dikirim lewat Wi-Fi. Saat mengunggah, paket menunggu di laptop sebelum mendapat giliran untuk dipancarkan. Kecepatan animasi hanya menunjukkan arah dan antrean." >}}
+
+Saat **mengunduh** game, router bisa menerima hingga 500 Mbps dari provider, tetapi hanya bisa meneruskan 300 Mbps lewat Wi-Fi ke laptop. Ketika data datang lebih cepat, paket menunggu di router. Kalau laptop yang sama bisa mengunduh lebih cepat lewat kabel, kamu sudah punya petunjuk tentang letak hambatannya.
+
+Saat **mengunggah** video, laptop harus melewati Wi-Fi lebih dulu. Sekalipun jalur keluar rumah sanggup membawa 500 Mbps, laptop hanya bisa memasok hingga 300 Mbps. Kali ini paket bisa mengantre di laptop sebelum mencapai router.
+
+Ruas yang membatasi laju transfer disebut *bottleneck*. Selisih 200 Mbps tadi adalah kapasitas yang belum terpakai oleh laptop. Perangkat lain yang terhubung lewat kabel LAN masih bisa memanfaatkannya. Antrean muncul ketika data datang lebih cepat daripada yang bisa diteruskan. Kalau kamu hanya mengirim suara 2 Mbps, perbedaan kapasitas kedua ruas itu sendiri tidak membuat paket menumpuk.
 
 Dalam contoh ini, 300 Mbps adalah kemampuan transfer yang bisa dicapai Wi-Fi ke laptop. Kalau angka **300 Mbps** kamu baca di kotak router, itu biasanya laju sambungan Wi-Fi maksimum secara teori. [Penjelasan TP-Link tentang kecepatan Wi-Fi](https://www.tp-link.com/latam/support/faq/2435/) membahas mengapa hasil unduh nyata bisa lebih rendah.
 

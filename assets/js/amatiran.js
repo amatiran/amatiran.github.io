@@ -207,8 +207,7 @@ if (clearPreferences) {
   });
 }
 
-const pipeToggle = document.querySelector(".pipe-toggle");
-if (pipeToggle) {
+for (const pipeToggle of document.querySelectorAll(".pipe-toggle")) {
   const diagram = pipeToggle.closest("figure");
   function setFlow(running) {
     diagram.classList.toggle("flowing", running);

@@ -1369,14 +1369,19 @@ html.dark #reader .prose .diagram {
   background: var(--paper);
   text-align: left;
 }
+/* The packet train tightens immediately upstream of the narrow section. */
+.pipe-near { --neck: 150px; }
+.pipe-far { --neck: 305px; }
 @keyframes pipe-flow {
-  to { stroke-dashoffset: -48; }
+  0% { transform: translateX(0); fill: #07568a; }
+  24% { fill: #07568a; }
+  25% { transform: translateX(calc(var(--neck) - 90px)); fill: #bd490b; }
+  66.6667% { transform: translateX(var(--neck)); fill: #bd490b; }
+  70% { fill: #07568a; }
+  100% { transform: translateX(520px); fill: #07568a; }
 }
 .pipe-flow {
-  animation: pipe-flow 2.4s linear infinite paused;
-}
-.pipe-flow.fast {
-  animation-duration: 0.8s;
+  animation: pipe-flow 12s linear infinite paused;
 }
 .flowing .pipe-flow {
   animation-play-state: running;
