@@ -40,6 +40,8 @@ Dalam [pembagian alamat secara dinamis lewat DHCP](https://www.rfc-editor.org/rf
 
 Kalau ingin melihat perbedaannya, buka detail Wi-Fi di dua perangkat yang tersambung ke jaringan rumah yang sama. Bandingkan kolom **alamat IP** dan **router** atau **gateway**. Alamat perangkat biasanya berbeda. Alamat router sering kali sama karena keduanya memakai jalur keluar yang sama.
 
+{{< simulasi "dhcp" "Bagaimana HP mendapat alamat pertama?" "Pada jaringan rumah ini, router menjalankan layanan DHCP. HP mencari layanan, menerima tawaran, meminta alamat, lalu mendapat konfirmasi." >}}
+
 ## Bagaimana kalau dua perangkat meminta alamat yang sama?
 
 Misalnya ponsel meninggalkan rumah sampai masa pinjam `192.168.1.20` habis. Selama ponsel pergi, server DHCP meminjamkan alamat itu ke TV. Saat pulang, ponsel bisa meminta alamat lamanya lagi. Server yang tahu alamat itu sudah dipakai TV bisa menolak permintaan tersebut. Ponsel kemudian memulai lagi proses pencarian alamat.

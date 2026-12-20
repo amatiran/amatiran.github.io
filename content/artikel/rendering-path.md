@@ -41,6 +41,8 @@ Dari dua angka itu browser mengetahui perbandingan lebar dan tinggi poster, yait
 
 Unduhan gambar mungkin tetap lambat. Namun, sejak awal jadwal sudah diletakkan di bawah ruang setinggi 480 piksel tadi. Begitu gambar tiba, browser tinggal mengisi tempat yang sudah tersedia.
 
+{{< simulasi "poster" "Ke mana tombol Pilih kursi bergeser?" "Bandingkan posisi tombol saat poster tiba. Menyediakan ruang dengan rasio yang tepat menjaga tombol tetap di tempatnya." >}}
+
 Prinsip yang sama berlaku untuk ruang iklan dan konten sematan. [Panduan web.dev tentang pergeseran tata letak](https://web.dev/articles/optimize-cls) memuat contoh cara menyediakan ruang untuk beberapa jenis konten tersebut.
 
 Untuk mengikuti proses browser menggambar halaman, cari pembahasan cara kerja browser di [daftar video Amatiran](https://www.youtube.com/@amatiran_net/videos).

@@ -46,6 +46,8 @@ Misalkan aplikasi menerima tiga potongan suara yang dikirim berselang 20 milidet
 
 Aplikasi bisa menampung suara sebentar agar sempat menyusun urutannya sebelum diputar. Kalau waktu tunggu terlalu pendek, potongan yang terlambat bisa terlewat. Kalau terlalu panjang, kamu dan lawan bicara harus menunggu lebih lama untuk mendengar jawaban masing-masing.
 
+{{< simulasi "jitter" "Paket kedua datang paling akhir" "Bandingkan waktu tunggu 20 dan 80 milidetik. Menunggu lebih lama memberi kesempatan paket kedua tiba sebelum diputar, tetapi suara juga terdengar lebih lambat." >}}
+
 Kalau gangguan muncul setiap kali keluarga mengunggah video, coba [bandingkan waktu balasan router dan internet]({{< relref "/artikel/wifi-penuh-internet-lemot.md" >}}). Antrean di rumah bisa memengaruhi panggilan lewat kedua jalur tadi.
 
 Untuk melihat perbedaan jalur langsung dan jalur perantara, cari pembahasan TURN dan ICE di [kanal video Amatiran](https://www.youtube.com/@amatiran_net/videos).

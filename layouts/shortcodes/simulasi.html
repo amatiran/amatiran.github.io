@@ -1,0 +1,14 @@
+{{ $id := .Get 0 }}
+{{ if or (not (findRE "^[a-z0-9-]+$" $id)) (not (.Get 1)) (not (.Get 2)) }}
+  {{ errorf "Simulasi perlu ID, judul, dan keterangan di %s" .Position }}
+{{ end }}
+<figure id="ilustrasi-{{ $id }}" class="diagram lab" data-lab="{{ $id }}" aria-label="{{ .Get 1 }}">
+  <div class="diagram-title">{{ .Get 1 }}</div>
+  <div class="lab-ui" hidden>
+    <div class="lab-input"></div>
+    <div class="lab-stage"></div>
+    <div class="lab-note"></div>
+    <div class="lab-buttons"></div>
+  </div>
+  <figcaption>{{ .Get 2 }}</figcaption>
+</figure>

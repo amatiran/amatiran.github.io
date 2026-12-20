@@ -45,6 +45,8 @@ HTTP/2 bisa mengirim beberapa respons melalui satu koneksi TCP. Kalau sebagian d
 
 [HTTP/3 memakai aliran QUIC yang terpisah](https://www.rfc-editor.org/rfc/rfc9114.html#section-2). Ketika data yang hilang hanya dibutuhkan satu aliran, aliran lain masih bisa melanjutkan pengiriman. Semuanya tetap berbagi kapasitas jaringan.
 
+{{< simulasi "http" "Saat sebagian data foto A hilang" "Kedua foto tersedia di server. Pada HTTP/2, celah di aliran TCP bisa menahan data foto B. Pada HTTP/3, aliran B bisa selesai lebih dulu jika seluruh datanya sudah tiba." >}}
+
 Untuk foto tas tadi, petunjuk terpenting tetap alamat di baris merah. Server sudah menjawab permintaan tersebut. Cukup periksa apakah nama dan lokasi berkas di HTML cocok dengan tempat foto disimpan.
 
 Untuk melihat bagaimana browser meminta setiap berkas, buka [daftar video edukasi Amatiran](https://www.youtube.com/@amatiran_net/videos).

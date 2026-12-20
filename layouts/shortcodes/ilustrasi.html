@@ -18,6 +18,7 @@
   {{ else if in (slice "antrean-pipa" "antrean-pipa-wifi") $id }}
     {{ partial "antrean-pipa.html" $id }}
     <button class="pipe-toggle" type="button" hidden>Jeda animasi</button>
+    <button class="pipe-reset pipe-toggle" type="button" hidden>Ulangi</button>
   {{ else }}
     {{ with resources.Get (printf "diagram/%s.svg" $id) }}
       {{ .Content | safeHTML }}

@@ -49,4 +49,6 @@ Jadi, pilihan alamat perangkat di blok pertama adalah `.1` sampai `.126`. Di blo
 
 Coba bandingkan `.126` dan `.129`. Selisihnya cuma tiga, tetapi keduanya dipisahkan batas jaringan. Sebaliknya, `.1` dan `.126` masih satu jaringan meski angkanya berjauhan.
 
+{{< simulasi "subnet" "Coba ubah batas jaringan" "Geser panjang prefiks untuk membagi 192.168.1.0/24. Perhatikan kapan ponsel .20 dan printer .150 memerlukan router untuk saling menjangkau." >}}
+
 Untuk melihat bagaimana satu jaringan dibagi menjadi dua, cari pembahasan subnet di [daftar video Amatiran](https://www.youtube.com/@amatiran_net/videos).

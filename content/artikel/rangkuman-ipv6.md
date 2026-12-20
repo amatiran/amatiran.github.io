@@ -37,6 +37,8 @@ Lalu ke mana `192.168.1.1`? Itu alamat router yang dipakai ponsel sebagai tujuan
 
 {{< ilustrasi "rangkuman-ipv6" "Alamat asal yang terlihat di tiap tahap" "Paket dari ponsel berganti alamat asal di router rumah, lalu di jaringan operator. Server kedai melihat alamat terakhir." >}}
 
+{{< simulasi "cgnat" "Dua rumah memakai satu IP publik" "Router di kedua rumah mendapat alamat WAN berbeda. Perangkat CGNAT operator memakai port yang berbeda untuk meneruskan balasan ke rumah yang tepat." >}}
+
 ## Seberapa kuat petunjuknya?
 
 [RFC 6598](https://www.rfc-editor.org/rfc/rfc6598.html#section-7) mencadangkan rentang `100.64.0.0` sampai `100.127.255.255` untuk ruang alamat bersama. Mendapat alamat WAN di rentang itu merupakan petunjuk kuat adanya penerjemahan alamat di jaringan operator.

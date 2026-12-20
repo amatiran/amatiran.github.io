@@ -41,6 +41,8 @@ Jawaban bisa disimpan sementara sesuai masa berlakunya. Inilah salah satu alasan
 
 Kalau beranda bisa terbuka tetapi halaman pemesanan gagal, periksa nama di bilah alamat. Perubahan dari `/menu` ke `/pesan` dan perubahan dari `kedai.example` ke `pesan.kedai.example` memberi titik awal pemeriksaan yang berbeda.
 
+{{< simulasi "dns" "Siapa yang tahu alamat example.net?" "Saat cache kosong, resolver mengikuti rujukan dari server akar ke .net, lalu meminta alamat ke server DNS yang berwenang. Nama dan IP hanya contoh." >}}
+
 ## Mengapa temanmu sudah melihat situs baru?
 
 Misalnya kedai memindahkan situs ke server lain pukul 10.00. Lima menit sebelumnya, resolver yang kamu pakai mendapat alamat server lama dengan masa berlaku (*TTL*) 900 detik. Lima belas menit itu dihitung sejak resolver menerima jawaban pukul 09.55. Jadi, sampai pukul 10.10 resolver tersebut masih bisa memberikan alamat lama.

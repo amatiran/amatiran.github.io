@@ -38,4 +38,6 @@ Kalau nama situs tidak cocok, sambungan TCP yang lancar tetap tidak cukup untuk 
 
 Ada batas lain yang penting. Situs dengan ejaan mirip toko langgananmu bisa memiliki sertifikat sah untuk domainnya sendiri. Seperti dijelaskan dalam [panduan TLS dari MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security), identitas yang diperiksa berkaitan dengan nama domain. Tetap baca alamatnya sebelum masuk ke akun.
 
+{{< simulasi "tls" "Dari SYN sampai permintaan HTTPS" "Contoh sambungan baru dengan TCP dan TLS 1.3. Browser memeriksa identitas server sebelum mengirim permintaan halaman. Beberapa pesan TLS digabung agar urutannya mudah diikuti." >}}
+
 Untuk melihat pertukaran pesan saat browser membuka situs, cari pembahasan HTTPS di [daftar video Amatiran](https://www.youtube.com/@amatiran_net/videos).

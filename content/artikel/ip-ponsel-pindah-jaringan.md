@@ -47,6 +47,8 @@ Sekarang bayangkan kamu membuka situs pengecek IP. Situs itu melihat alamat asal
 
 Bayangkan laptop tetap tersambung ke Wi-Fi kedai sementara HP beralih ke data seluler. Keduanya masih bisa membuka situs yang sama. Namun, mengetik IP publik yang muncul di situs pengecek IP ke browser laptop tidak otomatis menghubungkanmu ke aplikasi di HP. Pada jaringan yang memakai NAT, router perlu tahu [perangkat dan port tujuan]({{< relref "/artikel/router-nat-cgnat.md" >}}) untuk meneruskan paket.
 
+{{< simulasi "roaming" "Satu HP, tiga jaringan" "Ikuti perubahan alamat lokal dan alamat yang terlihat oleh situs melalui IPv4. Contoh ini memakai NAT tanpa VPN. Angka di jaringan seluler dan alamat publik hanya ilustrasi." >}}
+
 ## Coba pindah ruangan dulu
 
 Kalau di rumah ada dua titik akses Wi-Fi yang melayani jaringan lokal yang sama, coba catat **alamat IPv4** dan **gateway** di dekat titik akses pertama. Berjalanlah ke dekat titik akses kedua, lalu periksa lagi setelah HP berpindah sambungan.

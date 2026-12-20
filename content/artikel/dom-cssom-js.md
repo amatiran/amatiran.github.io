@@ -42,6 +42,8 @@ Untuk skrip JavaScript klasik yang dimuat dari berkas terpisah, letak dan cara p
 - Dengan `async`, skrip diunduh sambil HTML dibaca, lalu dijalankan begitu siap. Elemen di bawahnya mungkin belum tersedia.
 - Dengan `defer`, skrip juga diunduh sambil HTML dibaca. Eksekusinya menunggu dokumen selesai diurai dan mengikuti urutan skrip `defer` di halaman.
 
+{{< simulasi "skrip" "Kapan browser berhenti membaca HTML?" "Setiap baris memuat satu skrip klasik eksternal yang sama. Geser waktu unduh untuk melihat kapan eksekusi skrip memotong pekerjaan browser. Satuan waktu hanya untuk perbandingan." >}}
+
 [Contoh pemuatan skrip di MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#async_and_defer) memperlihatkan perbedaan waktunya.
 
 Kalau keranjang masih perlu mengambil data stok dari server, pembuat situs bisa menonaktifkan tombol sementara dan memberi keterangan “Memeriksa stok”. Pengunjung pun tahu kapan perlu menunggu dan kapan pesanannya sudah bisa masuk.

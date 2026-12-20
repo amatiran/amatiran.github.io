@@ -55,6 +55,8 @@ Pemilik kedai bisa meminta pemeriksaan seperti ini setiap kali halaman menu hend
 
 Untuk menu yang harganya sering berganti, `no-cache` memungkinkan browser mengecek harga setiap kali meminta menu. Kalau harga dan isi halaman lainnya masih sama, server cukup mengirim `304` selama browser menyertakan penanda yang cocok.
 
+{{< simulasi "cache" "Foto mana yang dilihat pelanggan?" "Setiap percobaan dimulai dengan foto gelas yang disimpan pukul 09.00. Coba buka lagi sebelum dan sesudah pukul 10.00, lalu bandingkan hasilnya jika pemilik kedai tidak mengganti foto." >}}
+
 ## Coba periksa satu foto
 
 Buka alat pengembang browser, pilih **Network**, lalu buka menu kedai dari halaman lain. Saring permintaan gambar lewat **Img** dan cari nama fotonya. Di Chrome, tulisan *memory cache* atau *disk cache* pada kolom **Size** menunjukkan dari mana browser mengambil gambar.

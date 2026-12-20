@@ -1,5 +1,8 @@
 <!doctype html>
 <html lang="{{ site.Language.Locale }}" data-default-appearance="{{ site.Params.defaultAppearance }}" data-auto-appearance="{{ site.Params.autoSwitchAppearance }}">
+  {{ if and .IsPage (eq .Section "artikel") (not .Draft) (not (or (.HasShortcode "ilustrasi") (.HasShortcode "simulasi"))) }}
+    {{ errorf "Artikel %s perlu ilustrasi atau simulasi sebelum terbit" .Path }}
+  {{ end }}
   {{ partial "head.html" . }}
   {{ partialCached "init.html" . }}
   <body>
@@ -48,5 +51,9 @@
     </dialog>
     {{ $app := resources.Get "js/amatiran.js" | minify | fingerprint }}
     <script defer src="{{ $app.RelPermalink }}" integrity="{{ $app.Data.Integrity }}"></script>
+    {{ if .HasShortcode "simulasi" }}
+      {{ $lab := resources.Get "js/simulasi.js" | minify | fingerprint }}
+      <script defer src="{{ $lab.RelPermalink }}" integrity="{{ $lab.Data.Integrity }}"></script>
+    {{ end }}
   </body>
 </html>

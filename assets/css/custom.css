@@ -1456,3 +1456,39 @@ html.dark #reader .prose .diagram {
   #reader .prose .diagram svg { padding-inline: 0; }
   #reader .prose .diagram { margin-inline: -6px; }
 }
+
+/* Simulasi artikel */
+.lab-ui { padding: 0 3% 1em; font-size: .9em; }
+.lab-input, .lab-buttons { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5em; }
+.lab-input:not(:empty) { margin: .6em 0; }
+.lab-ui :is(button, select, input), .pipe-toggle {
+  min-height: 44px;
+  border-radius: 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.lab-ui :is(button, select, input[type=search]) {
+  max-width: 100%;
+  padding: .5em .85em;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.lab-ui button:first-child { background: var(--diagram-soft-b); color: var(--diagram-b); font-weight: 700; }
+.lab-ui :focus-visible { outline: 3px solid var(--diagram-b); outline-offset: 2px; }
+.lab-ui input[type=range] { width: 95%; accent-color: var(--brand); }
+.lab-ui input[type=search] { cursor: text; width: 95%; }
+.lab-ui label { display: flex; align-items: center; gap: .6em; }
+.lab-ui input[type=checkbox] { appearance: auto; min-height: 20px; width: 20px; accent-color: var(--brand); }
+.lab-note { padding: .65em; font-weight: 650; line-height: 1.5; }
+.lab-buttons:not(:empty) { margin-top: .4em; }
+.lab-stage { font-variant-numeric: tabular-nums; }
+.lab-ui * { transition: none !important; }
+.lab-note { min-height: 5.8em; }
+@media (max-width: 480px) {
+  .lab-note { min-height: 7.4em; }
+}
+#reader .prose .lab svg { padding: 0; }
+.lab-stage text { font-family: inherit; }
+.lab-stage .hit { color: var(--diagram-b); font-weight: 750; }
+.lab-result { padding: .55em; text-align: left; border-bottom: 1px solid var(--line); }

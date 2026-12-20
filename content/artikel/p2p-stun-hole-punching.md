@@ -36,6 +36,8 @@ Pada teknik yang disebut *UDP hole punching*, masing-masing mencoba mengirim pak
 
 Di sini server tetap berperan saat mempertemukan perangkat, meskipun selanjutnya gambar tidak perlu melewati server itu.
 
+{{< simulasi "stun" "Dari perkenalan ke jalur langsung" "STUN membantu menemukan alamat yang terlihat dari luar. Layanan penghubung membantu menukarnya. Dalam contoh yang berhasil ini, kedua perangkat bisa saling mengirim paket setelah menguji jalur." >}}
+
 ## Kenapa hasilnya bisa berbeda di jaringan lain?
 
 Port `41000` tadi adalah hasil pengamatan saat kamera menghubungi server STUN. Sebagian perangkat NAT [memilih pemetaan berbeda sesuai tujuan](https://www.rfc-editor.org/rfc/rfc4787.html#section-4.1). Saat kamera menghubungi ponsel, nomor yang terlihat dari luar bisa berubah.

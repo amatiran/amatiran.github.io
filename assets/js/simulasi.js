@@ -1,0 +1,804 @@
+// SVG coordinates use a shared 460-unit canvas. Only fixed lesson data enters SVG markup.
+(() => {
+  const ink = "var(--ink)",
+    paper = "var(--paper)",
+    line = "var(--line)";
+  const blue = "var(--diagram-b)",
+    orange = "var(--diagram-c)";
+  const pale = "var(--diagram-soft-b)",
+    warm = "var(--diagram-soft-c)";
+  const text = (x, y, s, color = ink, size = 20, anchor = "middle") =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="700" fill="${color}">${s}</text>`;
+  const box = (x, y, w, h, fill = paper, stroke = line, r = 10) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+  const link = ([x, y], [u, v], color = line, width = 3) =>
+    `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}"/>`;
+  const svg = (height, body) =>
+    `<svg viewBox="0 0 460 ${height}" aria-hidden="true">${body}</svg>`;
+
+  // Each step names the sending and receiving nodes, then the message and its meaning.
+  const lessons = {
+    dns: [
+      [
+        [70, 105, "Laptop"],
+        [224, 105, "Resolver"],
+        [390, 30, "Akar"],
+        [390, 105, ".net"],
+        [390, 180, "Otoritatif"],
+      ],
+      [
+        [0, 1, "example.net", "Laptop meminta alamat IPv4 example.net."],
+        [1, 2, "Cari .net", "Resolver belum menyimpan jawabannya."],
+        [
+          2,
+          1,
+          "Rujukan ke .net",
+          "Server akar memberi petunjuk ke pengelola .net.",
+        ],
+        [1, 3, "Cari example.net", "Resolver menanyakan domain example.net."],
+        [
+          3,
+          1,
+          "Rujukan ke DNS kedai",
+          "Pengelola .net menunjuk server yang berwenang.",
+        ],
+        [
+          1,
+          4,
+          "Minta catatan A",
+          "Resolver meminta alamat IPv4 ke server tersebut.",
+        ],
+        [
+          4,
+          1,
+          "203.0.113.8",
+          "Resolver menyimpan alamat sesuai masa berlakunya.",
+        ],
+        [
+          1,
+          0,
+          "203.0.113.8",
+          "Laptop menerima alamat dan bisa menghubungi server web.",
+        ],
+      ],
+    ],
+    nat: [
+      [
+        [75, 44, "HP · .20"],
+        [75, 156, "Laptop · .21"],
+        [230, 100, "Router"],
+        [385, 100, "Kedai"],
+      ],
+      [
+        [0, 2, "192.168.1.20:51000", "HP mengirim permintaan dari port 51000."],
+        [
+          1,
+          2,
+          "192.168.1.21:51000",
+          "Laptop juga memakai port 51000. IP lokalnya berbeda.",
+        ],
+        [
+          2,
+          3,
+          "203.0.113.8:40001",
+          "Router mencatat port 40001 untuk koneksi HP.",
+        ],
+        [
+          2,
+          3,
+          "203.0.113.8:40002",
+          "Koneksi laptop mendapat port publik 40002.",
+        ],
+        [
+          3,
+          2,
+          "Balasan ke port 40002",
+          "Balasan laptop tiba lebih dulu. Router mencari port tujuan.",
+        ],
+        [2, 1, "192.168.1.21:51000", "Entri 40002 mengarah ke laptop."],
+        [
+          3,
+          2,
+          "Balasan ke port 40001",
+          "Balasan kedua menuju IP publik yang sama.",
+        ],
+        [2, 0, "192.168.1.20:51000", "Entri 40001 mengarah ke HP."],
+      ],
+    ],
+    cgnat: [
+      [
+        [75, 44, "Rumah A"],
+        [75, 156, "Rumah B"],
+        [230, 100, "CGNAT"],
+        [385, 100, "Kedai"],
+      ],
+      [
+        [
+          0,
+          2,
+          "100.64.8.12:51000",
+          "Alamat WAN rumah A berada di jaringan operator.",
+        ],
+        [1, 2, "100.64.8.13:51000", "Rumah B memakai alamat WAN lain."],
+        [
+          2,
+          3,
+          "203.0.113.8:40001",
+          "Server melihat IP publik operator untuk rumah A.",
+        ],
+        [
+          2,
+          3,
+          "203.0.113.8:40002",
+          "IP publik rumah B sama, tetapi portnya berbeda.",
+        ],
+        [
+          3,
+          2,
+          "Tujuan 203.0.113.8:40001",
+          "Operator mencocokkan balasan dengan catatan koneksi.",
+        ],
+        [2, 0, "100.64.8.12:51000", "Port 40001 mengarah ke rumah A."],
+        [
+          3,
+          2,
+          "Tujuan 203.0.113.8:40002",
+          "Kini balasan untuk port 40002 tiba.",
+        ],
+        [2, 1, "100.64.8.13:51000", "Balasan diteruskan ke rumah B."],
+      ],
+    ],
+    tls: [
+      [
+        [82, 98, "Browser"],
+        [378, 98, "Server"],
+      ],
+      [
+        [0, 1, "TCP · SYN", "Browser meminta sambungan TCP."],
+        [
+          1,
+          0,
+          "TCP · SYN-ACK",
+          "Server mengakui permintaan dan mengirim nomor urutnya.",
+        ],
+        [
+          0,
+          1,
+          "TCP · ACK",
+          "Sambungan TCP siap. Identitas situs masih perlu diperiksa.",
+        ],
+        [
+          0,
+          1,
+          "TLS · ClientHello",
+          "Browser menawarkan parameter TLS dan bagian pertukaran kunci.",
+        ],
+        [
+          1,
+          0,
+          "TLS · ServerHello",
+          "Server memilih parameter. Keduanya menghitung kunci untuk melindungi sisa negosiasi.",
+        ],
+        [
+          1,
+          0,
+          "Sertifikat, bukti dan Finished",
+          "Browser memeriksa sertifikat, nama situs, tanda tangan server, dan integritas negosiasi.",
+        ],
+        [0, 1, "TLS · Finished", "Browser mengonfirmasi hasil negosiasi."],
+        [
+          0,
+          1,
+          "HTTPS · GET /menu",
+          "Permintaan halaman dikirim dalam saluran terenkripsi.",
+        ],
+      ],
+    ],
+    dhcp: [
+      [
+        [82, 98, "HP baru"],
+        [378, 98, "DHCP"],
+      ],
+      [
+        [
+          0,
+          1,
+          "Discover",
+          "HP menyiarkan permintaan untuk mencari server DHCP.",
+        ],
+        [
+          1,
+          0,
+          "Offer · 192.168.1.20",
+          "Router menawarkan alamat yang tersedia.",
+        ],
+        [
+          0,
+          1,
+          "Request · 192.168.1.20",
+          "HP menyiarkan pilihan server dan alamat yang diminta.",
+        ],
+        [
+          1,
+          0,
+          "ACK · 192.168.1.20",
+          "Server mengonfirmasi masa pinjam. HP juga bisa menerima alamat gateway dan DNS.",
+        ],
+      ],
+    ],
+    stun: [
+      [
+        [75, 165, "Kamera"],
+        [385, 165, "HP"],
+        [75, 35, "STUN"],
+        [385, 35, "Penghubung"],
+      ],
+      [
+        [
+          0,
+          2,
+          "Dari port lokal 5000",
+          "Kamera mengirim permintaan melalui NAT rumah.",
+        ],
+        [
+          2,
+          0,
+          "Terlihat di port 41000",
+          "STUN memberi tahu kamera alamat dan port yang terlihat dari luar.",
+        ],
+        [
+          0,
+          3,
+          "Kandidat kamera",
+          "Kamera mengirim pilihan alamatnya ke layanan penghubung.",
+        ],
+        [1, 3, "Kandidat HP", "HP juga mengirim pilihan alamatnya."],
+        [3, 1, "Alamat kamera", "HP mendapat alamat yang perlu diuji."],
+        [3, 0, "Alamat HP", "Kamera mendapat alamat HP."],
+        [
+          0,
+          1,
+          "Uji UDP melalui dua NAT",
+          "Kedua sisi mencoba mengirim paket keluar. Pemetaan sementara terbentuk.",
+          true,
+        ],
+        [
+          0,
+          1,
+          "Video langsung",
+          "Uji berhasil. Data video mengalir tanpa melewati server STUN.",
+        ],
+      ],
+    ],
+  };
+
+  function route([nodes, steps]) {
+    return {
+      count: steps.length,
+      draw(i) {
+        const [a, b, title, note, both] = steps[i];
+        const edges = new Set(
+          steps.map(([u, v]) => [Math.min(u, v), Math.max(u, v)].join("-")),
+        );
+        let scene = [...edges]
+          .map((key) => {
+            const [u, v] = key.split("-");
+            return link(nodes[u], nodes[v]);
+          })
+          .join("");
+        scene += link(nodes[a], nodes[b], blue, 4);
+        nodes.forEach(([x, y, label], n) => {
+          const active = n === a || n === b;
+          const w = Math.max(92, label.length * 10 + 18);
+          scene +=
+            box(
+              x - w / 2,
+              y - 25,
+              w,
+              50,
+              active ? pale : paper,
+              active ? blue : line,
+            ) + text(x, y + 7, label, active ? blue : ink, 18);
+        });
+        const [x, y, from] = nodes[a],
+          [u, v, to] = nodes[b];
+        const packet =
+          '<circle r="10" stroke="var(--paper)" stroke-width="3" fill="var(--diagram-c)"/>';
+        scene +=
+          packet + (both ? packet : "") + text(230, 232, title, orange, 22);
+        return [
+          svg(248, scene),
+          from + (both ? " ↔ " : " → ") + to + ". " + note,
+          (stage, t) => {
+            stage.querySelectorAll("circle").forEach((dot, n) => {
+              const f =
+                0.5 +
+                (n ? -1 : 1) *
+                  (t - 0.5) *
+                  (1 - Math.min(104 / Math.abs(u - x), 50 / Math.abs(v - y)));
+              dot.setAttribute("cx", x + (u - x) * f);
+              dot.setAttribute("cy", y + (v - y) * f);
+            });
+          },
+        ];
+      },
+    };
+  }
+
+  function subnet() {
+    const ip = (n) => "." + n;
+    return {
+      controls:
+        '<input type="range" min="24" max="28" value="25" aria-label="Panjang prefiks IPv4">',
+      draw(i, input) {
+        const prefix = +input.value,
+          size = 2 ** (32 - prefix),
+          blocks = 256 / size;
+        const start = (n) => Math.floor(n / size) * size;
+        let s = text(
+          230,
+          30,
+          "/" + prefix + " · 255.255.255." + (256 - size),
+          blue,
+          23,
+        );
+        for (let k = 0; k < blocks; k++) {
+          const width = 432 / blocks;
+          s += box(
+            14 + k * width,
+            61,
+            width - 3,
+            46,
+            k % 2 ? warm : pale,
+            k % 2 ? orange : blue,
+            5,
+          );
+        }
+        for (const [j, n] of [20, 150].entries()) {
+          const x = 14 + (432 * (n + 0.5)) / 256,
+            y = 156 + j * 50;
+          const label = (j ? "Printer" : "HP") + " " + ip(n);
+          s +=
+            link([x, 46], [x, 118], ink, 4) +
+            text(x, 138, ip(n), ink, 17) +
+            text(14, y + 15, label, ink, 19, "start") +
+            text(
+              446,
+              y + 15,
+              "Blok " + ip(start(n)) + " – " + ip(start(n) + size - 1),
+              blue,
+              19,
+              "end",
+            );
+        }
+        return [
+          svg(239, s),
+          blocks +
+            " blok, masing-masing " +
+            (size - 2) +
+            " alamat perangkat. " +
+            (start(20) === start(150)
+              ? "HP dan printer satu jaringan."
+              : "HP perlu router untuk menjangkau printer."),
+        ];
+      },
+    };
+  }
+
+  function cache() {
+    return {
+      controls:
+        '<input type="range" min="0" max="90" step="5" value="30" aria-label="Menit sejak pukul 09.00"><label><input type="checkbox" checked> Foto diganti pukul 09.15</label>',
+      draw(i, input, check) {
+        const m = +input.value,
+          stale = m >= 60,
+          changed = check.checked && m >= 15;
+        const time =
+          (m >= 60 ? "10" : "09") + "." + String(m % 60).padStart(2, "0");
+        const status = !m
+          ? "200 OK · Unduh pertama"
+          : !stale
+            ? "Cache lokal"
+            : changed
+              ? "200 OK · Unduh foto baru"
+              : "304 Not Modified";
+        const drink = (x, bottle, label) => {
+          const d = bottle
+            ? "M-10 0h20v21l13 15v53h-46V36l13-15Z"
+            : "M-32 15h64l-9 74h-46Z";
+          return (
+            box(x - 103, 47, 206, 182) +
+            text(x, 75, label) +
+            `<g transform="translate(${x} 86)" stroke="var(--diagram-c)" stroke-width="4" fill="var(--diagram-soft-c)"><path d="${d}"/><path d="M-20 56h40" stroke-width="10"/></g>` +
+            text(x, 210, bottle ? "Botol" : "Gelas", orange)
+          );
+        };
+        return [
+          svg(
+            244,
+            text(230, 31, time + " · " + status, blue, 20) +
+              drink(118, stale && changed, "Di laptop") +
+              drink(342, changed, "Di server"),
+          ),
+          !m
+            ? "Browser menyimpan foto gelas selama satu jam."
+            : !stale
+              ? "Salinan masih berlaku. Browser bisa melewati permintaan ke server."
+              : changed
+                ? "Penanda versi berbeda. Server mengirim foto botol."
+                : "Versi sama. Browser memakai lagi foto gelas setelah memeriksa ke server.",
+        ];
+      },
+    };
+  }
+
+  function indeks() {
+    const titles = [
+      "Menyeduh kopi dengan sendok tanpa timbangan",
+      "Memilih timbangan kopi",
+      "Membersihkan sendok kopi",
+    ];
+    const index = new Map();
+    titles.forEach((title, id) =>
+      title
+        .toLowerCase()
+        .split(" ")
+        .forEach((word) => {
+          if (!index.has(word)) index.set(word, new Set());
+          index.get(word).add(id);
+        }),
+    );
+    return {
+      controls:
+        '<input type="search" value="kopi sendok" placeholder="Misalnya, kopi timbangan" aria-label="Kata dalam judul">',
+      draw(i, input) {
+        const words = input.value
+          .toLowerCase()
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+        const matches = titles.map((_, id) =>
+          words.every((w) => index.get(w)?.has(id)),
+        );
+        const rows = titles.map(
+          (title, id) =>
+            `<div class="lab-result ${matches[id] ? "hit" : ""}">${matches[id] ? "✓" : "–"} ${"ABC"[id]}. ${title}</div>`,
+        );
+        return [
+          rows.join(""),
+          words.length
+            ? matches.filter(Boolean).length + " judul memuat semua kata."
+            : "Ketik kata untuk menyaring judul.",
+        ];
+      },
+    };
+  }
+
+  function skrip() {
+    return {
+      controls:
+        '<input type="range" min="1" max="9" value="4" aria-label="Durasi unduh skrip">',
+      draw(i, input) {
+        const d = +input.value;
+        let s = text(230, 27, "Durasi unduh · " + d + " satuan", blue);
+        ["Biasa", "async", "defer"].forEach((name, j) => {
+          const y = 50 + 90 * j,
+            run = j === 2 ? Math.max(8, 2 + d) : 2 + d;
+          const bar = (start, end, row, color) =>
+            box(
+              100 + start * 18,
+              y + row * 28,
+              (end - start) * 18,
+              21,
+              color,
+              color,
+              4,
+            );
+          s +=
+            text(6, y + 21, name, ink, 19, "start") +
+            bar(2, 2 + d, 1, orange) +
+            bar(run, run + 2, 0, "#19866c");
+          if (j === 0) s += bar(0, 2, 0, blue) + bar(run + 2, run + 8, 0, blue);
+          else if (j === 1 && run < 8)
+            s += bar(0, run, 0, blue) + bar(run + 2, 10, 0, blue);
+          else s += bar(0, 8, 0, blue);
+        });
+        return [
+          svg(326, s + text(230, 307, "Waktu berjalan ke kanan →", ink, 18)),
+          "Biru = baca HTML. Oranye = unduh skrip. Hijau = jalankan skrip. " +
+            (d < 6
+              ? "Skrip async memotong pembacaan HTML."
+              : "Skrip async siap saat atau setelah HTML selesai dibaca."),
+        ];
+      },
+    };
+  }
+
+  function jitter() {
+    return {
+      count: 7,
+      duration: 1200,
+      controls:
+        '<label>Waktu tunggu<select><option value="20">20 ms</option><option value="80">80 ms</option></select></label>',
+      draw(i, input) {
+        const wait = +input.value,
+          now = i * 20;
+        let s = text(230, 30, "Waktu · " + now + " ms", blue, 23);
+        const events = [];
+        [0, 80, 40].forEach((arrival, j) => {
+          const play = wait + j * 20,
+            y = 68 + j * 59;
+          const missed = arrival > play && now >= play;
+          const state = missed
+            ? "Terlewat"
+            : now >= play
+              ? "Diputar"
+              : now >= arrival
+                ? "Menunggu"
+                : "Di jalan";
+          s +=
+            box(6, y - 25, 448, 50, missed ? warm : paper) +
+            text(18, y + 7, "Paket " + (j + 1), ink, 18, "start") +
+            text(205, y + 7, "Tiba " + arrival + " ms", blue, 18) +
+            text(439, y + 7, state, missed ? orange : ink, 18, "end");
+          if (now === arrival) events.push("Paket " + (j + 1) + " tiba.");
+          if (now === play)
+            events.push(
+              "Giliran paket " +
+                (j + 1) +
+                (missed ? " terlewat." : " diputar."),
+            );
+        });
+        return [
+          svg(
+            254,
+            s +
+              text(
+                230,
+                242,
+                "Jadwal putar · " +
+                  [wait, wait + 20, wait + 40].join(" / ") +
+                  " ms",
+                ink,
+                18,
+              ),
+          ),
+          events.join(" ") ||
+            (now > wait + 40
+              ? "Pemutaran selesai."
+              : "Aplikasi menampung suara sebelum diputar."),
+        ];
+      },
+    };
+  }
+
+  function http() {
+    const notes = [
+      "Dua foto sedang diunduh. Masing-masing terdiri dari tiga bagian.",
+      "Bagian A2 hilang. A1 dan B1 sudah diterima.",
+      "B2 dan B3 sudah tiba. TCP masih menunggu A2, sedangkan QUIC bisa menyerahkan foto B lengkap.",
+      "A2 dikirim ulang dan tiba. Kedua foto kini bisa ditampilkan.",
+    ];
+    return {
+      count: 4,
+      draw(i) {
+        let s = "";
+        ["HTTP/2", "HTTP/3"].forEach((name, k) => {
+          const y = 12 + k * 148;
+          s += box(6, y, 448, 138) + text(20, y + 29, name, ink, 21, "start");
+          for (let j = 0; j < 2; j++) {
+            const ready = i === 3 || (i === 2 && k && j);
+            const lost = !j && i > 0 && i < 3;
+            const held = i === 2 && !k;
+            const row = y + 62 + j * 46;
+            for (let n = 1; n <= 3; n++) {
+              const missing = lost && n === 2,
+                arrived = !missing && (i >= 2 || (i === 1 && n === 1));
+              s +=
+                box(
+                  18 + (n - 1) * 63,
+                  row - 20,
+                  55,
+                  37,
+                  missing ? warm : arrived ? pale : paper,
+                ) +
+                text(
+                  45 + (n - 1) * 63,
+                  row + 5,
+                  (j ? "B" : "A") + n,
+                  missing ? orange : arrived ? blue : ink,
+                );
+            }
+            s += text(
+              326,
+              row + 5,
+              ready
+                ? "Foto siap"
+                : lost
+                  ? "A2 hilang"
+                  : held
+                    ? "Tertahan TCP"
+                    : "Mengunduh",
+              ready ? blue : lost || held ? orange : ink,
+              19,
+            );
+          }
+        });
+        return [svg(308, s), notes[i]];
+      },
+    };
+  }
+
+  function poster() {
+    return {
+      count: 2,
+      duration: 2600,
+      draw(i) {
+        let s = "";
+        ["Tanpa ruang", "Ruang siap"].forEach((name, j) => {
+          const x = 8 + 228 * j,
+            y = i || j ? 224 : 84;
+          s +=
+            box(x, 6, 216, 260) +
+            text(x + 108, 36, name, ink, 20) +
+            text(x + 108, 65, "Studio 2 · 19.00", blue, 17);
+          if (i || j)
+            s +=
+              box(x + 62, 76, 92, 138, i ? pale : paper, line) +
+              (i
+                ? `<circle cx="${x + 120}" cy="112" r="14" fill="var(--diagram-c)"/><path d="M${x + 62} 191l34-57 18 26 13-17 27 48v12h-92Z" fill="var(--diagram-b)"/>`
+                : text(x + 108, 149, "Memuat", ink, 17));
+          s +=
+            box(x + 14, y - 4, 188, 38, blue, blue) +
+            text(x + 108, y + 22, "Pilih kursi", paper, 18);
+        });
+        return [
+          svg(276, s),
+          i
+            ? "Poster tiba. Tombol di kiri turun, tombol di kanan tetap."
+            : "Poster belum tiba. Kolom kanan sudah menyediakan ruang.",
+        ];
+      },
+    };
+  }
+
+  function roaming() {
+    const places = [
+      [
+        "Rumah",
+        "192.168.1.35",
+        "203.0.113.8",
+        "Laptop di rumah bisa mencoba alamat lokal HP.",
+      ],
+      [
+        "Seluler",
+        "100.64.7.9",
+        "198.51.100.24",
+        "HP memakai jalur operator. Alamat Wi-Fi rumah tidak ikut pindah.",
+      ],
+      [
+        "Kedai",
+        "10.0.0.8",
+        "192.0.2.17",
+        "Jaringan kedai memberi alamat baru. Wi-Fi tamu bisa membatasi akses antarperangkat.",
+      ],
+    ];
+    return {
+      count: 3,
+      draw(i) {
+        const [name, local, external, note] = places[i];
+        let s = link([75, 44], [385, 44]);
+        places.forEach(([place], j) => {
+          const x = 75 + j * 155;
+          s +=
+            box(x - 67, 15, 134, 58, i === j ? blue : paper) +
+            text(x, 51, place, i === j ? paper : ink, 19);
+        });
+        s +=
+          link([75 + i * 155, 74], [230, 109], blue, 4) +
+          box(11, 109, 438, 116) +
+          text(230, 136, "HP di jaringan " + name, blue) +
+          text(230, 171, "IP perangkat · " + local, ink, 20) +
+          text(230, 204, "Dilihat situs · " + external, orange, 20);
+        return [svg(236, s), note];
+      },
+    };
+  }
+
+  const interactive = {
+    subnet,
+    cache,
+    indeks,
+    skrip,
+    jitter,
+    http,
+    poster,
+    roaming,
+  };
+  for (const figure of document.querySelectorAll("[data-lab]")) {
+    const key = figure.dataset.lab;
+    if (!Object.hasOwn(lessons, key) && !Object.hasOwn(interactive, key)) {
+      console.error("Simulasi tidak dikenal", key);
+      continue;
+    }
+    const lab = lessons[key] ? route(lessons[key]) : interactive[key]();
+    const get = (selector) => figure.querySelector(selector);
+    const stage = get(".lab-stage"),
+      note = get(".lab-note"),
+      controls = get(".lab-input");
+    controls.innerHTML = lab.controls || "";
+    let step = 0,
+      elapsed = 0,
+      last = 0,
+      frame = 0,
+      motion,
+      visible = false;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let playing = !!lab.count && !reduced.matches;
+    const duration = lab.duration || 3600;
+    function render() {
+      const [scene, caption, animate] = lab.draw(
+        step,
+        ...controls.querySelectorAll("input,select"),
+      );
+      stage.innerHTML = scene;
+      note.textContent =
+        (lab.count ? step + 1 + " / " + lab.count + " · " : "") + caption;
+      motion = animate;
+      elapsed = 0;
+      motion?.(stage, 0);
+    }
+    function tick(now) {
+      if (last) elapsed += Math.min(100, now - last);
+      last = now;
+      if (elapsed >= duration) {
+        step = (step + 1) % lab.count;
+        render();
+      }
+      motion?.(stage, Math.min(1, elapsed / (duration * 0.75)));
+      frame = requestAnimationFrame(tick);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (playing && visible) frame = requestAnimationFrame(tick);
+      get(".lab-play").textContent = playing ? "Jeda" : "Putar";
+      note.setAttribute("aria-live", playing ? "off" : "polite");
+    }
+    if (lab.count) {
+      get(".lab-buttons").innerHTML =
+        '<button type="button" class="lab-play"></button><button type="button" class="lab-next">Lanjut</button><button type="button" class="lab-reset">Ulangi</button>';
+      get(".lab-play").onclick = () => {
+        playing = !playing;
+        sync();
+      };
+      get(".lab-next").onclick = () => {
+        playing = false;
+        sync();
+        step = (step + 1) % lab.count;
+        render();
+      };
+      get(".lab-reset").onclick = () => {
+        step = 0;
+        render();
+        playing = !reduced.matches;
+        sync();
+      };
+      reduced.addEventListener("change", () => {
+        playing = !reduced.matches;
+        sync();
+      });
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }).observe(figure);
+      sync();
+    } else note.setAttribute("aria-live", "polite");
+    controls.oninput = () => {
+      step = 0;
+      render();
+    };
+    render();
+    get(".lab-ui").hidden = false;
+  }
+})();

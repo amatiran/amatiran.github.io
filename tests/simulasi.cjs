@@ -1,0 +1,150 @@
+const assert = require("node:assert/strict"),
+  fs = require("node:fs"),
+  { chromium } = require("playwright-core");
+(async () => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 360, height: 820 },
+    });
+    const errors = [];
+    let tested = 0;
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.route("**/*", (route) => {
+      const url = new URL(route.request().url());
+      const f =
+        "public" +
+        url.pathname +
+        (url.pathname.endsWith("/") ? "index.html" : "");
+      return url.hostname === "amatiran.net" && fs.existsSync(f)
+        ? route.fulfill({ path: f })
+        : route.abort();
+    });
+    const articles = JSON.parse(fs.readFileSync("public/index.json", "utf8"));
+    for (const { url } of articles) {
+      const html = fs.readFileSync("public" + url + "index.html", "utf8");
+      if (html.includes("pipe-reset")) {
+        await page.goto("https://amatiran.net" + url);
+        for (const pipe of await page
+          .locator("figure:has(.pipe-reset)")
+          .all()) {
+          await pipe.locator(".pipe-toggle:not(.pipe-reset)").click();
+          assert.equal(
+            await pipe.evaluate((el) => el.classList.contains("flowing")),
+            false,
+          );
+          await pipe.locator(".pipe-reset").click();
+          assert.equal(
+            await pipe.evaluate((el) => el.classList.contains("flowing")),
+            true,
+          );
+        }
+      }
+      if (!html.includes("data-lab=")) continue;
+      await page.setViewportSize({ width: 360, height: 820 });
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.goto("https://amatiran.net" + url);
+      const figures = page.locator("[data-lab]");
+      assert(await figures.count());
+      for (const fig of await figures.all()) {
+        tested++;
+        const id = await fig.getAttribute("data-lab");
+        assert.equal(await page.locator("#ilustrasi-" + id).count(), 1);
+        await fig.scrollIntoViewIfNeeded();
+        assert(await fig.locator(".lab-ui").isVisible(), id + errors.join());
+        const click = (k) => fig.locator(".lab-" + k).click();
+        const read = () => fig.innerText();
+        const input = fig.locator("input").first();
+        if (await fig.locator(".lab-play").count()) {
+          assert.equal(await fig.locator(".lab-play").innerText(), "Jeda");
+          if (id === "dns") {
+            await page.waitForFunction(() =>
+              document.querySelector(".lab-note").innerText.startsWith("2 /"),
+            );
+            await click("reset");
+          }
+          await click("play");
+          const first = await read();
+          await click("next");
+          assert.notEqual(await read(), first);
+          await click("reset");
+          await click("play");
+          assert.equal(await read(), first);
+        }
+        if (id === "cache") {
+          await input.fill("60");
+          assert.match(await read(), /200 OK/);
+          await fig.locator("input[type=checkbox]").uncheck();
+          assert.match(await read(), /304/);
+        }
+        if (id === "subnet") {
+          await input.fill("24");
+          assert.match(await read(), /satu jaringan/);
+          await input.fill("28");
+          assert.match(await read(), /16 blok/);
+        }
+        if (id === "indeks") {
+          await input.fill("kopi sendok timbangan");
+          assert.equal(await fig.locator(".hit").count(), 1);
+        }
+        if (id === "skrip") await input.fill("9");
+        if (id === "jitter") await fig.locator("select").selectOption("80");
+        for (const dark of [false, true]) {
+          await page.evaluate(
+            (d) => document.documentElement.classList.toggle("dark", d),
+            dark,
+          );
+          if (process.env.SHOTS)
+            await fig.screenshot({
+              path: process.env.SHOTS + "/" + id + Number(dark) + ".png",
+            });
+          if (await fig.locator(".lab-next").count()) {
+            const count = Number(
+              (await fig.locator(".lab-note").innerText()).split(" ")[2],
+            );
+            for (let n = 0; n < count; n++) {
+              const bad = await fig.evaluate((el) =>
+                Array.from(el.querySelectorAll("svg text"))
+                  .filter((t) => {
+                    let b = t.getBBox();
+                    return b.x < 0 || b.x + b.width > 461;
+                  })
+                  .map((t) => t.textContent),
+              );
+              assert.deepEqual(bad, [], id + " " + bad);
+              await fig.locator(".lab-next").evaluate((el) => el.click());
+            }
+          }
+          assert(
+            await fig.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+            id,
+          );
+        }
+        await page.setViewportSize({ width: 1280, height: 900 });
+        assert(
+          await fig.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+          id,
+        );
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        if (await fig.locator(".lab-play").count()) {
+          await page.waitForFunction(
+            (id) =>
+              document.querySelector("#ilustrasi-" + id + " .lab-play")
+                .textContent === "Putar",
+            id,
+          );
+          await fig.locator(".lab-next").focus();
+          const previous = await read();
+          await page.keyboard.press("Enter");
+          assert.notEqual(await read(), previous);
+        }
+        await page.emulateMedia({ reducedMotion: "no-preference" });
+        console.log(id, "OK");
+      }
+    }
+    assert(tested > 0);
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+})();

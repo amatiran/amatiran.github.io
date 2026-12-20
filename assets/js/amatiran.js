@@ -207,13 +207,21 @@ if (clearPreferences) {
   });
 }
 
-for (const pipeToggle of document.querySelectorAll(".pipe-toggle")) {
+for (const pipeToggle of document.querySelectorAll(".pipe-toggle:not(.pipe-reset)")) {
   const diagram = pipeToggle.closest("figure");
   function setFlow(running) {
     diagram.classList.toggle("flowing", running);
     pipeToggle.textContent = running ? "Jeda animasi" : "Putar animasi";
   }
   setFlow(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const reset = diagram.querySelector(".pipe-reset");
+  reset.hidden = false;
+  reset.onclick = () => {
+    for (const packet of diagram.querySelectorAll(".pipe-flow")) {
+      for (const animation of packet.getAnimations()) animation.currentTime = 0;
+    }
+    setFlow(true);
+  };
   pipeToggle.hidden = false;
   pipeToggle.onclick = () => setFlow(!diagram.classList.contains("flowing"));
 }

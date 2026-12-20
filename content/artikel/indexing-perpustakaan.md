@@ -40,6 +40,8 @@ Mesin pencari sungguhan juga menilai makna dan konteks. Kalau seseorang ingin me
 
 {{< ilustrasi "indexing-perpustakaan" "Judul mana yang memuat ketiga kata?" "Hanya judul A yang memuat kopi, sendok, dan timbangan sekaligus." >}}
 
+{{< simulasi "indeks" "Cari kata di tiga judul" "Ketik satu atau beberapa kata dari judul. Simulasi ini mengambil irisan daftar judul yang memuat setiap kata persis, tanpa memberi peringkat." >}}
+
 ## Satu tulisan bisa punya dua alamat
 
 Misalnya resep A tersedia di `/kopi` dan `/kopi?cetak=1`. Isinya sama, hanya tata letaknya yang berbeda. Google bisa mengelompokkan keduanya dan memilih satu alamat utama yang disebut *canonical*.

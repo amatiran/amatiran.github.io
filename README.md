@@ -22,6 +22,26 @@ Buka [localhost:1313](http://localhost:1313/). Gunakan `hugo server -D` untuk me
 - Untuk menyisipkan diagram, simpan SVG buatan sendiri di `assets/diagram/` lalu tambahkan `{{< ilustrasi "nama-berkas-tanpa-ekstensi" "Judul" "Keterangan yang menjelaskan isi gambar." >}}` di antara dua paragraf. Gunakan warna tema agar diagram terbaca di kedua mode. Setiap diagram memiliki tautan langsung `#ilustrasi-nama-berkas-tanpa-ekstensi`.
 - Tata letak Amatiran ada di `layouts/`. Tampilan dan interaksi ada di `assets/css/custom.css` serta `assets/js/amatiran.js`. Jika memperbarui tema di `themes/blowfish/`, pertahankan favicon Amatiran dan periksa kembali navigasi, kedua tema warna, dan penempatan iklan.
 
+## Standar ilustrasi edukatif
+
+Setiap artikel Edu memuat setidaknya satu ilustrasi yang membantu menjawab pertanyaan pembaca. Tinjau setiap bab. Jika penyebab, arah aliran, atau kondisi berubah, tambahkan ilustrasi lain di dekat penjelasannya. Judul dan keterangan harus tetap menyampaikan inti pelajaran saat JavaScript mati.
+
+- Gunakan diagram statis untuk struktur, animasi otomatis untuk urutan proses, dan kontrol interaktif saat perubahan masukan menghasilkan keluaran yang berbeda. Tunjukkan hasil beserta alasannya.
+- Pertahankan warna, satuan, ukuran, arah panah, dan skala yang konsisten antarcontoh. Nyatakan bila waktu dipercepat atau angka disederhanakan. Beri label teks agar makna tetap terbaca tanpa membedakan warna. Pisahkan unggah dan unduh jika lokasi antrean berbeda.
+- Gunakan SVG, CSS, dan JavaScript ringan. Animasi proses harus bisa dijeda, dilanjutkan, dan diulang. Hormati `prefers-reduced-motion` dan sediakan langkah manual. Hindari perubahan posisi kontrol selama animasi.
+- Untuk simulasi, sisipkan `{{< simulasi "subnet" "Coba ubah batas jaringan" "Geser prefiks untuk melihat pembagian jaringan." >}}`. Ganti ID, judul, dan keterangan sesuai materi. Gunakan ID unik per halaman dan pertahankan tautan `#ilustrasi-<id>`.
+- Daftarkan alur pesan baru di `lessons` atau fungsi khusus di `interactive` dalam `assets/js/simulasi.js`. Fungsi `draw` menghasilkan visual dan penjelasan per langkah. Gunakan `textContent` untuk masukan pembaca. Skrip hanya dimuat di halaman yang memakai shortcode simulasi.
+- Uji tampilan terang dan gelap pada ponsel dan desktop, navigasi keyboard, perubahan parameter, urutan langkah, mode minim gerak, dan tombol jeda serta ulangi. Cocokkan hasil simulasi dengan angka dalam artikel.
+
+Setelah build produksi, jalankan uji peramban lokal berikut dengan Node.js dan Chrome. Skrip membaca hasil build di `public/` tanpa server. Dependensi pengujian disimpan di direktori sementara.
+
+```powershell
+$qa = Join-Path $env:TEMP 'amatiran-qa'
+npm install --prefix $qa playwright-core --ignore-scripts --no-audit --no-fund
+$env:NODE_PATH = Join-Path $qa 'node_modules'
+node tests/simulasi.cjs
+```
+
 ## GitHub Pages
 
 Workflow [pages.yml](.github/workflows/pages.yml) menjalankan Hugo 0.172.0 dalam mode produksi dan mengunggah isi `public/`. Tema sudah tersedia di repositori. Hugo membaca URL situs dari GitHub Pages agar tautan, indeks pencarian, dan aset dapat digunakan di alamat proyek `https://<akun>.github.io/<repo>/` maupun domain sendiri.
