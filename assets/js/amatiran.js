@@ -207,6 +207,29 @@ if (clearPreferences) {
   });
 }
 
+const pipeTime = document.querySelector("#pipe-time");
+if (pipeTime) {
+  const diagram = pipeTime.closest("figure");
+  const liters = new Intl.NumberFormat("id-ID");
+  function updateTank() {
+    const seconds = pipeTime.valueAsNumber;
+    const excess = (11.5 - 10) * seconds;
+    const stored = Math.min(3, excess);
+    const spilled = excess - stored;
+    diagram.querySelector("#pipe-level").setAttribute(
+      "transform", `translate(0 ${(3 - stored) * 50})`,
+    );
+    diagram.querySelector("#pipe-spill").style.display = spilled ? "" : "none";
+    diagram.querySelector("#pipe-second").textContent = `Detik ke-${seconds}`;
+    pipeTime.setAttribute("aria-valuetext", `${seconds} detik`);
+    diagram.querySelector("output").value =
+      `Di bak ${liters.format(stored)} L · Total tumpah ${liters.format(spilled)} L`;
+  }
+  pipeTime.addEventListener("input", updateTank);
+  updateTank();
+  pipeTime.parentElement.hidden = false;
+}
+
 // Satu oktet IPv4. Nilai tiap sakelar mengikuti posisi bitnya.
 for (const octet of document.querySelectorAll(".diagram .octet")) {
   const bits = [...octet.querySelectorAll("input")];

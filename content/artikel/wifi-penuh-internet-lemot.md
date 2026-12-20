@@ -26,7 +26,17 @@ Misalnya, koneksi rumah bisa menerima data hingga 50 Mbps dan mengirim hingga 10
 
 {{< ilustrasi "wifi-penuh-internet-lemot" "Saat dua laptop ingin mengirim 11,5 Mbps" "Jalur unggah hanya mampu melewatkan 10 Mbps. Jika kedua aplikasi terus mengirim dengan laju semula, dalam satu detik ada 1,5 megabit yang belum bisa lewat." >}}
 
-Sebagian paket bisa menunggu di antrean router atau modem. Kalau antrean penuh, sebagian bisa dibuang. Aplikasi biasanya menyesuaikan laju kirimnya, jadi jatah tiap laptop bisa berubah dari detik ke detik.
+## Ke mana perginya 1,5 megabit yang belum lewat?
+
+Bayangkan dua laptop tadi menuangkan air ke satu bak. Air masuk sebanyak 11,5 liter per detik, sedangkan pipa di dasar bak hanya bisa mengalirkan 10 liter per detik. Meski air terus mengalir keluar, permukaan air di bak naik.
+
+Misalkan bak yang awalnya kosong hanya muat 3 liter. Setelah satu detik, bak sudah terisi separuh. Dua detik kemudian, berapa banyak air yang tumpah?
+
+{{< ilustrasi "antrean-pipa" "Saat air masuk lebih cepat daripada air keluar" "Setiap liter mewakili satu megabit data. Bak menampung paket yang menunggu giliran, pipa membatasi laju unggah, dan air yang tumpah menggambarkan paket yang dibuang." >}}
+
+Pada akhir detik kedua, bak tepat penuh. Selama detik ketiga, 1,5 liter air tumpah. Di router atau modem, paket suara bisa terlambat **bahkan sebelum antrean penuh**. Kalau ada 1,5 megabit data di depannya dan semua paket dilayani sesuai urutan kedatangan, paket itu harus menunggu 1,5 ÷ 10 = 0,15 detik atau 150 milidetik.
+
+Angka tadi mengandaikan kedua laptop terus mengirim dengan laju tetap. Dalam praktiknya, aplikasi bisa memperlambat pengiriman. Saat adikmu menjeda unggahan, hanya tersisa 2 Mbps dari rapatmu. Jalur 10 Mbps tadi pun punya ruang untuk menguras antrean.
 
 Bagi adikmu, tambahan waktu setengah detik mungkin tak terasa. Bagi peserta rapat, setengah detik bisa membuat dua orang saling menyela. Paket suara yang tiba setelah giliran putarnya bahkan bisa dilewatkan. [RFC 7567](https://www.rfc-editor.org/rfc/rfc7567.html#section-1) membahas mengapa antrean panjang bisa mengganggu aplikasi yang peka terhadap waktu.
 
