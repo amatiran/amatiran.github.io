@@ -1,0 +1,45 @@
+{{- $art := .Params.coverArt | default "docs" -}}
+{{- $base := resources.Get (printf "og/%s.png" $art) | default (resources.Get "og/docs.png") -}}
+{{- $font := resources.Get "og/jakarta.ttf" -}}
+{{- $widths := resources.Get "og/widths.json" | transform.Unmarshal -}}
+{{- $topic := (index (partial "topics.html" .) 0).LinkTitle -}}
+{{- $title := .Params.ogTitle | default .Title | plainify | htmlUnescape -}}
+{{- /* Estimate advances in thousandths of an em before drawing into the left column. */ -}}
+{{- $words := slice -}}
+{{- range findRE "\\S+" $title -}}
+  {{- $width := 0 -}}
+  {{- range split . "" -}}
+    {{- $width = add $width (index $widths . | default 1000) -}}
+  {{- end -}}
+  {{- $words = $words | append (dict "word" . "width" $width) -}}
+{{- end -}}
+{{- $size := 0 -}}
+{{- $lines := slice -}}
+{{- range seq 68 -2 32 -}}
+  {{- $limit := div 630000 . -}}
+  {{- $rows := slice -}}
+  {{- $row := "" -}}
+  {{- $used := 0 -}}
+  {{- $fits := true -}}
+  {{- range $words -}}
+    {{- if gt .width $limit }}{{ $fits = false }}{{ break }}{{ end -}}
+    {{- if gt (add $used .width) $limit -}}
+      {{- $rows = $rows | append $row -}}
+      {{- $row = "" -}}
+      {{- $used = 0 -}}
+    {{- end -}}
+    {{- $row = strings.TrimSpace (printf "%s %s" $row .word) -}}
+    {{- $used = add $used .width (index $widths " ") -}}
+  {{- end -}}
+  {{- $rows = $rows | append $row -}}
+  {{- if and $fits (le (mul (len $rows) (add . 14)) 310) -}}
+    {{- $lines = $rows -}}
+    {{- $size = . -}}
+    {{- break -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $size }}{{ errorf "Isi ogTitle yang lebih pendek untuk %s" .Path }}{{ end -}}
+{{- $top := sub 345 (div (mul (len $lines) (add $size 14)) 2) -}}
+{{- $label := images.Text (upper $topic) (dict "font" $font "color" "#087965" "x" 72 "y" (sub $top 46) "size" 25) -}}
+{{- $heading := images.Text (delimit $lines "\n") (dict "font" $font "color" "#122238" "x" 70 "y" $top "size" $size "linespacing" 14) -}}
+{{- return ($base.Filter $label $heading) -}}

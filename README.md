@@ -22,6 +22,14 @@ Buka [localhost:1313](http://localhost:1313/). Gunakan `hugo server -D` untuk me
 - Untuk menyisipkan diagram, simpan SVG buatan sendiri di `assets/diagram/` lalu tambahkan `{{< ilustrasi "nama-berkas-tanpa-ekstensi" "Judul" "Keterangan yang menjelaskan isi gambar." >}}` di antara dua paragraf. Gunakan warna tema agar diagram terbaca di kedua mode. Setiap diagram memiliki tautan langsung `#ilustrasi-nama-berkas-tanpa-ekstensi`.
 - Tata letak Amatiran ada di `layouts/`. Tampilan dan interaksi ada di `assets/css/custom.css` serta `assets/js/amatiran.js`. Jika memperbarui tema di `themes/blowfish/`, pertahankan favicon Amatiran dan periksa kembali navigasi, kedua tema warna, dan penempatan iklan.
 
+## Thumbnail Open Graph
+
+Hugo membuat PNG 1200 × 630 untuk setiap artikel saat build. Judul, topik pertama, dan `coverArt` membentuk gambar untuk Open Graph, kartu X, dan data terstruktur. Pilih sampul dari `assets/og/` tanpa ekstensi. Jika sampul tidak tersedia, Hugo memakai `docs`. Bila judul tidak muat, tambahkan `ogTitle` yang lebih singkat di front matter. Halaman lain tetap menggunakan gambar umum situs.
+
+Jalankan `python tests/og.py` setelah build produksi. Pengujian ini juga berjalan di GitHub Actions. Saat memperbarui tema Blowfish, pertahankan pemanggilan partial `article-social.html` di bagian Social pada `themes/blowfish/layouts/partials/head.html`.
+
+Aset dasar sudah disimpan di repositori. Jika font berubah, jalankan `python scripts/og-font.py` dengan fontTools untuk menyiapkan Plus Jakarta Sans 800 dan metrik huruf. Lisensi font ada di `static/fonts/OFL.txt`. Jika ilustrasi atau font berubah, jalankan `node scripts/og-art.cjs` dengan Chrome dan playwright-core seperti pada bagian pengujian di bawah. Periksa hasilnya di `assets/og/` sebelum commit.
+
 ## Standar ilustrasi edukatif
 
 Setiap artikel Edu memuat setidaknya satu ilustrasi yang membantu menjawab pertanyaan pembaca. Tinjau setiap bab. Jika penyebab, arah aliran, atau kondisi berubah, tambahkan ilustrasi lain di dekat penjelasannya. Judul dan keterangan harus tetap menyampaikan inti pelajaran saat JavaScript mati.
