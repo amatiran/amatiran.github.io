@@ -404,6 +404,10 @@ dialog i svg,
   --bg: #e4defe;
   --tone: #6040b2;
 }
+[data-t="jaringan"] {
+  --bg: #ccf2fb;
+  --tone: #065e73;
+}
 [data-t="ipv4"] {
   --bg: #c6f4e8;
   --tone: #006c5b;

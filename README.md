@@ -22,6 +22,8 @@ Buka [localhost:1313](http://localhost:1313/). Gunakan `hugo server -D` untuk me
 - Untuk menyisipkan diagram, simpan SVG buatan sendiri di `assets/diagram/` lalu tambahkan `{{< ilustrasi "nama-berkas-tanpa-ekstensi" "Judul" "Keterangan yang menjelaskan isi gambar." >}}` di antara dua paragraf. Gunakan warna tema agar diagram terbaca di kedua mode. Setiap diagram memiliki tautan langsung `#ilustrasi-nama-berkas-tanpa-ekstensi`.
 - Tata letak Amatiran ada di `layouts/`. Tampilan dan interaksi ada di `assets/css/custom.css` serta `assets/js/amatiran.js`. Jika memperbarui tema di `themes/blowfish/`, pertahankan favicon Amatiran dan periksa kembali navigasi, kedua tema warna, dan penempatan iklan.
 
+Untuk artikel umum tentang Wi-Fi, bandwidth, atau koneksi internet, gunakan `topics: ["jaringan"]`. Gunakan `ipv4` bila alamat atau cara kerja IPv4 menjadi pokok bahasan. Contoh perintah yang memakai alamat IPv4 saja tidak menentukan topik artikel.
+
 ## Thumbnail Open Graph
 
 Hugo membuat PNG 1200 × 630 untuk setiap artikel saat build. Judul, topik pertama, dan `coverArt` membentuk gambar untuk Open Graph, kartu X, dan data terstruktur. Pilih sampul dari `assets/og/` tanpa ekstensi. Jika sampul tidak tersedia, Hugo memakai `docs`. Bila judul tidak muat, tambahkan `ogTitle` yang lebih singkat di front matter. Halaman lain tetap menggunakan gambar umum situs.

@@ -3,10 +3,10 @@ title: "Kenapa sinyal Wi-Fi penuh tapi internet tetap lemot?"
 description: "Bandingkan waktu balasan router dan tujuan di internet saat koneksi terasa lambat. Dua tes sederhana membantu menentukan bagian mana yang perlu diperiksa."
 summary: "Bandingkan waktu balasan router dan tujuan di internet saat koneksi terasa lambat. Dua tes sederhana membantu menentukan bagian mana yang perlu diperiksa."
 categories: ["Edu"]
-tags: ["Wi-Fi","IPv4","Ping"]
+tags: ["Wi-Fi","Internet","Bandwidth","Ping"]
 date: 2026-12-20
 publishDate: 2026-12-20
-topics: ["ipv4"]
+topics: ["jaringan"]
 aliases: ["/artikel/cara-kerja-ipv4/wifi-penuh-internet-lemot/"]
 draft: false
 coverArt: routerpic
