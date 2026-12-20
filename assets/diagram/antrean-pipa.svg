@@ -1,55 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 308" aria-hidden="true" focusable="false">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 388" aria-hidden="true" focusable="false" font-weight="750" font-size="21" text-anchor="middle">
   <defs>
-    <linearGradient id="pipe-metal" x2="0" y2="1">
-      <stop stop-color="#91a9bd"/><stop offset=".28" stop-color="#e0eef8"/>
-      <stop offset=".75" stop-color="#93adc5"/><stop offset="1" stop-color="#6586a1"/>
+    <linearGradient id="flow-blue" x2="0" y2="1">
+      <stop stop-color="#2089cc"/><stop offset=".32" stop-color="#6ce4fa"/><stop offset="1" stop-color="#1683ca"/>
     </linearGradient>
-    <linearGradient id="pipe-water" x2="0" y2="1">
-      <stop stop-color="#5ce1ef"/><stop offset="1" stop-color="#217dc5"/>
+    <linearGradient id="flow-steel">
+      <stop stop-color="#7997af"/><stop offset=".42" stop-color="#f1faff"/><stop offset="1" stop-color="#7997af"/>
     </linearGradient>
-    <clipPath id="pipe-inside"><rect x="128" y="103" width="204" height="157" rx="5"/></clipPath>
   </defs>
-  <g stroke-linejoin="round" stroke-linecap="round">
-    <rect x="128" y="110" width="204" height="150" fill="var(--diagram-soft-b)"/>
-    <path d="M207 64h46v154h-46z" fill="#55d4ec"/>
-    <path d="M218 72v70m22-65v25" stroke="#bff7fe" stroke-width="5"/>
-    <g stroke="#47667f" stroke-width="3" fill="url(#pipe-metal)">
-      <path d="M14 16h198q45 0 45 44v5h-54V54H14z"/>
-      <rect x="195" y="54" width="70" height="15" rx="4"/>
-      <rect x="39" y="11" width="15" height="48" rx="3"/>
-      <rect x="315" y="216" width="171" height="40" rx="5"/>
-      <rect x="462" y="211" width="15" height="50" rx="3"/>
+  <g transform="translate(0 0)">
+    <rect x="6" y="3" width="508" height="181" rx="18" fill="var(--paper)" stroke="var(--line)"/>
+    <text x="138" y="37" fill="var(--diagram-c)">Provider · 100 Mbps</text>
+    <text x="382" y="37" fill="var(--ink)">Wi-Fi · 300 Mbps</text>
+    <path d="M30 78H223L291 66H490V114H291L223 102H30Z" fill="url(#flow-blue)" stroke="#425f7c" stroke-width="5"/>
+    <path class="pipe-flow" d="M34 90H484" stroke="white" stroke-width="8" stroke-linecap="round" stroke-dasharray="5 43"/>
+    <g stroke="#465e77" stroke-width="3" fill="url(#flow-steel)">
+      <rect x="24" y="73" width="15" height="34" rx="4"/>
+      <rect x="480" y="61" width="15" height="58" rx="4"/>
+      <rect x="245" y="48" width="30" height="84" rx="6"/>
     </g>
-    <path d="M128 260H332" stroke="var(--ink)" stroke-width="5"/>
-    <g clip-path="url(#pipe-inside)">
-      <g id="pipe-level">
-        <path d="M128 110q22-8 47 0t51 0t53 0t53 0v158H128z" fill="url(#pipe-water)"/>
-        <path d="M128 110q22-8 47 0t51 0t53 0t53 0" stroke="#c5faff" stroke-width="4" fill="none"/>
-        <g fill="none" stroke="#cff9ff" stroke-width="2.5" opacity=".85">
-          <circle cx="188" cy="139" r="5"/><circle cx="198" cy="125" r="3"/>
-          <circle cx="280" cy="149" r="7"/><circle cx="295" cy="130" r="3"/>
-          <circle cx="234" cy="162" r="4"/>
-        </g>
-      </g>
-    </g>
-    <path d="M128 109v143q0 8 8 8h188q8 0 8-8v-5m0-22V109" stroke="var(--ink)" stroke-width="5" fill="none"/>
-    <path d="M332 226h166v20H332z" fill="#269bdb"/>
-    <path d="M365 236h63m-10-7 10 7-10 7" stroke="white" stroke-width="4" fill="none"/>
-    <path d="M333 110h14m-14 75h14" stroke="var(--ink)" stroke-width="3"/>
-    <g id="pipe-spill">
-      <path d="M151 111Q80 91 69 157Q96 116 138 124z" fill="#43cce9"/>
-      <path d="M76 161q-19 22-3 24q15-1 3-24m22-21q-11 18 0 18t0-18" fill="#269bdb"/>
-      <path d="M49 190h51" stroke="#43cce9" stroke-width="5"/>
-      <text x="67" y="218" text-anchor="middle" font-size="19" font-weight="750" fill="var(--diagram-c)">Tumpah</text>
-    </g>
+    <path d="M103 90h63m-12-12 12 12-12 12M344 90h63m-12-12 12 12-12 12" stroke="#073858" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="53" y="139" width="414" height="36" rx="18" fill="var(--diagram-soft-c)"/>
+    <text x="260" y="164" fill="var(--diagram-c)" font-size="20">Provider membatasi hingga 100 Mbps</text>
   </g>
-  <g font-size="20" font-weight="700" fill="var(--ink)">
-    <text x="15" y="86">Masuk 11,5 L/s</text>
-    <text x="358" y="117">3 L</text>
-    <text x="358" y="192">1,5 L</text>
-    <text x="230" y="293" text-anchor="middle">Bak antrean</text>
-    <text x="420" y="293" text-anchor="middle">Keluar 10 L/s</text>
-    <rect x="325" y="13" width="177" height="47" rx="23" fill="var(--diagram-soft-b)"/>
-    <text id="pipe-second" x="413" y="44" text-anchor="middle" fill="var(--diagram-b)">Detik ke-3</text>
+  <g transform="translate(0 197)">
+    <rect x="6" y="3" width="508" height="181" rx="18" fill="var(--paper)" stroke="var(--line)"/>
+    <text x="138" y="37" fill="var(--ink)">Provider · 500 Mbps</text>
+    <text x="382" y="37" fill="var(--diagram-c)">Wi-Fi · 300 Mbps</text>
+    <path d="M30 53H223L291 66H490V114H291L223 127H30Z" fill="url(#flow-blue)" stroke="#425f7c" stroke-width="5"/>
+    <path class="pipe-flow fast" d="M34 90H484" stroke="white" stroke-width="8" stroke-linecap="round" stroke-dasharray="5 43"/>
+    <g stroke="#465e77" stroke-width="3" fill="url(#flow-steel)">
+      <rect x="24" y="49" width="15" height="82" rx="4"/>
+      <rect x="480" y="61" width="15" height="58" rx="4"/>
+      <rect x="245" y="48" width="30" height="84" rx="6"/>
+    </g>
+    <path d="M103 90h63m-12-12 12 12-12 12M344 90h63m-12-12 12 12-12 12" stroke="#073858" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="53" y="139" width="414" height="36" rx="18" fill="var(--diagram-soft-c)"/>
+    <text x="260" y="164" fill="var(--diagram-c)" font-size="20">Wi-Fi membatasi hingga 300 Mbps</text>
   </g>
 </svg>

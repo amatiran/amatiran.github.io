@@ -19,11 +19,7 @@
     {{ with resources.Get (printf "diagram/%s.svg" $id) }}
       {{ .Content | safeHTML }}
       {{ if eq $id "antrean-pipa" }}
-        <div class="pipe-controls" hidden>
-          <label for="pipe-time">Geser waktu</label>
-          <input id="pipe-time" type="range" min="1" max="4" value="3" step="1">
-          <output for="pipe-time"></output>
-        </div>
+        <button class="pipe-toggle" type="button" hidden>Jeda animasi</button>
       {{ end }}
     {{ else }}
       {{ errorf "Diagram %s tidak ditemukan di %s" $id $.Position }}

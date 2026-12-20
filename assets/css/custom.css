@@ -1369,20 +1369,26 @@ html.dark #reader .prose .diagram {
   background: var(--paper);
   text-align: left;
 }
-.pipe-controls {
-  padding: 0 5% 1em;
-  font-size: 0.9em;
-  font-weight: 650;
+@keyframes pipe-flow {
+  to { stroke-dashoffset: -48; }
 }
-.pipe-controls input {
-  display: block;
-  width: 100%;
-  height: 32px;
-  cursor: pointer;
-  accent-color: var(--brand);
+.pipe-flow {
+  animation: pipe-flow 2.4s linear infinite paused;
 }
-.pipe-controls output {
-  font-variant-numeric: tabular-nums;
+.pipe-flow.fast {
+  animation-duration: 0.8s;
+}
+.flowing .pipe-flow {
+  animation-play-state: running;
+}
+.pipe-toggle {
+  margin-bottom: 1em;
+  padding: 0.5em 1em;
+  border-radius: 2em;
+  background: var(--diagram-soft-b);
+  color: var(--diagram-b);
+  font-size: 0.85em;
+  font-weight: 700;
 }
 .diagram .octet {
   margin: 0;
