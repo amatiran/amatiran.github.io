@@ -103,6 +103,36 @@ const assert = require("node:assert/strict"),
               (await fig.locator(".lab-note").innerText()).split(" ")[2],
             );
             for (let n = 0; n < count; n++) {
+              const flows = {
+                nat: ["0", "1", "0", "1", "1", "1", "0", "0"],
+                cgnat: ["0", "1", "0", "1", "0", "0", "1", "1"],
+                stun: ["0", "0", "0", "1", "0", "1", "01", "0"],
+              };
+              if (flows[id]) {
+                const packets = await fig
+                  .locator("[data-flow]")
+                  .evaluateAll((nodes) =>
+                    nodes.map((node) => [
+                      node.dataset.flow,
+                      node.firstElementChild.localName,
+                      getComputedStyle(node).fill,
+                    ]),
+                  );
+                assert.equal(packets.map((p) => p[0]).join(""), flows[id][n]);
+                for (const [flow, shape] of packets)
+                  assert.equal(shape, flow === "0" ? "circle" : "rect");
+                if (packets.length === 2)
+                  assert.notEqual(packets[0][2], packets[1][2]);
+              }
+              if (
+                process.env.SHOTS &&
+                dark &&
+                ((id === "nat" && n === 4) || (id === "stun" && n === 6))
+              ) {
+                await fig.screenshot({
+                  path: process.env.SHOTS + "/" + id + "-return.png",
+                });
+              }
               const bad = await fig.evaluate((el) =>
                 Array.from(el.querySelectorAll("svg text"))
                   .filter((t) => {

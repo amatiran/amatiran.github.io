@@ -16,7 +16,7 @@
   const svg = (height, body) =>
     `<svg viewBox="0 0 460 ${height}" aria-hidden="true">${body}</svg>`;
 
-  // Each step names the sending and receiving nodes, then the message and its meaning.
+  // Each step names the sending and receiving nodes, then the message, its meaning and optionally its flow ID(s).
   const lessons = {
     dns: [
       [
@@ -70,40 +70,52 @@
         [385, 100, "Kedai"],
       ],
       [
-        [0, 2, "192.168.1.20:51000", "HP mengirim permintaan dari port 51000."],
+        [
+          0,
+          2,
+          "192.168.1.20:51000",
+          "HP mengirim permintaan dari port 51000.",
+          0,
+        ],
         [
           1,
           2,
           "192.168.1.21:51000",
           "Laptop juga memakai port 51000. IP lokalnya berbeda.",
+          1,
         ],
         [
           2,
           3,
           "203.0.113.8:40001",
           "Router mencatat port 40001 untuk koneksi HP.",
+          0,
         ],
         [
           2,
           3,
           "203.0.113.8:40002",
           "Koneksi laptop mendapat port publik 40002.",
+          1,
         ],
         [
           3,
           2,
           "Balasan ke port 40002",
           "Balasan laptop tiba lebih dulu. Router mencari port tujuan.",
+          1,
         ],
-        [2, 1, "192.168.1.21:51000", "Entri 40002 mengarah ke laptop."],
+        [2, 1, "192.168.1.21:51000", "Entri 40002 mengarah ke laptop.", 1],
         [
           3,
           2,
           "Balasan ke port 40001",
           "Balasan kedua menuju IP publik yang sama.",
+          0,
         ],
-        [2, 0, "192.168.1.20:51000", "Entri 40001 mengarah ke HP."],
+        [2, 0, "192.168.1.20:51000", "Entri 40001 mengarah ke HP.", 0],
       ],
+      ["HP · 40001", "Laptop · 40002"],
     ],
     cgnat: [
       [
@@ -118,35 +130,41 @@
           2,
           "100.64.8.12:51000",
           "Alamat WAN rumah A berada di jaringan operator.",
+          0,
         ],
-        [1, 2, "100.64.8.13:51000", "Rumah B memakai alamat WAN lain."],
+        [1, 2, "100.64.8.13:51000", "Rumah B memakai alamat WAN lain.", 1],
         [
           2,
           3,
           "203.0.113.8:40001",
           "Server melihat IP publik operator untuk rumah A.",
+          0,
         ],
         [
           2,
           3,
           "203.0.113.8:40002",
           "IP publik rumah B sama, tetapi portnya berbeda.",
+          1,
         ],
         [
           3,
           2,
           "Tujuan 203.0.113.8:40001",
           "Operator mencocokkan balasan dengan catatan koneksi.",
+          0,
         ],
-        [2, 0, "100.64.8.12:51000", "Port 40001 mengarah ke rumah A."],
+        [2, 0, "100.64.8.12:51000", "Port 40001 mengarah ke rumah A.", 0],
         [
           3,
           2,
           "Tujuan 203.0.113.8:40002",
           "Kini balasan untuk port 40002 tiba.",
+          1,
         ],
-        [2, 1, "100.64.8.13:51000", "Balasan diteruskan ke rumah B."],
+        [2, 1, "100.64.8.13:51000", "Balasan diteruskan ke rumah B.", 1],
       ],
+      ["Rumah A · 40001", "Rumah B · 40002"],
     ],
     tls: [
       [
@@ -239,44 +257,70 @@
           2,
           "Dari port lokal 5000",
           "Kamera mengirim permintaan melalui NAT rumah.",
+          0,
         ],
         [
           2,
           0,
           "Terlihat di port 41000",
           "STUN memberi tahu kamera alamat dan port yang terlihat dari luar.",
+          0,
         ],
         [
           0,
           3,
           "Kandidat kamera",
           "Kamera mengirim pilihan alamatnya ke layanan penghubung.",
+          0,
         ],
-        [1, 3, "Kandidat HP", "HP juga mengirim pilihan alamatnya."],
-        [3, 1, "Alamat kamera", "HP mendapat alamat yang perlu diuji."],
-        [3, 0, "Alamat HP", "Kamera mendapat alamat HP."],
+        [1, 3, "Kandidat HP", "HP juga mengirim pilihan alamatnya.", 1],
+        [3, 1, "Alamat kamera", "HP mendapat alamat yang perlu diuji.", 0],
+        [3, 0, "Alamat HP", "Kamera mendapat alamat HP.", 1],
         [
           0,
           1,
           "Uji UDP melalui dua NAT",
           "Kedua sisi mencoba mengirim paket keluar. Pemetaan sementara terbentuk.",
-          true,
+          [0, 1],
         ],
         [
           0,
           1,
           "Video langsung",
           "Uji berhasil. Data video mengalir tanpa melewati server STUN.",
+          0,
         ],
       ],
+      ["Kamera", "HP"],
     ],
   };
 
-  function route([nodes, steps]) {
+  // A flow keeps its symbol through address translation and on the return trip.
+  const flows = [
+    {
+      color: "var(--brand)",
+      tint: "var(--surface)",
+      shape: '<circle r="11"/>',
+    },
+    {
+      color: blue,
+      tint: pale,
+      shape: '<rect x="-10" y="-10" width="20" height="20" rx="2"/>',
+    },
+    { color: orange, tint: warm, shape: '<path d="M0 -12L12 0 0 12 -12 0Z"/>' },
+  ];
+  const marker = (id, x, y) =>
+    `<g transform="translate(${x} ${y})" fill="${flows[id].color}">${flows[id].shape}</g>`;
+
+  function route([nodes, steps, labels]) {
     return {
       count: steps.length,
       draw(i) {
-        const [a, b, title, note, both] = steps[i];
+        const [a, b, title, note, owner] = steps[i];
+        const both = Array.isArray(owner);
+        const ids = both ? owner : [owner ?? 2];
+        const activeFlow = flows[ids[0]];
+        const color = labels && !both ? activeFlow.color : blue;
         const edges = new Set(
           steps.map(([u, v]) => [Math.min(u, v), Math.max(u, v)].join("-")),
         );
@@ -286,9 +330,26 @@
             return link(nodes[u], nodes[v]);
           })
           .join("");
-        scene += link(nodes[a], nodes[b], blue, 4);
+        if (both) {
+          ids.forEach((id, n) => {
+            const offset = n ? 13 : -13;
+            scene += link(
+              [nodes[a][0], nodes[a][1] + offset],
+              [nodes[b][0], nodes[b][1] + offset],
+              flows[id].color,
+              4,
+            );
+          });
+        } else scene += link(nodes[a], nodes[b], color, 4);
         nodes.forEach(([x, y, label], n) => {
           const active = n === a || n === b;
+          const endpoint = labels && n < 2;
+          const tone = endpoint ? flows[n].color : color;
+          const tint = endpoint
+            ? flows[n].tint
+            : labels && !both
+              ? activeFlow.tint
+              : pale;
           const w = Math.max(92, label.length * 10 + 18);
           scene +=
             box(
@@ -296,28 +357,50 @@
               y - 25,
               w,
               50,
-              active ? pale : paper,
-              active ? blue : line,
-            ) + text(x, y + 7, label, active ? blue : ink, 18);
+              active ? tint : paper,
+              active || endpoint ? tone : line,
+            ) + text(x, y + 7, label, active || endpoint ? tone : ink, 18);
         });
         const [x, y, from] = nodes[a],
           [u, v, to] = nodes[b];
-        const packet =
-          '<circle r="10" stroke="var(--paper)" stroke-width="3" fill="var(--diagram-c)"/>';
-        scene +=
-          packet + (both ? packet : "") + text(230, 232, title, orange, 22);
+        for (const id of ids) {
+          scene += `<g data-flow="${id}" stroke="var(--paper)" stroke-width="3" fill="${flows[id].color}">${flows[id].shape}</g>`;
+        }
+        scene += text(230, 232, title, labels ? color : orange, 22);
+        labels?.forEach((label, id) => {
+          const left = 7 + id * 227,
+            tone = flows[id];
+          scene +=
+            box(
+              left,
+              252,
+              219,
+              46,
+              ids.includes(id) ? tone.tint : paper,
+              ids.includes(id) ? tone.color : line,
+            ) +
+            marker(id, left + 22, 275) +
+            text(left + 42, 282, label, tone.color, 18, "start");
+        });
+        const identity =
+          labels && !both && owner !== a && owner !== b
+            ? "Data " + labels[owner].split(" · ")[0] + " · "
+            : "";
         return [
-          svg(248, scene),
-          from + (both ? " ↔ " : " → ") + to + ". " + note,
+          svg(labels ? 306 : 248, scene),
+          identity + from + (both ? " ↔ " : " → ") + to + ". " + note,
           (stage, t) => {
-            stage.querySelectorAll("circle").forEach((dot, n) => {
+            stage.querySelectorAll("[data-flow]").forEach((dot, n) => {
               const f =
                 0.5 +
                 (n ? -1 : 1) *
                   (t - 0.5) *
                   (1 - Math.min(104 / Math.abs(u - x), 50 / Math.abs(v - y)));
-              dot.setAttribute("cx", x + (u - x) * f);
-              dot.setAttribute("cy", y + (v - y) * f);
+              const offset = both ? (n ? 13 : -13) : 0;
+              dot.setAttribute(
+                "transform",
+                `translate(${x + (u - x) * f} ${y + (v - y) * f + offset})`,
+              );
             });
           },
         ];
@@ -538,7 +621,8 @@
                 : "Di jalan";
           s +=
             box(6, y - 25, 448, 50, missed ? warm : paper) +
-            text(18, y + 7, "Paket " + (j + 1), ink, 18, "start") +
+            marker(j, 27, y) +
+            text(48, y + 7, "Paket " + (j + 1), flows[j].color, 18, "start") +
             text(205, y + 7, "Tiba " + arrival + " ms", blue, 18) +
             text(439, y + 7, state, missed ? orange : ink, 18, "end");
           if (now === arrival) events.push("Paket " + (j + 1) + " tiba.");
@@ -600,13 +684,15 @@
                   row - 20,
                   55,
                   37,
-                  missing ? warm : arrived ? pale : paper,
+                  missing ? warm : arrived ? flows[j].tint : paper,
+                  flows[j].color,
+                  j ? 3 : 18,
                 ) +
                 text(
                   45 + (n - 1) * 63,
                   row + 5,
                   (j ? "B" : "A") + n,
-                  missing ? orange : arrived ? blue : ink,
+                  flows[j].color,
                 );
             }
             s += text(
@@ -619,7 +705,7 @@
                   : held
                     ? "Tertahan TCP"
                     : "Mengunduh",
-              ready ? blue : lost || held ? orange : ink,
+              ready ? flows[j].color : lost || held ? orange : ink,
               19,
             );
           }

@@ -37,7 +37,7 @@ Lalu ke mana `192.168.1.1`? Itu alamat router yang dipakai ponsel sebagai tujuan
 
 {{< ilustrasi "rangkuman-ipv6" "Alamat asal yang terlihat di tiap tahap" "Paket dari ponsel berganti alamat asal di router rumah, lalu di jaringan operator. Server kedai melihat alamat terakhir." >}}
 
-{{< simulasi "cgnat" "Dua rumah memakai satu IP publik" "Router di kedua rumah mendapat alamat WAN berbeda. Perangkat CGNAT operator memakai port yang berbeda untuk meneruskan balasan ke rumah yang tepat." >}}
+{{< simulasi "cgnat" "Dua rumah memakai satu IP publik" "Lingkaran hijau menandai koneksi rumah A dan kotak biru menandai koneksi rumah B. Perangkat CGNAT operator memakai port yang berbeda untuk meneruskan balasan ke rumah yang tepat." >}}
 
 ## Seberapa kuat petunjuknya?
 

@@ -41,7 +41,7 @@ Untuk mengirim foto ke ponsel, server membalas melalui koneksi yang memakai port
 
 Nomor port tadi berlaku untuk contoh koneksi yang sedang aktif. Kalau besok kamu membuka situs itu lagi, router bisa memilih nomor lain. Angka `40001` tidak melekat selamanya pada ponselmu.
 
-{{< simulasi "nat" "Dua pesanan, satu alamat publik" "Ikuti port 40001 dan 40002 saat permintaan keluar dan balasan kembali. Keduanya mengarah ke port lokal 51000 pada perangkat yang berbeda." >}}
+{{< simulasi "nat" "Dua pesanan, satu alamat publik" "Lingkaran hijau mengikuti koneksi HP lewat port publik 40001. Kotak biru mengikuti koneksi laptop lewat port 40002. Saat balasan kembali, keduanya menuju port lokal 51000 di perangkat masing-masing." >}}
 
 ## Bagaimana kalau kamu membuka dua tab di laptop?
 

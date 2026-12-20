@@ -36,7 +36,7 @@ Pada teknik yang disebut *UDP hole punching*, masing-masing mencoba mengirim pak
 
 Di sini server tetap berperan saat mempertemukan perangkat, meskipun selanjutnya gambar tidak perlu melewati server itu.
 
-{{< simulasi "stun" "Dari perkenalan ke jalur langsung" "STUN membantu menemukan alamat yang terlihat dari luar. Layanan penghubung membantu menukarnya. Dalam contoh yang berhasil ini, kedua perangkat bisa saling mengirim paket setelah menguji jalur." >}}
+{{< simulasi "stun" "Dari perkenalan ke jalur langsung" "Lingkaran hijau menandai data kamera, kotak biru menandai data HP. Saat layanan penghubung meneruskan alamat kamera ke HP, tandanya tetap lingkaran. Pada tahap uji, perhatikan kedua paket bergerak berlawanan arah." >}}
 
 ## Kenapa hasilnya bisa berbeda di jaringan lain?
 
