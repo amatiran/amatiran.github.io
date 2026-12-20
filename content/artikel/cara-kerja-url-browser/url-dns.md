@@ -37,4 +37,12 @@ Jawaban bisa disimpan sementara sesuai masa berlakunya. Inilah salah satu alasan
 
 Kalau beranda bisa terbuka tetapi halaman pemesanan gagal, periksa nama di bilah alamat. Perubahan dari `/menu` ke `/pesan` dan perubahan dari `kedai.example` ke `pesan.kedai.example` memberi titik awal pemeriksaan yang berbeda.
 
+## Mengapa temanmu sudah melihat situs baru?
+
+Misalnya kedai memindahkan situs ke server lain pukul 10.00. Lima menit sebelumnya, resolver yang kamu pakai mendapat alamat server lama dengan masa berlaku (*TTL*) 900 detik. Lima belas menit itu dihitung sejak resolver menerima jawaban pukul 09.55. Jadi, sampai pukul 10.10 resolver tersebut masih bisa memberikan alamat lama.
+
+Temanmu memakai resolver lain yang baru pertama kali menanyakan alamat kedai pukul 10.02. Kalau server DNS yang berwenang sudah memberikan alamat baru, kalian bisa melihat dua versi situs meski mengetik nama yang sama.
+
+Kalau ternyata alamat server yang dituju sama dan hanya satu foto yang tertinggal, periksa juga [salinan foto di cache HTTP browser]({{< relref "/artikel/cara-kerja-url-browser/cache-browser.md" >}}). DNS menyimpan jawaban tentang nama host, sedangkan cache HTTP bisa menyimpan isi foto.
+
 Untuk mengikuti perjalanan sebuah URL sampai halaman tampil, buka [daftar video Amatiran tentang cara kerja internet](https://www.youtube.com/@amatiran_net/videos).

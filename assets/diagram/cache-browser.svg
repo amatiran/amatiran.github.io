@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 202" aria-hidden="true" focusable="false">
+  <g transform="translate(10 8)">
+    <rect width="500" height="55" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+    <text x="16" y="35" font-size="20" font-weight="700" fill="var(--ink)">09.00 · Unduh</text>
+    <path d="M208 28h40m-9-9 9 9-9 9" fill="none" stroke="var(--brand)" stroke-width="3"/>
+    <text x="268" y="35" font-size="20" font-weight="700" fill="var(--brand)">Foto gelas</text>
+  </g>
+  <g transform="translate(10 73)">
+    <rect width="500" height="55" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+    <text x="16" y="35" font-size="20" font-weight="700" fill="var(--ink)">09.30 · Pakai lagi</text>
+    <path d="M208 28h40m-9-9 9 9-9 9" fill="none" stroke="var(--brand)" stroke-width="3"/>
+    <text x="268" y="35" font-size="20" font-weight="700" fill="var(--brand)">Foto gelas</text>
+  </g>
+  <g transform="translate(10 138)">
+    <rect width="500" height="55" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+    <text x="16" y="35" font-size="20" font-weight="700" fill="var(--ink)">10.05 · Cek versi</text>
+    <path d="M208 28h40m-9-9 9 9-9 9" fill="none" stroke="var(--brand)" stroke-width="3"/>
+    <text x="268" y="35" font-size="20" font-weight="700" fill="var(--brand)">Unduh foto botol</text>
+  </g>
+</svg>

@@ -36,4 +36,12 @@ Proses serupa bisa dipakai dalam tayangan CCTV yang menggunakan WebRTC. Masing-m
 
 Lama menunggu saja tidak cukup untuk menebak apakah sebuah panggilan memakai TURN. Kualitas sinyal dan waktu yang dibutuhkan perangkat untuk menyiapkan kamera juga memengaruhi kapan gambar pertama muncul.
 
+## Jalur sudah tersambung, kenapa suara masih terputus?
+
+Misalkan aplikasi menerima tiga potongan suara yang dikirim berselang 20 milidetik. Potongan pertama tiba tepat waktu, yang kedua terlambat 60 milidetik, dan yang ketiga malah datang lebih dulu. Perubahan waktu tempuh antarpaket ini disebut *jitter*.
+
+Aplikasi bisa menampung suara sebentar agar sempat menyusun urutannya sebelum diputar. Kalau waktu tunggu terlalu pendek, potongan yang terlambat bisa terlewat. Kalau terlalu panjang, kamu dan lawan bicara harus menunggu lebih lama untuk mendengar jawaban masing-masing.
+
+Kalau gangguan muncul setiap kali keluarga mengunggah video, coba [bandingkan waktu balasan router dan internet]({{< relref "/artikel/cara-kerja-ipv4/wifi-penuh-internet-lemot.md" >}}). Antrean di rumah bisa memengaruhi panggilan lewat kedua jalur tadi.
+
 Untuk melihat perbedaan jalur langsung dan jalur perantara, cari pembahasan TURN dan ICE di [kanal video Amatiran](https://www.youtube.com/@amatiran_net/videos).

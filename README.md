@@ -15,7 +15,7 @@ Buka [localhost:1313](http://localhost:1313/). Gunakan `hugo server -D` untuk me
 
 ## Mengelola artikel
 
-- Setiap berkas Markdown di dalam `content/artikel/<topik>/` menjadi satu halaman. Berkas `_index.md` memuat pengantar topik tersebut. Salinan 21 artikel Edu dan empat pengantar sudah memakai `draft: false`.
+- Setiap berkas Markdown di dalam `content/artikel/<topik>/` menjadi satu halaman. Berkas `_index.md` memuat pengantar topik tersebut. Sebanyak 24 artikel Edu dan empat pengantar sudah memakai `draft: false`.
 - Untuk membuat draf, jalankan `hugo new content artikel/cara-kerja-url-browser/judul-baru.md`. Isi judul, deskripsi, dan tanggal terbit yang benar. Periksa tautan antarartikel sebelum mengubah `draft` menjadi `false`.
 - Atur urutan artikel dalam topik lewat `weight` dan urutan di beranda lewat `homeOrder`. Pilih `coverArt` dari ID ilustrasi di `assets/illustrations.svg`. Pilihan utama beranda diatur lewat `homepage.featured` di `config/_default/params.toml`.
 - Tautan penutup topik mesin pencari mengarah ke video lengkap. Untuk browser, IPv4, serta CCTV dan IoT, ganti tautan daftar video kanal di akhir artikel dan pengantar setelah URL resmi masing-masing tersedia.

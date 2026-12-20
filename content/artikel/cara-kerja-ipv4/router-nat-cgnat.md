@@ -37,4 +37,10 @@ Untuk mengirim foto ke ponsel, server membalas melalui koneksi yang memakai port
 
 Nomor port tadi berlaku untuk contoh koneksi yang sedang aktif. Kalau besok kamu membuka situs itu lagi, router bisa memilih nomor lain. Angka `40001` tidak melekat selamanya pada ponselmu.
 
+## Bagaimana kalau kamu membuka dua tab di laptop?
+
+Dua tab yang menampilkan menu dan halaman pembayaran bisa berbagi satu koneksi HTTP/2 ke server yang sama. Dalam kasus itu, router cukup memakai satu entri untuk koneksi tersebut. Browser membedakan respons kedua halaman lewat nomor aliran data di dalam koneksi.
+
+Kalau browser justru membuka koneksi TCP kedua ke alamat dan port server yang sama dari IP lokal yang sama, ia perlu memakai port asal lain, misalnya `51001`. Router sekarang punya dua koneksi laptop yang perlu dicatat. Jadi, menghitung baris di tabel NAT tidak langsung memberi tahu berapa tab yang sedang dibuka.
+
 Untuk melihat tabel NAT berubah saat paket datang dan pergi, cari pembahasan IPv4 di [daftar video Amatiran](https://www.youtube.com/@amatiran_net/videos).

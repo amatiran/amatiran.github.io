@@ -37,4 +37,12 @@ Sekarang ponsel melihat printer berada di jaringan lain. Untuk mencapainya, pons
 
 Kalau printer dipindahkan ke segmen kasir dan diberi alamat `192.168.1.50/25`, kedua perangkat kembali berada di rentang pertama. Cukup lihat batas di angka 127 tadi untuk memahami alasannya.
 
+## Kenapa printer tidak bisa memakai angka 127?
+
+Satu blok /25 memuat 128 alamat. Di blok pertama, `.0` menandai jaringannya dan `.127` dipakai untuk mengirim ke seluruh perangkat di blok itu (*broadcast*). Di blok kedua, pasangan alamat khusus itu bergeser menjadi `.128` dan `.255`.
+
+Jadi, pilihan alamat perangkat di blok pertama adalah `.1` sampai `.126`. Di blok kedua pilihannya `.129` sampai `.254`. Masing-masing punya 126 alamat yang bisa dipakai, termasuk alamat untuk router jika ada.
+
+Coba bandingkan `.126` dan `.129`. Selisihnya cuma tiga, tetapi keduanya dipisahkan batas jaringan. Sebaliknya, `.1` dan `.126` masih satu jaringan meski angkanya berjauhan.
+
 Untuk melihat bagaimana satu jaringan dibagi menjadi dua, cari pembahasan subnet di [daftar video Amatiran](https://www.youtube.com/@amatiran_net/videos).

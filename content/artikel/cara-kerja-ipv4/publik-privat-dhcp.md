@@ -36,4 +36,12 @@ Dalam [pembagian alamat secara dinamis lewat DHCP](https://www.rfc-editor.org/rf
 
 Kalau ingin melihat perbedaannya, buka detail Wi-Fi di dua perangkat yang tersambung ke jaringan rumah yang sama. Bandingkan kolom **alamat IP** dan **router** atau **gateway**. Alamat perangkat biasanya berbeda. Alamat router sering kali sama karena keduanya memakai jalur keluar yang sama.
 
+## Bagaimana kalau dua perangkat meminta alamat yang sama?
+
+Misalnya ponsel meninggalkan rumah sampai masa pinjam `192.168.1.20` habis. Selama ponsel pergi, server DHCP meminjamkan alamat itu ke TV. Saat pulang, ponsel bisa meminta alamat lamanya lagi. Server yang tahu alamat itu sudah dipakai TV bisa menolak permintaan tersebut. Ponsel kemudian memulai lagi proses pencarian alamat.
+
+Kalau aplikasi di laptop menyimpan alamat lama ponsel, sekarang laptop bisa salah menghubungi TV. Itu juga alasan untuk [memeriksa alamat yang aktif setelah pindah jaringan]({{< relref "/artikel/cara-kerja-ipv4/ip-ponsel-pindah-jaringan.md" >}}).
+
+Untuk perangkat yang sering dituju, misalnya printer, sejumlah router menyediakan reservasi DHCP. Kamu memilih perangkat di router dan menentukan alamat yang perlu ditawarkan kepadanya. Dengan begitu, laptop tidak perlu mencari alamat printer yang baru setelah masa pinjam berakhir.
+
 Untuk melihat bagaimana router membagikan alamat ke perangkat di rumah, cari pembahasan IPv4 di [kanal Amatiran](https://www.youtube.com/@amatiran_net/videos).

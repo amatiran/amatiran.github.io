@@ -42,4 +42,10 @@ Misalnya resep A tersedia di `/kopi` dan `/kopi?cetak=1`. Isinya sama, hanya tat
 
 Pengelola situs dapat [menyarankan alamat utama melalui rel="canonical"](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls). Kalau versi cetak tidak muncul sebagai hasil tersendiri, periksa alamat yang dipilih Google. Resepnya mungkin sudah masuk indeks dengan alamat yang lebih pendek.
 
+## Bagaimana dengan halaman kedua resep?
+
+Bayangkan halaman pertama berisi daftar bahan dan halaman kedua berisi langkah menyeduh. Kalau keduanya punya isi berbeda, pembaca yang mencari “berapa lama kopi diseduh” justru membutuhkan halaman kedua. Menandai halaman pertama sebagai alamat utama bagi keduanya memberi petunjuk yang keliru.
+
+Bandingkan dengan versi cetak tadi. Pengunjung yang membuka halaman biasa tetap memperoleh seluruh resep yang ada di versi cetak. Pertanyaan yang bisa kamu pakai saat memeriksa dua alamat adalah “Kalau pembaca dialihkan ke salah satunya, informasi apa yang hilang?”
+
 [Ikuti proses penyusunan indeks dalam video Amatiran tentang Google Search](https://www.youtube.com/watch?v=_mtQwuAoH2Y).
