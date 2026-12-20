@@ -1370,8 +1370,8 @@ html.dark #reader .prose .diagram {
   text-align: left;
 }
 /* The packet train tightens immediately upstream of the narrow section. */
-.pipe-near { --neck: 150px; }
-.pipe-far { --neck: 305px; }
+.pipe-near { --neck: 128px; }
+.pipe-far { --neck: 260px; }
 @keyframes pipe-flow {
   0% { transform: translateX(0); fill: #07568a; }
   24% { fill: #07568a; }

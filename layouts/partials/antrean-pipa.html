@@ -1,5 +1,5 @@
 {{- $wifi := eq . "antrean-pipa-wifi" -}}
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 380" aria-hidden="true" focusable="false" font-weight="750" font-size="20" text-anchor="middle" fill="var(--ink)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 460" aria-hidden="true" focusable="false" font-weight="750" font-size="20" text-anchor="middle" fill="var(--ink)">
   <defs>
     <linearGradient id="{{ . }}-blue" x2="0" y2="1">
       <stop stop-color="#59b7df"/><stop offset=".38" stop-color="#beefff"/><stop offset="1" stop-color="#59b7df"/>
@@ -12,20 +12,30 @@
   {{ range $upload := slice false true }}
     {{ $near := eq $wifi $upload }}
     {{ $provider := cond $wifi 500 (cond $upload 20 100) }}
-    <g transform="translate(0 {{ if $upload }}213{{ else }}43{{ end }})">
-      <rect x="5" width="510" height="160" rx="16" fill="var(--paper)" stroke="var(--line)"/>
+    {{/* Radius proportional to sqrt(Mbps), so cross-sectional area tracks capacity. */}}
+    {{ $ispRadius := math.Round (mul 40 (math.Sqrt (div $provider 500.0))) | int }}
+    {{ $wifiRadius := math.Round (mul 40 (math.Sqrt (div 300 500.0))) | int }}
+    {{ $start := cond (and $near (not $upload)) 128 16 }}
+    {{ $end := cond (and $near $upload) 392 504 }}
+    <g transform="translate(0 {{ if $upload }}253{{ else }}43{{ end }})">
+      <rect x="5" width="510" height="200" rx="16" fill="var(--paper)" stroke="var(--line)"/>
       <text x="260" y="28" fill="var(--brand)">{{ if $upload }}← Unggah{{ else }}Unduh →{{ end }}</text>
       <text x="133" y="57">Provider · {{ $provider }} Mbps</text>
       <text x="386" y="57">Wi-Fi · 300 Mbps</text>
-      <g transform="translate({{ if $upload }}520 94) scale(-1 1{{ else }}0 94{{ end }})">
-        <path d="{{ if $near }}M16 -23H128L150 -11H215L237 -23H504V23H237L215 11H150L128 23H16Z{{ else }}M16 -23H283L305 -11H370L392 -23H504V23H392L370 11H305L283 23H16Z{{ end }}" fill="url(#{{ $ }}-blue)" stroke="#476882" stroke-width="3"/>
+      <g transform="translate(0 112)">
+        <path d="M{{ $start }} -{{ $ispRadius }} H244 L276 -{{ $wifiRadius }} H{{ $end }} V{{ $wifiRadius }} H276 L244 {{ $ispRadius }} H{{ $start }} Z" fill="url(#{{ $ }}-blue)" stroke="#476882" stroke-width="2"/>
+      </g>
+      <g transform="translate({{ if $upload }}520 112) scale(-1 1{{ else }}0 112{{ end }})">
+        {{ if $near }}
+          <rect x="16" y="-15" width="106" height="30" rx="7" fill="var(--diagram-soft-c)" stroke="var(--diagram-c)" stroke-dasharray="4 4"/>
+        {{ end }}
         <g class="{{ if $near }}pipe-near{{ else }}pipe-far{{ end }}" clip-path="url(#{{ $ }}-clip)">
           {{ range seq 0 11 }}
-            <rect class="pipe-flow" x="-7" y="-7" width="14" height="14" rx="3" stroke="white" style="animation-delay: -{{ . }}s"/>
+            <rect class="pipe-flow" x="-7" y="-5" width="14" height="10" rx="3" stroke="white" style="animation-delay: -{{ . }}s"/>
           {{ end }}
         </g>
       </g>
-      <text x="{{ if $near }}{{ if $upload }}415{{ else }}105{{ end }}{{ else }}260{{ end }}" y="146" fill="var(--diagram-c)">↑ Antrean</text>
+      <text x="{{ if $near }}{{ if $upload }}437{{ else }}83{{ end }}{{ else if $upload }}305{{ else }}215{{ end }}" y="185" fill="var(--diagram-c)">↑ Antrean</text>
     </g>
   {{ end }}
 </svg>

@@ -44,7 +44,7 @@ Bayangkan adikmu mengunduh game sendirian. Data bergerak dari server game di int
 
 Kali ini, misalkan paket internet rumah menyediakan **100 Mbps untuk unduh dan 20 Mbps untuk unggah**. Wi-Fi antara router dan laptop sanggup membawa 300 Mbps ke masing-masing arah saat diuji bergantian.
 
-{{< ilustrasi "antrean-pipa" "Ketika paket internet menjadi pembatas" "Baca jalur unduh dari kiri ke kanan dan jalur unggah dari kanan ke kiri. Kotak oranye menggambarkan paket yang menunggu sebelum melewati batas laju provider. Kedua jalur menunjukkan percobaan terpisah." >}}
+{{< ilustrasi "antrean-pipa" "Ketika paket internet menjadi pembatas" "Baca jalur unduh dari kiri ke kanan dan jalur unggah dari kanan ke kiri. Kotak oranye menggambarkan paket yang menunggu sebelum melewati batas laju provider. Makin besar kapasitasnya, makin lebar pipanya. Unduh dan unggah diuji bergantian." >}}
 
 Saat **mengunduh**, server game bisa mengirim lebih cepat daripada jatah 100 Mbps ke rumah. Paket bisa mengantre di sisi provider sebelum diteruskan ke pelanggan. Wi-Fi masih punya ruang, jadi mendekatkan laptop ke router belum tentu mempercepat unduhan.
 
@@ -54,7 +54,7 @@ Saat **mengunggah**, video dari laptop bisa sampai ke router lebih cepat daripad
 
 Sekarang kamu mengganti paket menjadi **500 Mbps untuk unduh dan unggah**. Router dan laptop masih sama. Coba perhatikan ke mana antrean oranye berpindah.
 
-{{< ilustrasi "antrean-pipa-wifi" "Ketika Wi-Fi menjadi pembatas" "Saat mengunduh, paket menunggu di router sebelum dikirim lewat Wi-Fi. Saat mengunggah, paket menunggu di laptop sebelum mendapat giliran untuk dipancarkan. Kecepatan animasi hanya menunjukkan arah dan antrean." >}}
+{{< ilustrasi "antrean-pipa-wifi" "Ketika Wi-Fi menjadi pembatas" "Saat mengunduh, paket menunggu di router sebelum dikirim lewat Wi-Fi. Saat mengunggah, paket menunggu di laptop sebelum mendapat giliran untuk dipancarkan. Pipa Wi-Fi 300 Mbps tetap selebar sebelumnya. Hanya pipa provider yang berubah." >}}
 
 Saat **mengunduh** game, router bisa menerima hingga 500 Mbps dari provider, tetapi hanya bisa meneruskan 300 Mbps lewat Wi-Fi ke laptop. Ketika data datang lebih cepat, paket menunggu di router. Kalau laptop yang sama bisa mengunduh lebih cepat lewat kabel, kamu sudah punya petunjuk tentang letak hambatannya.
 
