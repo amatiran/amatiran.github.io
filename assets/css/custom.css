@@ -1486,6 +1486,7 @@ html.dark #reader .prose .diagram {
 .lab-ui input[type=checkbox] { appearance: auto; min-height: 20px; width: 20px; accent-color: var(--brand); }
 .lab-note { padding: .65em; font-weight: 650; line-height: 1.5; }
 .lab-buttons:not(:empty) { margin-top: .4em; }
+.lab[data-lab="ipv6"] .lab-note { overflow-wrap: anywhere; }
 .lab-stage { font-variant-numeric: tabular-nums; }
 .lab-ui * { transition: none !important; }
 .lab-note { min-height: 5.8em; }

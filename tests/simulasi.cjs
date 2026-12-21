@@ -94,6 +94,24 @@ const assert = require("node:assert/strict"),
             (d) => document.documentElement.classList.toggle("dark", d),
             dark,
           );
+          if (id === "ipv6") {
+            const select = fig.locator("select");
+            for (const width of [1280, 360]) {
+              await page.setViewportSize({ width, height: 820 });
+              await select.press("Home");
+              for (const [n, tail] of [
+                "0000:0000:0000:0000:0000:0042",
+                "0007:0000:0000:0000:0000:0042",
+                "0000:0000:0007:0000:0000:0042",
+                "0000:0007:0000:0000:0000:0042",
+              ].entries()) {
+                if (n) await select.press("ArrowDown");
+                assert((await read()).includes("2001:0db8:" + tail));
+                assert.equal(await fig.getByText("dari ::", { exact: true }).count(), [5, 4, 2, 3][n]);
+                assert(await fig.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+              }
+            }
+          }
           if (process.env.SHOTS)
             await fig.screenshot({
               path: process.env.SHOTS + "/" + id + Number(dark) + ".png",

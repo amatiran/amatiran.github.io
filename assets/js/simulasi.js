@@ -791,7 +791,40 @@
     };
   }
 
+  function ipv6() {
+    const examples = [
+      "2001:db8::42",
+      "2001:db8:7::42",
+      "2001:db8::7:0:0:42",
+      "2001:db8:0:7::42",
+    ];
+    return {
+      controls: '<label>Alamat <select>' +
+        examples.map((ip) => `<option>${ip}</option>`).join("") +
+        "</select></label>",
+      draw(_, input) {
+        const [left, right] = examples[input.selectedIndex]
+          .split("::").map((s) => s.split(":"));
+        const shown = left.length + right.length;
+        const missing = 8 - shown;
+        const blocks = [...left, ...Array(missing).fill("0"), ...right];
+        let scene = text(230, 28, `8 − ${shown} = ${missing} blok dari ::`);
+        blocks.forEach((block, i) => {
+          const x = 8 + (i % 4) * 112, y = 47 + Math.floor(i / 4) * 94;
+          const hidden = i >= left.length && i < left.length + missing;
+          scene += box(x, y, 106, 82, hidden ? pale : paper, hidden ? blue : line) +
+            text(x + 53, y + 24, `Blok ${i + 1}`, ink, 17) +
+            text(x + 53, y + 49, block.padStart(4, "0"), ink, 22) +
+            text(x + 53, y + 71, hidden ? "dari ::" : "terlihat", ink, 16);
+        });
+        return [svg(232, scene),
+          `${left.length} blok di kiri dan ${right.length} di kanan. Tanda :: mewakili ${missing} blok nol. Alamat lengkapnya ${blocks.map((b) => b.padStart(4, "0")).join(":")}`];
+      },
+    };
+  }
+
   const interactive = {
+    ipv6,
     subnet,
     cache,
     indeks,
