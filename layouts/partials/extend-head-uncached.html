@@ -1,3 +1,11 @@
+{{- if hugo.IsProduction }}
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NHFR3D62"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+{{ end -}}
 {{- $publisher := partialCached "publisher.html" . -}}
 {{- if and hugo.IsProduction $publisher }}
   <meta name="google-adsense-account" content="ca-{{ $publisher }}">
