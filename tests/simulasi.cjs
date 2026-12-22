@@ -94,6 +94,19 @@ const assert = require("node:assert/strict"),
             (d) => document.documentElement.classList.toggle("dark", d),
             dark,
           );
+          if (id === "zona") {
+            const select = fig.locator("select");
+            for (const width of [1280, 360]) {
+              await page.setViewportSize({ width, height: 820 });
+              await page.emulateMedia({ reducedMotion: width === 360 ? "reduce" : "no-preference" });
+              await select.press("Home");
+              assert.match(await read(), /%12 memilih Wi-Fi di laptop\. Di link ini, fe80::1 milik router/);
+              await select.press("ArrowDown");
+              assert.match(await read(), /%7 memilih Ethernet di laptop\. Di link ini, fe80::1 milik kamera/);
+              assert(await fig.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+            }
+            await page.emulateMedia({ reducedMotion: "no-preference" });
+          }
           if (id === "ipv6") {
             const select = fig.locator("select");
             for (const width of [1280, 360]) {

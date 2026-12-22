@@ -823,7 +823,30 @@
     };
   }
 
+  function zona() {
+    return {
+      controls: '<label>Tujuan <select><option>fe80::1%12</option><option>fe80::1%7</option></select></label>',
+      draw(_, input) {
+        const cable = input.selectedIndex === 1;
+        const [id, device, adapter] = cable
+          ? [7, "Kamera", "Ethernet"]
+          : [12, "Router", "Wi-Fi"];
+        const scene = box(6, 10, 132, 110) +
+          text(72, 44, "Laptop") + text(72, 72, adapter) +
+          text(72, 100, "Idx " + id) +
+          link([138, 65], [314, 65], blue, 4) +
+          '<path d="M302 55 L320 65 L302 75Z" fill="var(--diagram-b)"/>' +
+          text(229, 46, "Link terpilih", ink, 17) +
+          box(320, 10, 134, 110, pale, blue) +
+          text(387, 56, device) + text(387, 87, "fe80::1");
+        return [svg(130, scene),
+          `%${id} memilih ${adapter} di laptop. Di link ini, fe80::1 milik ${device.toLowerCase()}. Angka ${id} tidak ikut dikirim.`];
+      },
+    };
+  }
+
   const interactive = {
+    zona,
     ipv6,
     subnet,
     cache,
