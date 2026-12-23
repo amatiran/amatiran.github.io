@@ -846,6 +846,29 @@
   }
 
   const interactive = {
+    delegasi() {
+      return {
+        controls: '<label>Blok dari ISP <select><option>/56</option><option>/60</option><option>/64</option></select></label>',
+        draw(_, input) {
+          const bits = 64 - Number(input.value.slice(1));
+          const total = 2 ** bits;
+          const end = (0xab00 + total - 1).toString(16);
+          let scene = text(230, 26, "Kelompok keempat");
+          [...end].forEach((digit, i) => {
+            const fixed = i < 4 - bits / 4;
+            const x = 14 + i * 110;
+            scene += box(x, 42, 102, 76, fixed ? pale : warm, fixed ? blue : orange) +
+              text(x + 51, 75, fixed ? digit : "0–f", ink, 26) +
+              text(x + 51, 103, fixed ? "ISP" : "Router", ink, 17);
+          });
+          return [svg(210, scene +
+            text(230, 154, total + " jaringan /64", ink, 23) +
+            text(230, 190, "Terakhir · 2001:db8:1234:" + end + "::/64", ink, 18)),
+            bits ? `Ada ${bits} bit untuk memilih jaringan. Setelah dipakai keluarga, tamu, dan kamera, tersisa ${total - 3} jaringan /64.`
+              : "Semua 64 bit sudah tetap. Setelah dipakai keluarga, tidak ada /64 lain untuk tamu dan kamera."];
+        },
+      };
+    },
     zona,
     ipv6,
     subnet,

@@ -94,6 +94,22 @@ const assert = require("node:assert/strict"),
             (d) => document.documentElement.classList.toggle("dark", d),
             dark,
           );
+          if (id === "delegasi") {
+            const select = fig.locator("select");
+            for (const width of [1280, 360]) {
+              await page.setViewportSize({ width, height: 820 });
+              await page.emulateMedia({ reducedMotion: width === 360 ? "reduce" : "no-preference" });
+              await select.press("Home");
+              for (const [count, end, left] of [[256,"abff","253"], [16,"ab0f","13"], [1,"ab00","tidak ada"]]) {
+                if (count !== 256) await select.press("ArrowDown");
+                const stage = await fig.locator(".lab-stage").textContent();
+                assert(stage.includes(count + " jaringan /64") && stage.includes(end + "::/64"));
+                assert((await read()).includes(left));
+                assert(await fig.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+              }
+            }
+            await page.emulateMedia({ reducedMotion: "no-preference" });
+          }
           if (id === "zona") {
             const select = fig.locator("select");
             for (const width of [1280, 360]) {
