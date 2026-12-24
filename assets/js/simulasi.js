@@ -846,6 +846,32 @@
   }
 
   const interactive = {
+    umuripv6() {
+      const times = [
+        ["09.50", 10, 70, "Unduhan dimulai memakai A. Kedua hitungan masih berjalan."],
+        ["10.00", 0, 60, "A berstatus deprecated. Unduhan tetap memakai A, koneksi baru memakai B."],
+        ["11.00", 0, 0, "A kedaluwarsa. Untuk melanjutkan unduhan, aplikasi perlu membuat koneksi baru."],
+      ];
+      return {
+        count: times.length,
+        duration: 6000,
+        draw(step) {
+          const [time, preferred, valid, note] = times[step];
+          const meter = (y, label, minutes, color) =>
+            text(20, y, label, ink, 19, "start") +
+            text(440, y, minutes + " menit", ink, 19, "end") +
+            box(20, y + 10, 420, 16) +
+            (minutes ? box(20, y + 10, minutes * 6, 16, color, color, 6) : "");
+          return [svg(268,
+            text(230, 30, time + " · Sisa waktu alamat A") +
+            meter(68, "Preferred", preferred, blue) +
+            meter(130, "Valid", valid, orange) +
+            text(230, 201, "Unduhan lama · " + (valid ? "A" : "terputus")) +
+            text(230, 241, "Koneksi baru · " + (preferred ? "A" : "B"))),
+            time + " · " + note];
+        },
+      };
+    },
     delegasi() {
       return {
         controls: '<label>Blok dari ISP <select><option>/56</option><option>/60</option><option>/64</option></select></label>',

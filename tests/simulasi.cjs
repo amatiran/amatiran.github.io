@@ -94,6 +94,34 @@ const assert = require("node:assert/strict"),
             (d) => document.documentElement.classList.toggle("dark", d),
             dark,
           );
+          if (id === "umuripv6") {
+            for (const width of [360, 1280]) {
+              await page.setViewportSize({ width, height: 820 });
+              await page.emulateMedia({ reducedMotion: "reduce" });
+              await fig.locator(".lab-reset").press("Enter");
+              assert.equal(await fig.locator(".lab-play").innerText(), "Putar");
+              for (const [time, p, v, old, fresh] of [
+                ["09.50", 10, 70, "A", "A"],
+                ["10.00", 0, 60, "A", "B"],
+                ["11.00", 0, 0, "terputus", "B"],
+              ]) {
+                const labels = await fig.locator(".lab-stage text").allTextContents();
+                assert(labels[0].startsWith(time));
+                assert.equal(labels[2], p + " menit");
+                assert.equal(labels[4], v + " menit");
+                assert.equal(labels[5], "Unduhan lama · " + old);
+                assert.equal(labels[6], "Koneksi baru · " + fresh);
+                await fig.locator(".lab-next").press("Enter");
+              }
+              for (const diagram of [fig, page.locator("#ilustrasi-pasangan-ipv6")]) {
+                assert(await diagram.evaluate(el => el.scrollWidth <= el.clientWidth + 1 &&
+                  [...el.querySelectorAll("svg text")].every(t => {
+                    const b = t.getBBox();
+                    return b.x >= 0 && b.x + b.width <= 460;
+                  })));
+              }
+            }
+          }
           if (id === "delegasi") {
             const select = fig.locator("select");
             for (const width of [1280, 360]) {

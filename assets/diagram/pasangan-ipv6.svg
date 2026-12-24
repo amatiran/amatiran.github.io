@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 165" aria-hidden="true">
+  <rect x="40" y="48" width="193" height="106" rx="10" fill="var(--diagram-soft-b)"/>
+  <rect x="239" y="48" width="217" height="106" rx="10" fill="var(--diagram-soft-c)"/>
+  <g text-anchor="middle" fill="var(--ink)" font-size="18" font-weight="700">
+    <text x="136" y="32">Prefiks /64</text>
+    <text x="347" y="32">Bagian acak</text>
+    <text x="19" y="84">A</text><text x="19" y="134">B</text>
+    <g font-family="monospace" font-size="17">
+      <text x="136" y="84">2001:db8:1234:ab00</text>
+      <text x="136" y="134">2001:db8:1234:ab00</text>
+      <text x="347" y="84">:f839:2d51:b403:7a10</text>
+      <text x="347" y="134">:a724:61ef:328d:92bc</text>
+    </g>
+  </g>
+</svg>
