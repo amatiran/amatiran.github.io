@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 165" aria-hidden="true">
+  <rect x="6" y="48" width="448" height="50" rx="10" fill="var(--diagram-soft-b)"/>
+  <rect x="6" y="106" width="448" height="50" rx="10" fill="var(--diagram-soft-c)"/>
+  <circle cx="30" cy="73" r="9" fill="var(--diagram-b)"/>
+  <rect x="21" y="122" width="18" height="18" fill="var(--diagram-c)"/>
+  <g fill="var(--ink)" font-weight="700" font-size="20">
+    <text x="230" y="31" text-anchor="middle">toko.example</text>
+    <text x="52" y="80">IPv6</text><text x="136" y="80">AAAA</text>
+    <text x="52" y="138">IPv4</text><text x="136" y="138">A</text>
+    <text x="236" y="80">2001:db8::8</text><text x="236" y="138">192.0.2.8</text>
+  </g>
+</svg>

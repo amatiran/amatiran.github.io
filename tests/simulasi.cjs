@@ -94,6 +94,40 @@ const assert = require("node:assert/strict"),
             (d) => document.documentElement.classList.toggle("dark", d),
             dark,
           );
+          if (id === "balapip") {
+            const select = fig.locator("select");
+            await page.emulateMedia({ reducedMotion: "reduce" });
+            for (const width of [1280, 360]) {
+              await page.setViewportSize({ width, height: 820 });
+              await fig.locator(".lab-reset").press("Enter");
+              assert.equal(await fig.locator(".lab-play").innerText(), "Putar");
+              await select.press("Home");
+              for (const [delay, end, v6, v4] of [
+                [500, 310, "Dibatalkan", "Tersambung"],
+                [280, 280, "Tersambung", "Dibatalkan"],
+                [80, 80, "Tersambung", "Tidak dicoba"],
+              ]) {
+                if (delay !== 500) await select.press("ArrowDown");
+                for (const time of [0, delay === 80 ? 40 : 250, end]) {
+                  const labels = await fig.locator(".lab-stage text").allTextContents();
+                  assert.equal(labels[0], "Waktu sejak mulai · " + time + " ms");
+                  assert.equal(labels[1], "IPv6 · " + delay + " ms");
+                  assert.equal(labels[2], time === end ? v6 : "Mencoba");
+                  assert.equal(labels[4], time === end ? v4 : time === 250 ? "Mencoba" : "Menunggu");
+                  assert.equal(await fig.locator("circle").last().getAttribute("cx"), String(40 + time * 1.2));
+                  assert.equal(await fig.locator("rect").count(), time >= 250 ? 2 : 1);
+                  if (time !== end) await fig.locator(".lab-next").press("Enter");
+                }
+              }
+              for (const el of [fig, page.locator("#ilustrasi-dua-alamat-toko")]) {
+                assert(await el.evaluate(e => e.scrollWidth <= e.clientWidth + 1 &&
+                  [...e.querySelectorAll("svg text")].every(t => {
+                    const b = t.getBBox();
+                    return b.x >= 0 && b.x + b.width <= 460;
+                  })));
+              }
+            }
+          }
           if (id === "umuripv6") {
             for (const width of [360, 1280]) {
               await page.setViewportSize({ width, height: 820 });

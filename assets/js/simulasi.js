@@ -846,6 +846,41 @@
   }
 
   const interactive = {
+    balapip() {
+      return {
+        count: 3,
+        controls: '<label>Waktu sambung IPv6 <select><option>500 ms</option><option>280 ms</option><option>80 ms</option></select></label>',
+        draw(step, select) {
+          const six = [500, 280, 80][select.selectedIndex];
+          const now = [0, six < 250 ? 40 : 250, Math.min(six, 310)][step];
+          const done = step === 2, started = now >= 250;
+          const wins = six < 310;
+          const state6 = !done ? "Mencoba" : wins ? "Tersambung" : "Dibatalkan";
+          const state4 = !done ? started ? "Mencoba" : "Menunggu"
+            : !started ? "Tidak dicoba" : wins ? "Dibatalkan" : "Tersambung";
+          const circle = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="${blue}"/>`;
+          const square = (x, y) => box(x - 7, y - 7, 14, 14, orange, orange, 0);
+          const x = ms => 40 + ms * 1.2;
+          const scene = text(230, 28, "Waktu sejak mulai · " + now + " ms") +
+            link([x(250), 162], [x(250), 204]) +
+            circle(24, 64) + text(48, 71, "IPv6 · " + six + " ms", ink, 19, "start") +
+            text(438, 71, state6, ink, 19, "end") +
+            square(24, 141) + text(48, 148, "IPv4 · 60 ms", ink, 19, "start") +
+            text(438, 148, state4, ink, 19, "end") +
+            link([40, 100], [412, 100]) + link([40, 177], [412, 177]) +
+            link([40, 100], [x(now), 100], blue, 8) + circle(x(now), 100) +
+            (started ? link([x(250), 177], [x(now), 177], orange, 8) + square(x(now), 177) : "") +
+            [0, 250, 310].map(t => text(x(t), 225, t + " ms", ink, 16)).join("");
+          const note = !step ? "IPv6 mulai duluan. IPv4 menunggu giliran."
+            : !done ? started ? "250 ms berlalu. IPv4 ikut mencoba, IPv6 tetap berjalan."
+              : "Baru 40 ms berlalu. IPv4 masih menunggu giliran."
+            : !started ? "IPv6 siap pada 80 ms, sebelum giliran IPv4."
+            : wins ? "IPv6 siap pada 280 ms. IPv4 dibatalkan setelah berjalan 30 ms."
+            : "IPv4 siap pada 310 ms (250 + 60). Browser membatalkan percobaan IPv6.";
+          return [svg(240, scene), note];
+        },
+      };
+    },
     umuripv6() {
       const times = [
         ["09.50", 10, 70, "Unduhan dimulai memakai A. Kedua hitungan masih berjalan."],
