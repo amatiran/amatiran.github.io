@@ -846,6 +846,40 @@
   }
 
   const interactive = {
+    mtu() {
+      return {
+        count: 4,
+        controls: '<label>Pesan Packet Too Big <select><option>Sampai</option><option>Terhalang</option></select></label>',
+        draw(step, select) {
+          const blocked = select.selectedIndex === 1;
+          const fits = step === 3 && !blocked;
+          const reply = step === 2;
+          const x = fits ? 398 : step === 0 ? 62 : 230;
+          const scene =
+            box(26, 14, 18, 18, blue, blue, 1) + text(56, 30, "Data foto", ink, 18, "start") +
+            `<circle cx="225" cy="23" r="10" fill="${orange}"/>` +
+            text(247, 30, "Packet Too Big", ink, 18, "start") +
+            text(62, 78, "Laptop") + text(230, 78, "Router") + text(398, 78, "Server") +
+            link([62, 111], [398, 111]) + text(145, 118, "→") + text(314, 118, "→") +
+            link([230, 157], [62, 157]) + text(180, 164, "←") +
+            (reply
+              ? `<circle cx="${blocked ? 126 : 62}" cy="157" r="11" fill="${orange}"/>` +
+                (blocked ? text(99, 165, "×", ink, 26) : "")
+              : box(x - 10, 101, 20, 20, blue, blue, 1)) +
+            text(230, 209, [
+              "Dikirim · 1.500 byte", "Dibuang · 1.500 > 1.400",
+              blocked ? "Terhalang · MTU 1.400 byte" : "Sampai · MTU 1.400 byte",
+              fits ? "Diterima · 1.400 byte" : "Dibuang lagi · 1.500 byte",
+            ][step]);
+          return [svg(230, scene), [
+            "Laptop mengirim satu paket penuh ke router.",
+            "Paket melebihi MTU sambungan ke server sebesar 100 byte.",
+            blocked ? "Pesan router terhalang sebelum mencapai laptop." : "Router memberi tahu laptop bahwa batasnya 1.400 byte.",
+            fits ? "Laptop membagi ulang data. Paket pertama yang lebih kecil tiba di server." : "Laptop mencoba ukuran lama. Paket kembali gagal di router.",
+          ][step]];
+        },
+      };
+    },
     balapip() {
       return {
         count: 3,

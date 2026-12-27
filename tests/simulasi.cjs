@@ -94,6 +94,29 @@ const assert = require("node:assert/strict"),
             (d) => document.documentElement.classList.toggle("dark", d),
             dark,
           );
+          if (id === "mtu") {
+            await page.emulateMedia({ reducedMotion: "reduce" });
+            for (const width of [1280, 360]) {
+              await page.setViewportSize({ width, height: 820 });
+              await fig.locator(".lab-reset").press("Enter");
+              assert.equal(await fig.locator(".lab-play").innerText(), "Putar");
+              for (const blocked of [false, true]) {
+                await fig.locator("select").selectOption({ index: Number(blocked) });
+                for (const [i, label] of [
+                  "Dikirim · 1.500", "Dibuang · 1.500 > 1.400",
+                  blocked ? "Terhalang · MTU" : "Sampai · MTU",
+                  blocked ? "Dibuang lagi · 1.500" : "Diterima · 1.400",
+                ].entries()) {
+                  if (i) await fig.locator(".lab-next").press("Enter");
+                  assert((await fig.locator("svg").textContent()).includes(label));
+                  const marker = fig.locator(i === 2 ? "svg circle" : "svg rect").last();
+                  assert.equal(Number(await marker.getAttribute(i === 2 ? "cx" : "x")),
+                    [52, 220, blocked ? 126 : 62, blocked ? 220 : 388][i]);
+                  assert(await fig.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+                }
+              }
+            }
+          }
           if (id === "balapip") {
             const select = fig.locator("select");
             await page.emulateMedia({ reducedMotion: "reduce" });
