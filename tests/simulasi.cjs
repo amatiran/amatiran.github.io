@@ -102,16 +102,25 @@ const assert = require("node:assert/strict"),
               assert.equal(await fig.locator(".lab-play").innerText(), "Putar");
               for (const blocked of [false, true]) {
                 await fig.locator("select").selectOption({ index: Number(blocked) });
-                for (const [i, label] of [
-                  "Dikirim · 1.500", "Dibuang · 1.500 > 1.400",
-                  blocked ? "Terhalang · MTU" : "Sampai · MTU",
-                  blocked ? "Dibuang lagi · 1.500" : "Diterima · 1.400",
-                ].entries()) {
+                const steps = blocked
+                  ? ["1.500 byte → router", "Paket dibuang", "Firewall", "Kirim ulang", "kembali dibuang"]
+                  : ["1.500 byte → router", "Paket dibuang", "Packet Too Big → laptop", "mengemas ulang", "Paket A", "Paket B"];
+                for (const [i, label] of steps.entries()) {
                   if (i) await fig.locator(".lab-next").press("Enter");
                   assert((await fig.locator("svg").textContent()).includes(label));
-                  const marker = fig.locator(i === 2 ? "svg circle" : "svg rect").last();
-                  assert.equal(Number(await marker.getAttribute(i === 2 ? "cx" : "x")),
-                    [52, 220, blocked ? 126 : 62, blocked ? 220 : 388][i]);
+                  const packets = await fig.locator("[data-packet]").evaluateAll(nodes =>
+                    nodes.filter(n=>getComputedStyle(n).opacity !== "0").map(n => [
+                      Number(n.dataset.packet), n.transform.baseVal[0].matrix.e,
+                      Math.round(n.querySelector("rect").height.baseVal.value * 100)
+                    ]));
+                  const expected = blocked
+                    ? [[[1500,230]],[],[],[[1500,230]],[]]
+                    : [[[1500,230]],[],[],[[1400,110],[160,44]],[[1400,416],[160,44]],[[160,416]]];
+                  assert.deepEqual(packets,expected[i].map(([bytes,x])=>[bytes,x,bytes*8]));
+                  if (i===2) assert.equal(await fig.locator("[data-reply]").getAttribute("cx"),blocked?"158":"44");
+                  if (i===1 || (blocked && i===4)) assert(await fig.locator("[data-drop]").isVisible());
+                  if (process.env.SHOTS && width===360)
+                    await fig.screenshot({path:process.env.SHOTS+"/mtu-"+Number(dark)+Number(blocked)+i+".png"});
                   assert(await fig.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
                 }
               }
@@ -268,8 +277,9 @@ const assert = require("node:assert/strict"),
               const bad = await fig.evaluate((el) =>
                 Array.from(el.querySelectorAll("svg text"))
                   .filter((t) => {
-                    let b = t.getBBox();
-                    return b.x < 0 || b.x + b.width > 461;
+                    const b = t.getBoundingClientRect();
+                    const bounds = t.ownerSVGElement.getBoundingClientRect();
+                    return b.left < bounds.left - 1 || b.right > bounds.right + 1;
                   })
                   .map((t) => t.textContent),
               );

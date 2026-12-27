@@ -33,7 +33,16 @@ Di IPv6, [router di tengah jalan tidak memecah paket](https://www.rfc-editor.org
 
 Setelah memeriksa bahwa pesan itu memang terkait dengan paket yang dikirimnya, laptop memperbarui perkiraan batas ke server. TCP bisa membagi ulang data yang belum sampai ke dalam paket yang lebih kecil. Cara mencari batas sepanjang jalur ini disebut *Path MTU Discovery*.
 
-{{< simulasi "mtu" "Coba halangi pesan dari router" "Saat Packet Too Big sampai, laptop bisa mengirim ulang data dalam paket 1.400 byte atau lebih kecil. Saat pesan terhalang dan laptop tetap memakai 1.500 byte, paket kembali dibuang. Simulasi mengikuti satu bagian unggahan dan menyederhanakan waktu kirim ulang." >}}
+Bayangkan paket seperti muatan yang harus melewati dua gerbang. **Tinggi muatan mewakili ukuran paket dalam byte**. Tinggi gerbang menunjukkan ukuran maksimum yang bisa lewat. Gerbang yang lebih rendah membatasi ukuran satu paket, bukan jumlah data yang bisa dikirim per detik.
+
+Dalam contoh sederhana ini, tiap paket memakai 40 byte untuk header IPv6 dan 20 byte untuk header TCP, tanpa opsi atau header tambahan. Paket 1.500 byte tadi membawa 1.440 byte data. Saat batasnya turun, laptop bisa mengemas data yang sama seperti ini.
+
+| Paket baru | Data | Header | Ukuran paket |
+| --- | ---: | ---: | ---: |
+| A | 1.340 byte | 60 byte | 1.400 byte |
+| B | 100 byte | 60 byte | 160 byte |
+
+{{< simulasi "mtu" "Bisakah paket melewati kedua gerbang?" "Kotak biru membawa data foto. Tanda silang berarti seluruh paket dibuang. Lingkaran oranye membawa pesan Packet Too Big kembali ke laptop. Pilih Terhalang untuk melihat apa yang terjadi jika firewall menahan pesan itu." >}}
 
 Perhatikan arah pesannya. Yang sedang kamu lakukan adalah **mengunggah** foto, tetapi informasi yang membuat unggahan bisa lanjut justru berjalan **kembali ke laptop**. Router yang mengirim kabar itu. Server belum pernah menerima paket yang kebesaran tadi.
 

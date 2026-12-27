@@ -847,36 +847,91 @@
 
   const interactive = {
     mtu() {
+      // Heights represent the entire IPv6 packet, including the headers.
+      const height = bytes => bytes * 0.08;
+      const floor = 249;
+      const gate = (x, bytes, label) => {
+        const y = floor - height(bytes);
+        return text(x, 85, "MTU " + label, ink, 18) +
+          box(x-9,96,18,y-96,ink,ink,2) +
+          link([x-23,y-2],[x+23,y-2],orange,4) +
+          `<path d="M${x} ${y}V${floor}" stroke="${ink}" stroke-dasharray="4 5" opacity=".42"/>`;
+      };
+      const packet = (bytes,x,id) => {
+        const h = height(bytes);
+        return `<g data-packet="${bytes}" transform="translate(${x} 0)">
+          <rect x="-31" y="${floor-h}" width="62" height="${h}" rx="3" fill="${blue}"/>
+          ${text(0,bytes===160?floor-h-9:floor-h/2+6,id,bytes===160?blue:paper,18)}
+        </g>`;
+      };
+      const common = [
+        ["1.500 byte → router","Paket muat di gerbang pertama. Di depan router, tingginya melebihi gerbang kedua sebesar 100 byte."],
+        ["Paket dibuang seluruhnya","Router tidak memotong paket. Tak satu pun bagian paket ini mencapai server."],
+      ];
+      const success = [
+        ["Packet Too Big → laptop","Router memberi tahu laptop bahwa MTU berikutnya 1.400 byte."],
+        ["Laptop mengemas ulang","Data 1.440 byte dibagi menjadi 1.340 dan 100 byte. Tiap paket mendapat 60 byte header baru."],
+        ["Paket A · 1.400 byte","Paket pertama pas di gerbang kedua. Masih ada 100 byte data yang harus dikirim."],
+        ["Paket B · 160 byte","Paket kedua membawa sisa 100 byte data. Seluruh 1.440 byte data tadi kini sampai."],
+      ];
+      const failure = [
+        ["Pesan tertahan di firewall","Laptop tidak menerima informasi MTU 1.400 byte dari router."],
+        ["Kirim ulang · 1.500 byte","Setelah menunggu, laptop mencoba lagi dengan ukuran yang sama."],
+        ["Paket kembali dibuang","Gerbang kedua tetap terlalu rendah. Server belum menerima data ini."],
+      ];
       return {
-        count: 4,
+        count: 6,
+        previewEnd: true,
         controls: '<label>Pesan Packet Too Big <select><option>Sampai</option><option>Terhalang</option></select></label>',
         draw(step, select) {
           const blocked = select.selectedIndex === 1;
-          const fits = step === 3 && !blocked;
-          const reply = step === 2;
-          const x = fits ? 398 : step === 0 ? 62 : 230;
-          const scene =
-            box(26, 14, 18, 18, blue, blue, 1) + text(56, 30, "Data foto", ink, 18, "start") +
-            `<circle cx="225" cy="23" r="10" fill="${orange}"/>` +
-            text(247, 30, "Packet Too Big", ink, 18, "start") +
-            text(62, 78, "Laptop") + text(230, 78, "Router") + text(398, 78, "Server") +
-            link([62, 111], [398, 111]) + text(145, 118, "→") + text(314, 118, "→") +
-            link([230, 157], [62, 157]) + text(180, 164, "←") +
-            (reply
-              ? `<circle cx="${blocked ? 126 : 62}" cy="157" r="11" fill="${orange}"/>` +
-                (blocked ? text(99, 165, "×", ink, 26) : "")
-              : box(x - 10, 101, 20, 20, blue, blue, 1)) +
-            text(230, 209, [
-              "Dikirim · 1.500 byte", "Dibuang · 1.500 > 1.400",
-              blocked ? "Terhalang · MTU 1.400 byte" : "Sampai · MTU 1.400 byte",
-              fits ? "Diterima · 1.400 byte" : "Dibuang lagi · 1.500 byte",
-            ][step]);
-          return [svg(230, scene), [
-            "Laptop mengirim satu paket penuh ke router.",
-            "Paket melebihi MTU sambungan ke server sebesar 100 byte.",
-            blocked ? "Pesan router terhalang sebelum mencapai laptop." : "Router memberi tahu laptop bahwa batasnya 1.400 byte.",
-            fits ? "Laptop membagi ulang data. Paket pertama yang lebih kecil tiba di server." : "Laptop mencoba ukuran lama. Paket kembali gagal di router.",
-          ][step]];
+          const steps = common.concat(blocked ? failure : success);
+          this.count = steps.length;
+          const [title,note] = steps[step];
+          const drop = step===1 || (blocked && step===4);
+          const reply = step===2;
+          const repack = step===3 && !blocked;
+          const last = step===5;
+          const bytes = last ? 160 : step===4 && !blocked ? 1400 : 1500;
+          const start = drop || reply ? 230 : bytes===1400 ? 110 : 44;
+          const end = reply ? (blocked ? 158 : 44) : bytes===1500 ? 230 : 416;
+          let scene = box(14,12,17,17,blue,blue,1) + text(41,27,"Data foto",ink,18,"start")
+            + `<circle cx="237" cy="21" r="10" fill="${orange}"/>` + text(256,27,"Packet Too Big",ink,18,"start")
+            + text(230,57,"Unggah →",blue,18)
+            + gate(145,1500,"1.500") + gate(315,1400,"1.400")
+            + link([10,floor+2],[450,floor+2],ink,3)
+            + text(44,278,"Laptop") + text(230,278,"Router") + text(416,278,"Server")
+            + link([230,310],[44,310],line,4)
+            + text(188,316,"←",orange,22);
+          if (step === 0 || (blocked && step === 3)) {
+            // Extend the second threshold toward the router for a direct comparison.
+            scene += `<path d="M262 129H283M262 137H315" stroke="${orange}" stroke-width="2" stroke-dasharray="4 3"/>`
+              + text(239,116,"+100 B",orange,17);
+          }
+          if (reply) {
+            scene += `<circle data-reply cx="${start}" cy="310" r="11" fill="${orange}"/>`;
+            if (blocked) scene += box(129,290,12,40,orange,orange,1)+text(135,351,"Firewall",orange,18);
+          } else if (repack) {
+            scene += packet(1400,110,"A") + packet(160,44,"B");
+          } else {
+            scene += packet(bytes,start,last?"B":bytes===1400?"A":"1.500");
+            if (bytes===1400) scene+=packet(160,44,"B");
+            if (drop) scene += `<g data-drop stroke="${orange}" stroke-width="9" stroke-linecap="round"><path d="M208 167l44 44m0-44-44 44"/></g>`;
+          }
+          scene += text(230,384,title,drop||reply?orange:blue,22);
+          return [svg(400,scene),note,(stage,t)=>{
+            if (repack) return;
+            const x = start + (end-start)*t;
+            if (reply) stage.querySelector("[data-reply]").setAttribute("cx",x);
+            else {
+              const data = stage.querySelector("[data-packet]");
+              data.setAttribute("transform",`translate(${x} 0)`);
+              if(drop){
+                data.style.opacity=Math.max(0,1-t*2);
+                stage.querySelector("[data-drop]").style.opacity=Math.min(1,t*3);
+              }
+            }
+          }];
         },
       };
     },
@@ -1006,7 +1061,7 @@
         (lab.count ? step + 1 + " / " + lab.count + " · " : "") + caption;
       motion = animate;
       elapsed = 0;
-      motion?.(stage, 0);
+      motion?.(stage, lab.previewEnd && !playing ? 1 : 0);
     }
     function tick(now) {
       if (last) elapsed += Math.min(100, now - last);
@@ -1040,8 +1095,8 @@
       };
       get(".lab-reset").onclick = () => {
         step = 0;
-        render();
         playing = !reduced.matches;
+        render();
         sync();
       };
       reduced.addEventListener("change", () => {
