@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 184" aria-hidden="true">
+  <g fill="var(--ink)" font-weight="700" font-size="19" text-anchor="middle">
+    <text x="230" y="25">64 bit pertama alamat printer lab</text>
+    <rect x="14" y="44" width="432" height="46" rx="8" fill="var(--diagram-soft-b)"/>
+    <path d="M122 44v46M230 44v46M338 44v46" stroke="var(--diagram-b)" stroke-dasharray="4 3"/>
+    <g font-family="monospace" font-size="24">
+      <text x="68" y="75">2001</text><text x="176" y="75">0db8</text>
+      <text x="284" y="75">0042</text><text x="392" y="75">0007</text>
+    </g>
+    <path d="M14 98v9h324v-9" fill="none" stroke="var(--diagram-b)" stroke-width="3"/>
+    <text x="176" y="130">/48 · 3 × 16 bit</text>
+    <path d="M14 137v9h432v-9" fill="none" stroke="var(--diagram-c)" stroke-width="3"/>
+    <text x="230" y="171">/64 · 4 × 16 bit</text>
+  </g>
+</svg>

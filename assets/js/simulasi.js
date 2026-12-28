@@ -846,6 +846,42 @@
   }
 
   const interactive = {
+    rute() {
+      const routes = [
+        [[], "Router ISP"],
+        [["2001", "db8", "42"], "Pusat kampus"],
+        [["2001", "db8", "42", "7"], "Router lab"],
+      ];
+      const targets = ["2001:db8:42:7::25", "2001:db8:42:8::25", "2001:db8:43:7::25"];
+      return {
+        controls:
+          '<label>Tujuan <select><option>Printer lab</option><option>Printer perpustakaan</option><option>Server luar kampus</option></select></label>' +
+          '<label><input type="checkbox" checked> Rute lab aktif</label>',
+        draw(step, select, lab) {
+          const address = targets[select.selectedIndex];
+          const groups = address.split(":");
+          const matches = routes.map(([prefix], i) =>
+            (i !== 2 || lab.checked) && prefix.every((part, j) => part === groups[j]),
+          );
+          const winner = matches.lastIndexOf(true);
+          let scene = text(230, 30, address, blue, 23);
+          routes.forEach(([prefix, name], i) => {
+            const y = 48 + i * 76;
+            const chosen = i === winner;
+            const status = chosen ? "Dipilih" : matches[i] ? "Cocok" :
+              i === 2 && !lab.checked ? "Nonaktif" : "Tidak cocok";
+            scene += box(10, y, 440, 68, chosen ? pale : paper, chosen ? blue : line) +
+              text(24, y + 27, prefix.join(":") + "::/" + prefix.length * 16, ink, 19, "start") +
+              text(24, y + 53, name, ink, 18, "start") +
+              text(436, y + 41, status, chosen ? blue : ink, 18, "end");
+          });
+          const reason = winner === 2 ? "Ke router lab. Prefiks /64 cocok hingga kelompok keempat." :
+            winner === 0 ? "Ke router ISP lewat ::/0. Kelompok ketiga bernilai 43, bukan 42." :
+            "Ke pusat kampus lewat /48. " + (lab.checked ? "Kelompok keempat bernilai 8, bukan 7." : "Rute /64 sedang nonaktif.");
+          return [svg(278, scene), address + " · " + reason];
+        },
+      };
+    },
     mtu() {
       // Heights represent the entire IPv6 packet, including the headers.
       const height = bytes => bytes * 0.08;

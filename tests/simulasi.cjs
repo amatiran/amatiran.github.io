@@ -94,6 +94,26 @@ const assert = require("node:assert/strict"),
             (d) => document.documentElement.classList.toggle("dark", d),
             dark,
           );
+          if (id === "rute") {
+            await page.emulateMedia({ reducedMotion: "reduce" });
+            for (const width of [1280, 360]) {
+              await page.setViewportSize({ width, height: 820 });
+              const target = fig.locator("select");
+              for (const active of [true, false]) {
+                if (await input.isChecked() !== active) await input.press("Space");
+                await target.press("Home");
+                for (const winner of [active ? 2 : 1, 1, 0]) {
+                  const labels = await fig.locator("svg text").allTextContents();
+                  assert.equal(labels[3 + winner * 3], "Dipilih");
+                  assert.equal(labels.filter((s) => s === "Cocok").length, winner);
+                  if (!active) assert.equal(labels[9], "Nonaktif");
+                  assert((await fig.locator(".lab-note").innerText()).includes(["::/0", "/48", "/64"][winner]));
+                  assert(await fig.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+                  await target.press("ArrowDown");
+                }
+              }
+            }
+          }
           if (id === "mtu") {
             await page.emulateMedia({ reducedMotion: "reduce" });
             for (const width of [1280, 360]) {
