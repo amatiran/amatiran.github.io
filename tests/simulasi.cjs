@@ -94,6 +94,31 @@ const assert = require("node:assert/strict"),
             (d) => document.documentElement.classList.toggle("dark", d),
             dark,
           );
+          if (id === "dns64" || id === "nat64") {
+            await page.emulateMedia({ reducedMotion: "reduce" });
+            for (const width of [360, 1280]) {
+              await page.setViewportSize({ width, height: 820 });
+              if (id === "dns64") {
+                const records = fig.locator("select");
+                await records.press("Home");
+                assert.match(await read(), /AAAA sintetis/);
+                await records.press("ArrowDown");
+                assert.match(await read(), /IPv6 asli/);
+                assert.doesNotMatch(await read(), /c000:221/);
+              } else {
+                await fig.locator(".lab-reset").press("Enter");
+                const phone = "[2001:db8:1::5]:51000", target = "[2001:db8:64::c000:221]:443";
+                const gateway = "203.0.113.9:40001", server = "192.0.2.33:443";
+                for (const [src, dst, x] of [[phone,target,168],[gateway,server,343],[server,gateway,292],[target,phone,117]]) {
+                  const labels = await fig.locator("svg text").allTextContents();
+                  assert.deepEqual(labels.slice(-4), ["Asal", src, "Tujuan", dst]);
+                  assert.equal(await fig.locator("[data-packet]").getAttribute("transform"), `translate(${x} 69)`);
+                  await fig.locator(".lab-next").press("Enter");
+                }
+              }
+              assert(await fig.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+            }
+          }
           if (id === "rute") {
             await page.emulateMedia({ reducedMotion: "reduce" });
             for (const width of [1280, 360]) {

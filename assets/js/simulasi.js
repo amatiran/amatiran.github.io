@@ -846,6 +846,66 @@
   }
 
   const interactive = {
+    dns64() {
+      return {
+        controls: '<label>Catatan situs <select><option>Hanya A</option><option>A dan AAAA</option></select></label>',
+        draw(step, records) {
+          const native = records.selectedIndex === 1;
+          const scene =
+            box(10, 5, 440, 78) +
+            text(230, 35, "A · 192.0.2.33") +
+            text(230, 65, native ? "AAAA · 2001:db8:7::80" : "AAAA · kosong") +
+            text(230, 118, native ? "↓ Teruskan AAAA asli" : "↓ Gabungkan prefiks dan IPv4", blue) +
+            box(10, 141, 440, 62, pale, blue) +
+            (native ? text(230, 180, "2001:db8:7::80", blue, 23) :
+              text(258, 180, "2001:db8:64::", blue, 23, "end") +
+              text(258, 180, "c000:221", orange, 23, "start"));
+          return [svg(214, scene), native
+            ? "HP menerima IPv6 asli. Tidak perlu menyisipkan IPv4."
+            : "HP menerima AAAA sintetis. Bagian c000:221 memuat 192.0.2.33."];
+        },
+      };
+    },
+    nat64() {
+      const phone = "[2001:db8:1::5]:51000";
+      const target = "[2001:db8:64::c000:221]:443";
+      const gateway = "203.0.113.9:40001";
+      const server = "192.0.2.33:443";
+      const steps = [
+        [0, 1, phone, target, "HP mengirim paket IPv6 ke alamat hasil DNS64."],
+        [1, 2, gateway, server, "NAT64 mencatat pasangan port TCP 51000 dan 40001, lalu meneruskan paket IPv4."],
+        [2, 1, server, gateway, "Server membalas lewat IPv4 ke port 40001 milik NAT64."],
+        [1, 0, target, phone, "NAT64 menemukan pasangan port tadi dan mengirim balasan IPv6 ke HP di port 51000."],
+      ];
+      const nodes = ["HP", "NAT64", "Server"];
+      const x = (i) => 55 + 175 * i;
+      return {
+        count: steps.length,
+        previewEnd: true,
+        draw(i) {
+          const [a, b, src, dst, note] = steps[i];
+          const direction = b - a;
+          const tone = flows[0].color;
+          let scene = text(143, 27, "IPv6") + text(317, 27, "IPv4") +
+            link([55, 69], [405, 69]) + link([x(a), 69], [x(b), 69], tone, 4);
+          nodes.forEach((name, n) => {
+            scene += box(x(n) - 48, 44, 96, 50, paper, n === a || n === b ? tone : line) +
+              text(x(n), 76, name, ink, 18);
+          });
+          scene += `<g data-packet fill="${tone}">${flows[0].shape}</g>` +
+            marker(0, 117, 126) +
+            text(250, 133, "Jadwal bus · TCP", tone) +
+            text(230, 170, nodes[a] + " → " + nodes[b]) +
+            box(8, 189, 444, 100) +
+            text(20, 226, "Asal", tone, 18, "start") + text(433, 226, src, ink, 18, "end") +
+            text(20, 268, "Tujuan", tone, 18, "start") + text(433, 268, dst, ink, 18, "end");
+          return [svg(300, scene), note, (stage, t) => {
+            const pos = x(a) + direction * (62 + 51 * t);
+            stage.querySelector("[data-packet]").setAttribute("transform", `translate(${pos} 69)`);
+          }];
+        },
+      };
+    },
     rute() {
       const routes = [
         [[], "Router ISP"],
