@@ -846,6 +846,76 @@
   }
 
   const interactive = {
+    grupdad() {
+      return {
+        controls: '<label>Akhiran printer <select><option>0000:0042</option><option>0100:0042</option><option>0100:0043</option></select></label>',
+        draw(step, suffix) {
+          const [high, low] = suffix.value.split(":");
+          const tail = high.slice(-2) + ":" + low;
+          const group = "ff02::1:ff" + tail.slice(0, 2) + ":" + low.replace(/^0+/, "");
+          const scene =
+            text(230, 28, "Dua kelompok terakhir") +
+            box(174, 42, 155, 50, pale, blue) +
+            text(169, 76, high.slice(0, 2), ink, 26, "end") +
+            text(250, 76, tail, blue, 26) +
+            text(230, 128, "↓ Salin 24 bit terakhir", blue) +
+            text(174, 169, "ff02::1:ff", ink, 26, "end") +
+            text(174, 169, tail, blue, 26, "start");
+          return [svg(184, scene), "Grup " + group + ". " + [
+            "Alamat printer sama persis dengan target laptop.",
+            "Grup sama, tetapi alamat lengkap berbeda.",
+            "Digit terakhir berubah. Grup printer ikut berubah.",
+          ][suffix.selectedIndex]];
+        },
+      };
+    },
+    dad() {
+      return {
+        count: 4,
+        previewEnd: true,
+        controls: '<label>Alamat printer <select><option>Sama persis</option><option>Hanya grup sama</option></select></label>',
+        draw(step, choice) {
+          const match = choice.selectedIndex === 0;
+          const target = "2001:db8:7::42";
+          const printer = match ? target : "2001:db8:7::100:42";
+          const reply = step === 2 && match;
+          const asking = step === 1;
+          const packet = (x, y) => reply
+            ? box(x - 10, y - 10, 20, 20, orange, orange, 1)
+            : `<circle cx="${x}" cy="${y}" r="11" fill="${blue}"/>`;
+          let scene =
+            text(230, 25, "Calon laptop · " + target) +
+            text(230, 55, "Printer · " + printer) +
+            box(6, 89, 108, 64) + text(60, 128, "Laptop") +
+            box(346, 89, 108, 64) + text(400, 128, "Printer") +
+            link([114, 121], [346, 121]) +
+            text(230, 103, asking ? "NS →" : reply ? "← NA" : "Satu LAN") +
+            text(230, 191, [
+              "Calon belum dipakai",
+              ":: → ff02::1:ff00:42",
+              match ? "NA ke semua · ff02::1" : "Menunggu · tanpa NA",
+              match ? "Duplikat · dibatalkan" : "Lolos · alamat dipakai",
+            ][step], reply ? orange : blue, 22) +
+            `<circle cx="32" cy="230" r="9" fill="${blue}"/>` +
+            text(50, 236, "NS · pertanyaan", ink, 17, "start") +
+            box(232, 221, 18, 18, orange, orange, 1) +
+            text(260, 236, "NA · pengumuman", ink, 17, "start");
+          if (asking || reply) scene += '<g class="dad-msg">' + packet(0, 121) + "</g>";
+          const note = [
+            "Laptop menyiapkan calon alamat. Printer sudah memakai " + printer + ".",
+            "Laptop bertanya dari :: ke grup. Target NS adalah " + target + ".",
+            match ? "Target cocok. Printer mengumumkan alamatnya ke semua perangkat di link ini."
+              : "Printer ikut grup, tetapi target berbeda. Laptop menunggu tanpa balasan.",
+            match ? "Laptop menerima NA untuk calon alamatnya. Alamat itu batal dipakai."
+              : "Waktu tunggu habis tanpa tanda duplikat. Laptop memakai " + target + ".",
+          ][step];
+          return [svg(254, scene), note, asking || reply ? (stage, t) => {
+            const x = 127 + 206 * (reply ? 1 - t : t);
+            stage.querySelector(".dad-msg").setAttribute("transform", "translate(" + x + " 0)");
+          } : undefined];
+        },
+      };
+    },
     dns64() {
       return {
         controls: '<label>Catatan situs <select><option>Hanya A</option><option>A dan AAAA</option></select></label>',

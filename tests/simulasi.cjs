@@ -94,6 +94,43 @@ const assert = require("node:assert/strict"),
             (d) => document.documentElement.classList.toggle("dark", d),
             dark,
           );
+          if (id === "grupdad" || id === "dad") {
+            await page.emulateMedia({ reducedMotion: "reduce" });
+            for (const width of [360, 1280]) {
+              await page.setViewportSize({ width, height: 820 });
+              const select = fig.locator("select");
+              await select.press("Home");
+              if (id === "grupdad") {
+                assert.match(await read(), /ff02::1:ff00:42. Alamat printer sama/);
+                await select.press("ArrowDown");
+                assert.match(await read(), /ff02::1:ff00:42. Grup sama/);
+                await select.press("ArrowDown");
+                assert.match(await read(), /ff02::1:ff00:43/);
+              } else {
+                for (const same of [true, false]) {
+                  if (!same) await select.press("ArrowDown");
+                  await fig.locator(".lab-reset").press("Enter");
+                  const next = () => fig.locator(".lab-next").press("Enter");
+                  const msg = fig.locator(".dad-msg");
+                  assert.match(await read(), /1 \/ 4/);
+                  await next();
+                  assert.match(await read(), /Target NS adalah 2001:db8:7::42/);
+                  assert.equal(await msg.getAttribute("transform"), "translate(333 0)");
+                  await next();
+                  if (same) {
+                    assert.equal(await msg.getAttribute("transform"), "translate(127 0)");
+                    assert.match(await read(), /NA ke semua · ff02::1/);
+                  } else {
+                    assert.equal(await msg.count(), 0);
+                    assert.match(await read(), /tanpa balasan/);
+                  }
+                  await next();
+                  assert.match(await read(), same ? /batal dipakai/ : /Laptop memakai 2001:db8:7::42/);
+                }
+              }
+              assert(await fig.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+            }
+          }
           if (id === "dns64" || id === "nat64") {
             await page.emulateMedia({ reducedMotion: "reduce" });
             for (const width of [360, 1280]) {
