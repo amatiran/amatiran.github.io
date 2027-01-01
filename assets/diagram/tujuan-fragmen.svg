@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 246" aria-hidden="true">
+  <rect x="135" y="12" width="270" height="222" rx="12" fill="var(--diagram-soft-b)"/>
+  <g font-size="19" font-weight="700" fill="var(--ink)">
+    <text x="153" y="45" fill="var(--diagram-b)">Menu cabang Solo</text>
+    <path d="M152 58H388M152 146H388" stroke="var(--diagram-b)" opacity=".5"/>
+    <g fill="var(--diagram-c)">
+      <text x="16" y="92">#teh</text><text x="16" y="180">#kopi</text>
+      <path d="M84 85h61m-10-8 10 8-10 8M84 173h61m-10-8 10 8-10 8" fill="none" stroke="currentColor" stroke-width="3"/>
+      <text x="220" y="92" font-family="monospace">id="teh"</text>
+      <text x="220" y="180" font-family="monospace">id="kopi"</text>
+    </g>
+    <text x="155" y="92">Teh</text><text x="155" y="180">Kopi</text>
+    <g font-weight="500">
+      <text x="155" y="124">Es teh</text><text x="155" y="212">Es kopi</text>
+      <text x="385" y="124" text-anchor="end">Rp5.000</text><text x="385" y="212" text-anchor="end">Rp15.000</text>
+    </g>
+  </g>
+</svg>
