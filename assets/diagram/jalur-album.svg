@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 238" aria-hidden="true">
+  <g font-weight="700" font-size="19" fill="var(--ink)">
+    <text x="18" y="26">Ibu</text>
+    <text x="18" y="146">Kakak</text>
+    <g font-family="monospace" font-size="21">
+      <path fill="var(--diagram-soft-b)" d="M13 36h152v72H13zM13 156h90v72H13z"/>
+      <text x="19" y="62">/album/bali/</text>
+      <text x="19" y="97">/album/bali/<tspan fill="var(--diagram-c)">laut.jpg</tspan></text>
+      <text x="19" y="182">/album/<tspan>bali</tspan></text>
+      <text x="19" y="217">/album/<tspan fill="var(--diagram-c)">laut.jpg</tspan></text>
+    </g>
+    <path stroke="var(--ink)" stroke-width="2" d="M107 175h40"/>
+    <g text-anchor="end" font-size="17">
+      <text x="402" y="62">Halaman</text><text x="402" y="97">Foto</text>
+      <text x="402" y="182">Halaman</text><text x="402" y="217">Foto</text>
+    </g>
+  </g>
+</svg>

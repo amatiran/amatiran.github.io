@@ -299,6 +299,27 @@ const assert = require("node:assert/strict"),
             }
             await page.emulateMedia({ reducedMotion: "no-preference" });
           }
+          if (id === "relatif") {
+            const [base, src] = await fig.locator("select").all();
+            await page.emulateMedia({ reducedMotion: "reduce" });
+            for (const width of [1280, 360]) {
+              await page.setViewportSize({ width, height: 820 });
+              await base.press("Home");
+              for (const folder of ["/album/", "/album/bali/"]) {
+                if (folder === "/album/bali/") await base.press("ArrowDown");
+                await src.press("Home");
+                for (const [i, path] of [folder, folder === "/album/" ? "/" : "/album/", "/"].entries()) {
+                  if (i) await src.press("ArrowDown");
+                  const labels = await fig.locator(".lab-stage text").allTextContents();
+                  assert.equal(labels[2], folder);
+                  assert.equal(labels[5], path + "laut.jpg");
+                  assert.equal(labels[6].slice(0, 3), path === "/album/bali/" ? "200" : "404");
+                  assert(await fig.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+                }
+              }
+            }
+            await page.emulateMedia({ reducedMotion: "no-preference" });
+          }
           if (id === "ipv6") {
             const select = fig.locator("select");
             for (const width of [1280, 360]) {

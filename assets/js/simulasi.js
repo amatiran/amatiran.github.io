@@ -846,6 +846,31 @@
   }
 
   const interactive = {
+    relatif() {
+      return {
+        controls: '<label>Halaman <select><option>/album/bali</option><option>/album/bali/</option></select></label>' +
+          '<label>Isi src <select><option>laut.jpg</option><option>../laut.jpg</option><option>/laut.jpg</option></select></label>',
+        draw(_, page, source) {
+          const base = new URL(page.value, "https://foto.example");
+          const target = new URL(source.value, base).pathname;
+          const start = new URL(".", base).pathname;
+          const found = target === "/album/bali/laut.jpg";
+          const reason = [
+            "Browser memakai direktori " + start + " untuk mencari foto.",
+            "Dari " + start + " naik satu tingkat, lalu tambahkan nama foto.",
+            "Garis miring di awal src memilih akar situs.",
+          ][source.selectedIndex];
+          const status = found ? "200 · Foto tampil" : "404 · Foto tidak ditemukan";
+          const scene = text(112, 27, "Direktori halaman", ink, 18) + text(347, 27, "Isi src", ink, 18) +
+            box(15, 41, 195, 49, pale, blue) + text(112, 73, start, blue) +
+            box(250, 41, 195, 49) + text(347, 73, source.value) +
+            text(230, 122, "Alamat yang diminta") +
+            box(15, 137, 430, 50, found ? pale : warm, found ? blue : orange) +
+            text(230, 170, target) + text(230, 221, status, found ? blue : orange);
+          return [svg(235, scene), reason + " Hasilnya " + target + " (" + status + ")."];
+        },
+      };
+    },
     grupdad() {
       return {
         controls: '<label>Akhiran printer <select><option>0000:0042</option><option>0100:0042</option><option>0100:0043</option></select></label>',
